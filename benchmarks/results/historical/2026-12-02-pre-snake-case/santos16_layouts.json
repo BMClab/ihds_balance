@@ -1,0 +1,110 @@
+{
+  "environment": {
+    "python": "3.14.9",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0",
+    "vortex-data": "0.96.0"
+  },
+  "cpu_count": 16,
+  "layouts": {
+    "legacy_single": {
+      "description": "earlier output: one denormalized table, fastparquet, snappy, one row group",
+      "files": [
+        "datasets/Santos16/data/santos16.parquet"
+      ],
+      "n_files": 1,
+      "bytes": 816012768,
+      "content_identical": true,
+      "build_seconds": null
+    },
+    "single": {
+      "description": "one denormalized table (73 columns), zstd",
+      "files": [
+        "data/benchmarks/santos16/single_denormalized.parquet"
+      ],
+      "n_files": 1,
+      "bytes": 603370021,
+      "content_identical": true,
+      "build_seconds": 5.284812421014067
+    },
+    "two_tables": {
+      "description": "trials + signals (float64), zstd: the integration output",
+      "files": [
+        "data/integrated/santos16/trials.parquet",
+        "data/integrated/santos16/signals.parquet"
+      ],
+      "n_files": 2,
+      "bytes": 601960039,
+      "content_identical": true,
+      "build_seconds": null
+    },
+    "two_tables_decimal": {
+      "description": "trials + signals as DECIMAL(15,6), zstd, Parquet v2 encodings",
+      "files": [
+        "data/benchmarks/santos16/decimal/trials.parquet",
+        "data/benchmarks/santos16/decimal/signals.parquet"
+      ],
+      "n_files": 2,
+      "bytes": 227024249,
+      "content_identical": true,
+      "build_seconds": 0.8064041140023619
+    },
+    "single_nested": {
+      "description": "one row per trial: 64 metadata columns + 9 list columns, zstd, about 20 trials per row group",
+      "files": [
+        "data/benchmarks/santos16/single_nested.parquet"
+      ],
+      "n_files": 1,
+      "bytes": 601947901,
+      "content_identical": true,
+      "build_seconds": 4.2656545479549095
+    },
+    "duckdb_file": {
+      "description": "DuckDB database: trials + signals (float64)",
+      "files": [
+        "data/benchmarks/santos16/duckdb_file.duckdb"
+      ],
+      "n_files": 1,
+      "bytes": 302526464,
+      "content_identical": true,
+      "build_seconds": 1.156831879983656
+    },
+    "duckdb_file_decimal": {
+      "description": "DuckDB database: trials + signals as DECIMAL(15,6)",
+      "files": [
+        "data/benchmarks/santos16/duckdb_file_decimal.duckdb"
+      ],
+      "n_files": 1,
+      "bytes": 254816256,
+      "content_identical": true,
+      "build_seconds": 1.059107419976499
+    },
+    "hdf5": {
+      "description": "trials.parquet + HDF5 with one gzip+shuffle array per trial",
+      "files": [
+        "data/integrated/santos16/trials.parquet",
+        "data/benchmarks/santos16/signals.h5"
+      ],
+      "n_files": 2,
+      "bytes": 688753973,
+      "content_identical": true,
+      "build_seconds": 19.506377340003382
+    },
+    "vortex_signals": {
+      "description": "trials.parquet + signals in Vortex (default options)",
+      "files": [
+        "data/integrated/santos16/trials.parquet",
+        "data/benchmarks/santos16/signals.vortex"
+      ],
+      "n_files": 2,
+      "bytes": 315283598,
+      "content_identical": true,
+      "build_seconds": 1.7806659190100618,
+      "note": "read back with types ['double', 'string_view']"
+    }
+  }
+}

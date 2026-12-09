@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: >-
+  If you use IHDS Balance (the toolkit or harmonized/integrated datasets), please
+  cite both IHDS Balance and each constituent upstream dataset you analyze
+  (see ihds_balance.cite() and ihds_balance.export_bibtex()).
+title: "IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit"
+type: software
+version: 0.2.0
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/BMClab/ihds_balance"
+url: "https://zenodo.org/communities/ihds-balance"
+keywords:
+  - biomechanics
+  - posturography
+  - human balance
+  - center of pressure
+  - stabilography
+  - force plate
+  - open data
+  - parquet
+authors:
+  - family-names: Duarte
+    given-names: Marcos
+    orcid: "https://orcid.org/0000-0002-0344-7460"
+    affiliation: "Biomedical Engineering, Federal University of ABC (UFABC), Brazil"
+  - family-names: Watanabe
+    given-names: Renato
+    orcid: "https://orcid.org/0000-0003-2872-6543"
+    affiliation: "Biomedical Engineering, Federal University of ABC (UFABC), Brazil"
+references:
+  - type: data
+    title: "IHDS Balance — Harmonized Standing Balance Dataset (v1.1.0)"
+    version: 1.1.0
+    year: 2026
+    doi: 10.5281/zenodo.25021565
+    url: "https://doi.org/10.5281/zenodo.25021565"
+    authors:
+      - family-names: Duarte
+        given-names: Marcos
+        orcid: "https://orcid.org/0000-0002-0344-7460"
+      - family-names: Watanabe
+        given-names: Renato
+        orcid: "https://orcid.org/0000-0003-2872-6543"
+  - type: data
+    title: "IHDS Balance — Dataset Catalog and Release Index (v1.1.0)"
+    version: 1.1.0
+    year: 2026
+    doi: 10.5281/zenodo.25021970
+    url: "https://doi.org/10.5281/zenodo.25021970"
+    authors:
+      - family-names: Duarte
+        given-names: Marcos
+        orcid: "https://orcid.org/0000-0002-0344-7460"
+      - family-names: Watanabe
+        given-names: Renato
+        orcid: "https://orcid.org/0000-0003-2872-6543"

@@ -1,0 +1,1443 @@
+{
+  "schema_version": "1.1",
+  "description": "Canonical machine-readable source catalog for ihds_balance (included permissive datasets and explicitly excluded candidates).",
+  "year_definition": "Two-digit suffix in dataset ID and 'year' field reflect the primary publication year (journal article year when published, or data-deposit year for data-only releases; e.g., aprigio21 uses data deposit year 2021 while its article appeared in 2020, and wang26 uses Data in Brief year 2026 while its Mendeley deposit appeared in 2025). Exact article and data years are recorded in references.bib.",
+  "allowed_permissive_licenses": [
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "ODC-BY-1.0"
+  ],
+  "allowed_processing_levels": [
+    "sensor_raw",
+    "uncalibrated_voltage",
+    "filtered",
+    "gap_filled",
+    "resampled",
+    "aligned",
+    "plantar_pressure_grid",
+    "derived_trajectory",
+    "derived_events",
+    "derived_inverse_dynamics",
+    "summary_only"
+  ],
+  "datasets": [
+    {
+      "id": "priplata03",
+      "status": "included",
+      "year": 2003,
+      "title": "Noise Enhancement of Sensorimotor Function",
+      "doi_data": "10.13026/C21S3G",
+      "doi_data_concept": null,
+      "doi_article": "10.1016/S0140-6736(03)14470-4",
+      "version": "1.0.0",
+      "repository": "PhysioNet",
+      "license_spdx": "ODC-BY-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Priplata03/data",
+      "notebook": "notebooks/priplata03_integration.py",
+      "bibtex_keys": [
+        "priplata03_article",
+        "priplata03_data"
+      ],
+      "eligible_scope": "All 420 quiet-standing eyes-closed trials (15 young x 20, 12 elderly x 10; control NULL vs subsensory vibrating insole STIM).",
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "No time column in source files; 60 Hz sampling rate (1,800 samples / 30 s) for right-shoulder optical marker displacement is taken from Priplata et al. (2003) and PhysioNet documentation. Scale is uncertain/inferred: the PhysioNet page states values were normalized to shoulder-marker height, whereas empirical range ratios (~1.45x vs the Lancet table) suggest unnormalized mm-scale displacement. Raw numbers are preserved verbatim with unit='mm' marked unit_status='inferred'; avoid unverified absolute-scale comparisons (coordinate origin/handedness unstated; NOT force-plate COP).",
+        "Sub-threshold vibrating-insole stimulation trials ('noise') are distinct from 'control' trials and must not be pooled as unperturbed quiet standing.",
+        "Upstream trial-numbering and randomization anomalies preserved verbatim: subject MT1509 has trials 01-06 and 08-11 (07 absent, 11 present); pairwise control/noise randomization is broken in MT1422 (trials 15-16 both control, 17-18 both noise) and MT1433 (trials 3-4 control, 7-8 noise).",
+        "Source PhysioNet SHA256SUMS.txt digest is pinned and all 420 expected trials (15 young x 20, 12 elderly x 10) are asserted."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "audiffren16",
+      "status": "included",
+      "year": 2016,
+      "title": "Dataset: statokinesigrams of fallers and non fallers elderly",
+      "doi_data": "10.6084/m9.figshare.4244456.v1",
+      "doi_data_concept": "10.6084/m9.figshare.4244456",
+      "doi_article": "10.1371/journal.pone.0167456",
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Audiffren16/data",
+      "notebook": "notebooks/audiffren16_integration.py",
+      "bibtex_keys": [
+        "audiffren16_article",
+        "audiffren16_data"
+      ],
+      "eligible_scope": "All 168 quiet-standing EO/EC trials (20-25 s, 499-625 samples) across 84 older adults (24 Faller folder, 60 NonFaller folder).",
+      "processing_level": [
+        "resampled"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Confirmed exact participant/trial overlap with bargiotas21 (9 Faller subjects, 18 trials; verified via canonical trials.signal_sha256 and registered in catalog/participant_overlap.json). Do not pool both datasets without deduplicating.",
+        "Per Audiffren et al. (2016) PLOS ONE, recruitment excluded impairments unrelated to balance control rather than restricting strictly to healthy community-dwelling adults; see catalog/participant_overlap.json for overlap deduplication rules.",
+        "25 Hz resampled Wii Balance Board COP; 19.92-24.96 s trials (499-625 samples)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "funato16",
+      "status": "included",
+      "year": 2016,
+      "title": "Smooth enlargement of human standing sway by instability due to weak reaction floor and noise",
+      "doi_data": "10.5061/dryad.40j0j",
+      "doi_data_concept": null,
+      "doi_article": "10.1098/rsos.150570",
+      "version": "2015",
+      "repository": "Dryad",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Funato15/data",
+      "notebook": "notebooks/funato16_integration.py",
+      "bibtex_keys": [
+        "funato16_article",
+        "funato16_data"
+      ],
+      "eligible_scope": "All 66 six-minute quiet-standing trials (9 subjects; fixed floor and passive rotational floor).",
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Includes quiet standing plus continuous-floor-tilt perturbation trials; filter by condition for quiet standing.",
+        "Rotational-floor tilt angle (200 Hz rotary encoder) was recorded in the study but not deposited, and the force-plate mounting offset relative to the rotating platform axis is unstated."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "laboissiere16",
+      "status": "included",
+      "year": 2016,
+      "title": "Relationship between spectral characteristics of spontaneous postural sway and motion sickness susceptibility",
+      "doi_data": "10.5061/dryad.c1jr3",
+      "doi_data_concept": null,
+      "doi_article": "10.1371/journal.pone.0144466",
+      "version": "2016-11-30",
+      "repository": "Dryad",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Laboissiere16/data",
+      "notebook": "notebooks/laboissiere16_integration.py",
+      "bibtex_keys": [
+        "laboissiere16_article",
+        "laboissiere16_data"
+      ],
+      "eligible_scope": "All 110 quiet-standing trials (Exp1: 43 subjects oe/ce; Exp2: 24 subjects oe).",
+      "processing_level": [
+        "filtered"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Pre-filtered COP series (100 Hz, 3,000 samples spanning 0-29,990 ms) from a motion-sickness susceptibility protocol; all 113 extracted files verified byte-for-byte against the inner Dryad ZIP.",
+        "Axis-assignment caveat (D-8): upstream Dryad column labels (cop_ml/cop_ap) are preserved verbatim, but the column labelled ML exhibits a ~30 mm offset and larger sway SD than AP in 68/110 trials; axis_confidence is marked 'unverified' in harmonization_map.json pending author confirmation."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "lions16",
+      "status": "included",
+      "year": 2016,
+      "title": "Postural Control Can Be Well Maintained by Healthy, Young Adults in Difficult Visual Task, Even in Sway-Referenced Dynamic Conditions",
+      "doi_data": "10.1371/journal.pone.0164400",
+      "doi_data_concept": null,
+      "doi_article": "10.1371/journal.pone.0164400",
+      "version": "PLOS ONE S1/S2",
+      "repository": "PLOS ONE",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Lions16/data",
+      "notebook": "notebooks/lions16_integration.py",
+      "bibtex_keys": [
+        "lions16_article"
+      ],
+      "eligible_scope": "All 144 standing trials (12 subjects x 2 visual tasks x 2 platform conditions x 3 reps) plus simultaneous eye-tracking events.",
+      "processing_level": [
+        "sensor_raw",
+        "derived_events"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Includes dynamic sway-referenced ('MOBILE') surface and visual-search ('SEARCH') trials alongside quiet standing ('FREE' + 'STABLE'). Cross-clock duration agreement between 50 Hz Framiral COP and 10 Hz platform inclination is verified <= 0.25 s on all 72 mobile trials.",
+        "Eye-tracker table (eye_tracking.parquet) contains 11,007 derived saccade events with associated fixation-duration fields (no separate blink records); three trials have zero linked eye events (S01A_FREE_STABLE_I8, S02A_SEARCH_MOBILE_I3, S07A_SEARCH_MOBILE_I3). Eye-event clock synchronization against Framiral COP is UNVERIFIED (clock_sync_status='unverified'; 1,787 matched events across 121 trials extend past max(cop.time)+20 ms, up to 36.998 s vs 30.54-30.60 s COP, LIO-01).",
+        "Severe upstream eye-event outliers are preserved verbatim and flagged via machine-readable qc_* columns on eye_tracking.parquet (LIO-02): 133 mean_velocity > 1,000 deg/s, 923 peak_velocity > 1,000 deg/s (174 > 2,000; 6 > 10,000, max 77,086.27 deg/s), 10 amplitude > 90 deg (max 234.18 deg vs ~21 deg stimulus), and 8 rows with |max_velocity| < |mean_velocity|.",
+        "Dataset distributed as PLOS ONE article supporting-information files S1 (10.1371/journal.pone.0164400.s001, oculomotor DATA_EYEBRAINN.xls) and S2 (10.1371/journal.pone.0164400.s002, postural Framiral .xls files); recorded in source.component_sources.",
+      "Ten search trials where the participant found the target early (6 stable, 4 mobile; last eye event < 28 s, matching Lions et al. Table 1) are flagged qc_recommended_include=False with qc_reasons=['task_ended_early'] (D-7)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "signals": [
+          "sensor_raw"
+        ],
+        "inclination": [
+          "sensor_raw"
+        ],
+        "eye_tracking": [
+          "derived_events"
+        ]
+      },
+      "component_sources": [
+        {
+          "component": "S1",
+          "title": "Oculomotor (e(ye)BRAIN) event workbook DATA_EYEBRAINN.xls (S1 File)",
+          "doi": "10.1371/journal.pone.0164400.s001",
+          "creators": [
+            "Lions, Cynthia",
+            "Bucci, Maria Pia",
+            "Bonnet, C\u00e9drick"
+          ],
+          "repository": "PLOS ONE",
+          "license_spdx": "CC-BY-4.0",
+          "source_match": "DATA_EYEBRAINN.xls"
+        },
+        {
+          "component": "S2",
+          "title": "Postural (Framiral) raw .xls files (S2 File)",
+          "doi": "10.1371/journal.pone.0164400.s002",
+          "creators": [
+            "Lions, Cynthia",
+            "Bucci, Maria Pia",
+            "Bonnet, C\u00e9drick"
+          ],
+          "repository": "PLOS ONE",
+          "license_spdx": "CC-BY-4.0",
+          "source_match": "pone.0164400.s002/DATA_FRAMIRAL/*.xls"
+        }
+      ]
+    },
+    {
+      "id": "santos16",
+      "status": "included",
+      "year": 2016,
+      "title": "A public data set of human balance evaluations",
+      "doi_data": "10.6084/m9.figshare.3394432.v2",
+      "doi_data_concept": "10.6084/m9.figshare.3394432",
+      "doi_article": "10.7717/peerj.2648",
+      "version": "v2",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Santos16/data",
+      "notebook": "notebooks/santos16_integration.py",
+      "bibtex_keys": [
+        "santos16_article",
+        "santos16_data"
+      ],
+      "eligible_scope": "All 1,930 sixty-second quiet-standing trials across 163 participants (Firm/Foam x Open/Closed).",
+      "processing_level": [
+        "filtered"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "One duplicate pair of trials in source (BDS00973 and BDS00974, asserted dynamically); preserved verbatim and documented.",
+        "In the private integration layer, per-subject exact session timestamps, demographic text, and free-text medical history are carried verbatim in trials.parquet; in the Option-A public export (public Parquet), those sensitive columns (date, illness_2, medication, ortho_prosthesis_2, disability_2, nationality, skin_color) are dropped and age is coarsened to floor(age) per catalog/public_privacy_policy.json (see docs/privacy_review.md)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "santos17",
+      "status": "included",
+      "year": 2017,
+      "title": "A data set with kinematic and ground reaction forces of human balance",
+      "doi_data": "10.6084/m9.figshare.4525082.v1",
+      "doi_data_concept": "10.6084/m9.figshare.4525082",
+      "doi_article": "10.7717/peerj.3626",
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Santos17/data",
+      "notebook": "notebooks/santos17_integration.py",
+      "bibtex_keys": [
+        "santos17_article",
+        "santos17_data"
+      ],
+      "eligible_scope": "All 588 sixty-second quiet-standing trials across 49 participants (Rigid/Foam x Open/Closed) plus 49 static calibration trials.",
+      "processing_level": [
+        "filtered",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Marker and joint-angle NULLs are exclusively whole-trial absent channels (0 partial occlusions): 180 (trial, marker-channel) pairs across 26 trials (including cog_x/y/z absent in 14 trials: PDS33CF3, PDS33CR1, PDS33CR2, PDS33OF1, PDS33OF2, PDS33OR1, PDS33OR2, PDS34CF3, PDS34OF2, PDS34OF3, PDS37OR2, PDS43CF3, PDS43OF1, PDS44OF2), 150 (trial, angle-channel) pairs across 20 trials, and subject 49 lacking r_iliac_crest in static_markers. Exposed on trials (has_cog, n_missing_marker_channels, n_missing_angle_channels).",
+        "Three duplicate-kinematics trial pairs (6 trials: PDS41CF1/OF1, PDS41CF2/OF2, PDS41CF3/OF3, exposed via trials.qc_kinematics_duplicate_group and qc_kinematics_valid=False; asserted dynamically); preserved verbatim."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "grf": [
+          "filtered"
+        ],
+        "markers": [
+          "filtered",
+          "derived_trajectory"
+        ],
+        "static_markers": [
+          "filtered",
+          "derived_trajectory"
+        ],
+        "angles": [
+          "filtered",
+          "derived_trajectory"
+        ]
+      }
+    },
+    {
+      "id": "kerkman18",
+      "status": "included",
+      "year": 2018,
+      "title": "Muscle Activity, Ground Reaction Forces And Pointing Performance During Postural Control Tasks In Healthy Adults",
+      "doi_data": "10.5281/zenodo.1185196",
+      "doi_data_concept": "10.5281/zenodo.1185195",
+      "doi_article": null,
+      "version": "1.0",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Kerkman18/data",
+      "notebook": "notebooks/kerkman18_integration.py",
+      "bibtex_keys": [
+        "kerkman18_data"
+      ],
+      "eligible_scope": "All 738 thirty-second standing trials across 14 subjects (3 stability x 3 laser-pointing conditions).",
+      "processing_level": [
+        "uncalibrated_voltage"
+      ],
+      "approved_modality_exceptions": [
+        "EMG.zip (11.9 GB high-rate 36-channel sEMG) and video recordings omitted from integration for storage practicality."
+      ],
+      "known_qc_caveats": [
+        "Raw uncalibrated Kistler 9281B force-plate voltages (8 channels, V, 200 Hz); not calibrated to N or m. PDF Table 1 sensor spacing '0.12 x 0.20 m' likely represents Kistler 9281 half-offsets a/b (actual separation 0.24 x 0.40 m), so derived COP scale must be verified against calibration.",
+        "Coverage reconciled against PDF Table 1 (KER-1): observed 738 trials (S3 has all 54; S4 and S5 each miss repetition T6 in all 9 conditions -> 18 expected missing trials, asserted).",
+        "Twelve trials exhibit >5% vertical voltage-sum drop below subject median under identical load (KER-2, flagged via trials.qc_voltage_offset_anomaly and qc_recommended_include=False; FP_S2C1T1 has negative z3 throughout): FP_S2C1T1, FP_S2C6T1, FP_S2C1T2, FP_S3C1T6, FP_S3C1T5, FP_S2C4T2, FP_S11C6T4, FP_S11C6T3, FP_S3C2T2, FP_S3C2T1, FP_S2C3T2, FP_S2C4T1.",
+        "Subject ages reported to 0.01 y (see docs/privacy_review.md)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "hagio19",
+      "status": "included",
+      "year": 2019,
+      "title": "Data from: Effects of breathing movement on the reduction of postural sway during postural-cognitive dual tasking",
+      "doi_data": "10.5061/dryad.15b00t8",
+      "doi_data_concept": null,
+      "doi_article": "10.1371/journal.pone.0197385",
+      "version": "2019-05-17",
+      "repository": "Dryad",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "Hagio19/data",
+      "notebook": "notebooks/hagio19_integration.py",
+      "bibtex_keys": [
+        "hagio19_article",
+        "hagio19_data"
+      ],
+      "eligible_scope": "All 90 thirty-second trials (15 healthy young males x 2 stationary conditions QSt quiet standing and MASt mental arithmetic x 3 reps).",
+      "processing_level": [
+        "sensor_raw",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Force-plate channel mapping (fx12, fx34, fy14, fy23, fz1-4), units (N), 1,000 Hz rate, and plate-axis orientation are inferred from physical consistency (unit_status='inferred', documented in metadata.json); upstream READMEs do not state units/rates/channel order.",
+        "Six S01 trials (all S01 conditions, where S01_QSt_T02 and S01_QSt_T03 also share a duplicated force array) plus S02_QSt_T02 and S02_QSt_T03 show low force-kinematics coherence (|xcorr| <= 0.52 vs median 0.85); flagged via trials.qc_force_kinematics_coherence, qc_force_kinematics_mismatch, and qc_recommended_include (HAG-1)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "force": [
+          "sensor_raw"
+        ],
+        "angles": [
+          "derived_trajectory"
+        ],
+        "breathing": [
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "wang20",
+      "status": "included",
+      "year": 2020,
+      "title": "Standing Balance Experiment with Long Duration Random Pulses Perturbation",
+      "doi_data": "10.5281/zenodo.3819630",
+      "doi_data_concept": "10.5281/zenodo.3631957",
+      "doi_article": "10.1016/j.jneumeth.2020.108580",
+      "version": "1.0",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Wang20",
+      "notebook": "notebooks/wang20_integration.py",
+      "bibtex_keys": [
+        "wang20_article",
+        "wang20_data"
+      ],
+      "eligible_scope": "12 five-minute quiet-standing trials (Q1 pre-perturbation, Q2 post-perturbation) across 6 final-protocol subjects (Subj03-Subj08); perturbed trials P1/P2 excluded under quiet-standing scope, and pilot subjects Subj01-Subj02 excluded by upstream Processed_Data.",
+      "processing_level": [
+        "sensor_raw",
+        "gap_filled",
+        "filtered",
+        "derived_inverse_dynamics"
+      ],
+      "approved_modality_exceptions": [
+        "Raw_Data.zip omitted in favor of Processed_Data (100 Hz); pre-gap-fill marker missingness preserved in marker_quality.parquet."
+      ],
+      "known_qc_caveats": [
+        "Per upstream Data_Processing_Main.m and RegainYm.m, fp1_mom_y is reconstructed from analog voltages with hard-coded calibration and evaluated at (time - 0.01 s) in every trial (W20-1); horizontal COP derived from fp1_mom_x/z and fp1_for_y is unaffected.",
+        "Subj03_0001 GRF is unusable due to a loaded-tare offset (fp1_for_y mean -2.21 N plus a single-frame +797.06 N upstream spike at t=226.76 s); flagged via trials.qc_grf_valid=False and qc_recommended_include=False (W20-2).",
+        "All 11 valid trials exhibit a steady ML shear force offset in fp1_for_z (-12 to -18 N, median -15.8 N, ~2-3% BW; W20-3) that must be demeaned before horizontal GRF analysis.",
+        "Pilot participants (P1, P2) excluded due to protocol deviation (Standing_Balance_Experiment.pdf p. 34); their quiet trials exist only in unintegrated Raw_Data.zip (MD5 2397b6a587e4adff394452ec2733d4a7 pinned in metadata).",
+      "Bilateral marker-label inversions in source kinematics (D-11) are flagged in trials.qc_reasons: 'marker_labels_swapped' for Subj06_0001 and Subj07_0001 (lacr_z < racr_z), and 'marker_sternum_below_xiphoid' for 5 trials with strn_y < xyph_y; force-plate COP/GRF channels are unaffected."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "grf": [
+          "sensor_raw"
+        ],
+        "motion": [
+          "filtered",
+          "derived_inverse_dynamics"
+        ],
+        "markers": [
+          "gap_filled"
+        ]
+      }
+    },
+    {
+      "id": "aprigio21",
+      "status": "included",
+      "year": 2021,
+      "title": "Dataset for \"Lower limb muscle fatigability is not associated with changes in movement strategies for balance control in the upright stance\"",
+      "doi_data": "10.17632/xbgx8gbyms.4",
+      "doi_data_concept": "10.17632/xbgx8gbyms",
+      "doi_article": "10.1016/j.humov.2020.102588",
+      "version": "v4",
+      "repository": "Mendeley Data",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "Aprigio21/data",
+      "notebook": "notebooks/aprigio21_integration.py",
+      "bibtex_keys": [
+        "aprigio21_article",
+        "aprigio21_data"
+      ],
+      "eligible_scope": "All 82 ~120 s quiet-standing trials (41 healthy adults x pre_fatigue phase 0 and post_fatigue phase 2) at 1,000 Hz; fatiguing contraction phase 1 excluded.",
+      "processing_level": [
+        "filtered",
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "COP signals are low-pass filtered upstream (cutoff undocumented; PSD falls to quantization floor >100 Hz); EMG is sensor-raw.",
+        "Start-of-trial step transient present in COP across post-intervention trials and selected pre trials (APR-1); usable stationary windows exposed via trials.qc_window_start_s and qc_window_end_s.",
+        "Five trials contain phase-boundary discontinuities where upstream slicing cut across the heel-rise transition (APR-2, flagged in trials.qc_reasons=['filter_edge_transient', 'phase_boundary_transition']); all five remain qc_recommended_include=True within their trimmed stationary qc_window_start_s..qc_window_end_s.",
+        "Subject S0037 has an inverted AP COP axis (heel-rise AP shift -45.8 mm vs +51..+133 mm in the other 40 subjects; preserved verbatim, exposed via subjects.heel_rise_ap_shift_mm, qc_cop_ap_sign_inverted, and qc_recommended_include=False on S0037_pre_fatigue and S0037_post_fatigue, APR-3).",
+        "EMG channel 1 is railed/offset (|mean| > 10*SD, ~-700 uV) in five trials (S0006_pre_fatigue, S0006_post_fatigue, S0007_pre_fatigue, S0007_post_fatigue, S0035_pre_fatigue); flagged via per-channel trials.qc_emg_ch1_invalid (APR-4)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "cop": [
+          "filtered"
+        ],
+        "emg": [
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "bargiotas21",
+      "status": "included",
+      "year": 2021,
+      "title": "Posturographic dataset of patients who suffer from Parkinsonian syndromes - eyes open and eyes closed",
+      "doi_data": "10.6084/m9.figshare.13852097.v1",
+      "doi_data_concept": "10.6084/m9.figshare.13852097",
+      "doi_article": "10.1371/journal.pone.0246790",
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Bargiotas21/data",
+      "notebook": "notebooks/bargiotas21_integration.py",
+      "bibtex_keys": [
+        "bargiotas21_article",
+        "bargiotas21_data"
+      ],
+      "eligible_scope": "All 246 quiet-standing EO/EC trials across 123 patients with Parkinsonian syndromes (24 Fallers, 99 Non-Fallers).",
+      "processing_level": [
+        "resampled"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Confirmed exact participant/trial overlap with audiffren16 (9 Faller subjects, 18 trials; verified via canonical trials.signal_sha256 and registered in catalog/participant_overlap.json). Do not pool both datasets without deduplicating.",
+        "25 Hz resampled Wii Balance Board COP; 10.16-24.96 s trials (255-625 samples)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "boari21",
+      "status": "included",
+      "year": 2021,
+      "title": "A dataset with ground reaction forces of human balance in Parkinson's disease",
+      "doi_data": "10.6084/m9.figshare.13530587.v6",
+      "doi_data_concept": "10.6084/m9.figshare.13530587",
+      "doi_article": "10.3389/fnins.2022.865882",
+      "version": "v6",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Boari21/data",
+      "notebook": "notebooks/boari21_integration.py",
+      "bibtex_keys": [
+        "boari21_data",
+        "boari21_article"
+      ],
+      "eligible_scope": "765 complete 30 s quiet-standing trials plus 2 early-stopped trials (PDPDS11_on_us ec_1 and PDPDS11_on_us ec_2; PDPDS11_on_us ec_3 was not collected) across 32 participants with Parkinson's disease (ON/OFF medication, rigid/foam surface, EO/EC).",
+      "processing_level": [
+        "filtered"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Upstream COP channels (cop_ap, cop_ml) are mean-removed per trial (max |per-trial mean| < 3e-15 m) while force-plate moments are not centered (BOA-1); absolute COP position/weight-shift cannot be analyzed and moment-axis sign correspondence is documented in metadata.",
+        "Two trials stopped early before 30 s (PDPDS11_on_us ec_1 and PDPDS11_on_us ec_2, flagged via qc_recommended_include=False) and one trial was not collected (PDPDS11_on_us ec_3, asserted in expected-set coverage check, BOA-2/BOA-3).",
+        "In the private integration layer, rich clinical/surgical/comorbidity free-text history paired with demographics for 32 PD participants is preserved verbatim in subjects.parquet; in the Option-A public export (public Parquet), those free-text medical/surgical columns are dropped per catalog/public_privacy_policy.json (see docs/privacy_review.md).",
+        "BOA-4: Upstream horizontal GRF (grf_ap, grf_ml) and moments (m_ap, m_ml) exhibit an exact cohort-split frame rotation at subject 19/20 (exposed via trials.force_moment_frame_cohort, D-5): across subjects_01_19 (455 trials), m_ml/grf_v correlates with +cop_ml (median r ~ +0.93) and m_ap/grf_v with +cop_ap (+0.95) while bandpass grf_ap/grf_ml are swapped vs COP; across subjects_20_32 (312 trials), m_ml/grf_v correlates with -cop_ap (-0.95) and m_ap/grf_v with +cop_ml (+0.91) while horizontal GRF aligns with COP. cop_ap, cop_ml, and grf_v (median ~680-703 N) are consistent across all 32 subjects, and harmonization uses boari21 GRF as vertical-only (grf_v)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "streepey21",
+      "status": "included",
+      "year": 2021,
+      "title": "Body Sway When Standing and Listening to Music Modified to Reinforce Virtual Reality Environment Motion",
+      "doi_data": "10.13026/x32c-cz47",
+      "doi_data_concept": null,
+      "doi_article": "10.1371/journal.pone.0258000",
+      "version": "1.0.0",
+      "repository": "PhysioNet",
+      "license_spdx": "ODC-BY-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Streepey21/data",
+      "notebook": "notebooks/streepey21_integration.py",
+      "bibtex_keys": [
+        "streepey21_article",
+        "streepey21_data"
+      ],
+      "eligible_scope": "334 ~60 s quiet-standing trials (59,985-60,001 samples) plus 1 truncated 1.47 s trial (S07_WL1, 1,471 samples) across 28 healthy young adults under 3 VR visual x 4 music conditions (S19_ECR not collected).",
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "S07_WL1 is truncated at 1,471 samples (1.47 s; flagged qc_recommended_include=False, qc_reasons=['short_truncated_1471']); S18_ECL1 has a single 4 ms step on its final sample (flagged qc_reasons=['final_step_4ms_anomaly'], STR-1).",
+        "PhysioNet README states 'Twenty-eight subjects (13 male; 18 female)' (13+18=31 vs 28 subject directories; no per-subject sex column provided)."
+      ],
+      "exclusion_reason": null
+    },
+    {
+      "id": "maudsleybarton23",
+      "status": "included",
+      "year": 2023,
+      "title": "KINECAL",
+      "doi_data": "10.13026/vvkp-ct80",
+      "doi_data_concept": "10.13026/8bsb-ch59",
+      "doi_article": null,
+      "version": "1.0.3",
+      "repository": "PhysioNet",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "MaudsleyBarton23/data",
+      "notebook": "notebooks/maudsleybarton23_integration.py",
+      "bibtex_keys": [
+        "maudsleybarton23_data"
+      ],
+      "eligible_scope": "All 446 unique pre-stacked unfiltered 30 Hz static-balance Kinect v2 skeleton trials across 90 adults aged 23->89 (HA/NF/FHs/FHm) in 6 static conditions (firm/foam EO/EC, semi-tandem, tandem).",
+      "processing_level": [
+        "sensor_raw",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [
+        "Depth imagery (.bin, ~86 GB), dynamic tasks (STS-5, 3m-walk, TUG), derived sway_metrics.csv summaries, verbose cached_skeletons*.csv duplicates, and uncached Unilateral-Stance/Ramp per-frame skel/*.txt folders omitted for storage practicality."
+      ],
+      "known_qc_caveats": [
+        "Trial SPPB703_semi_tandem_balance has an upstream Kinect tracking/foot-swap jump mid-trial (MAU-1, flagged via trials.qc_max_1s_com_shift, qc_reasons, and qc_recommended_include=False).",
+        "30 trials are flagged shorter than their upstream start_end.csv 20 s window (qc_shorter_than_window=True; 31 trials have <590 frames overall including 1 without start_end.csv), 31 trials lack start_end.csv altogether (distinguished via trials.window_source_status in {'source_start_end_csv', 'inferred_full_recording'}), and SPPB60_tandem_balance specifies start_sec=3.0 (exposed via trials.qc_window_start_frame and qc_window_stop_frame, MAU-01).",
+        "Upstream 'com' (joint 25) is a 3-joint centroid proxy (SpineMid, HipLeft, HipRight), not a full anthropometric whole-body CoM (MAU-3); spine_base is non-zero at frame 0 because upstream dropped the reference frame (MAU-4).",
+        "Participant age >89 is top-coded verbatim as '>89' (HIPAA safe harbor; see docs/privacy_review.md)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "com": [
+          "derived_trajectory"
+        ],
+        "kinect": [
+          "sensor_raw",
+          "derived_trajectory"
+        ]
+      }
+    },
+    {
+      "id": "engel25",
+      "status": "included",
+      "year": 2025,
+      "title": "Sway frequencies may predict postural instability in Parkinson's disease: Data",
+      "doi_data": "10.5281/zenodo.13277579",
+      "doi_data_concept": "10.5281/zenodo.8112964",
+      "doi_article": "10.1186/s12984-025-01570-7",
+      "version": "v2",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Engel25/data",
+      "notebook": "notebooks/engel25_integration.py",
+      "bibtex_keys": [
+        "engel25_article",
+        "engel25_data"
+      ],
+      "eligible_scope": "All 330 thirty-second quiet-standing eyes-open trials (10 per subject in static VR tunnel) across 33 participants (18 PD ON medication, 15 age-matched HC).",
+      "processing_level": [
+        "filtered",
+        "resampled",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [
+        "Spectrograms.mat (3.67 GB derived wavelet spectrograms) omitted; all time-series modalities (COP, CoM, 25 Kinect v2 joints) integrated from RawTimecourses.mat."
+      ],
+      "known_qc_caveats": [
+        "WBB cop_ap (+anterior) and Kinect com_ap / <joint>_z (+posterior) have opposite AP polarity (detrended corr median -0.874 across all 308 trials with complete CoM, ENG-1); per-column positive_direction is declared in metadata.json, and Kinect axes are pitched ~7.5 deg downward from gravity.",
+        "All 330 trials (33 subjects: 18 PD ON medication + 15 HC; 308 trials with complete CoM) asserted via expected-set coverage check; COP, CoM, and Kinect series were resampled to 50 Hz with upstream Gaussian filtering.",
+        "Unsynchronized-device lag caveat (D-4): Kinect CoM lags WBB COP by ~0.31 s (10th-90th percentile 0.23-0.41 s) across all 308 records because the two sensors were not hardware-synchronized. In harmonization, both per-modality COP and Kinect CoM signals/features are retained, per-record lag is published in records.cop_com_lag_s, and cop_signals.cogv_* is computed via Caron (1997) rather than pairing unsynchronized Kinect CoM onto the COP clock."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "cop": [
+          "filtered",
+          "resampled"
+        ],
+        "com": [
+          "filtered",
+          "resampled",
+          "derived_trajectory"
+        ],
+        "kinect": [
+          "filtered",
+          "resampled",
+          "derived_trajectory"
+        ]
+      }
+    },
+    {
+      "id": "mangalam25",
+      "status": "included",
+      "year": 2025,
+      "title": "A multimodal biomechanical and eye-tracking dataset of suprapostural coordination in healthy young adults",
+      "doi_data": "10.6084/m9.figshare.28166939.v1",
+      "doi_data_concept": "10.6084/m9.figshare.28166939",
+      "doi_article": "10.1038/s41597-025-05642-0",
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Mangalam25/data",
+      "notebook": "notebooks/mangalam25_integration.py",
+      "bibtex_keys": [
+        "mangalam25_article",
+        "mangalam25_data"
+      ],
+      "eligible_scope": "All 384 standing trials across 48 participants (NB/WB x NT/WT x 2 reps) plus 48 static trials.",
+      "processing_level": [
+        "sensor_raw",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [
+        "Excluded eyeGaze.zip (384 members, 18 cols: eye-gaze plus 6 head-IMU accelerometer/gyroscope channels), pupil.zip, and markers.zip (>15 GB raw) per storage policy; excluded archives are inventoried and hashed with role='excluded' in sources.parquet (MAN-4)."
+      ],
+      "known_qc_caveats": [
+        "Four dynamic trials have unusable/swapped GRF axes or unloaded segments (p10_WBNT_01 has vertical load in fx; p11_WBWT_02, p22_NBNT_01, p38_WBNT_01 have partial unload/signal defects) and p09 static GRF is anomalous (MAN-1); flagged via trials.grf_qc and qc_recommended_include.",
+        "Vertical GRF is NOT calibrated to body weight: per-trial -mean(fz)/(mass*g) has median 1.651 (range 1.089-2.321) on rigid surface, median 1.702 on wobble board, and 0.43-2.33 in static trials, stable within subject (MAN-2).",
+        "Exact member sets (including missing p44_WBWT_02 jointAngle and p02_NBWT_02 pointerPath) and expected short series (16 CoM < 30,000 frames; 4 COP < 300,000) are asserted (MAN-3). Partial NULL rows in joint_angles (3,419 rows across 12 trials) and pointer_projection (6,253 rows across 4 trials) are exposed via trials.n_missing_joint_angle_rows and trials.n_missing_pointer_proj_rows.",
+      "Upstream CoM clock shift (MAN-4 / D-3): 6 short-CoM trials had leading or interior missing frames deleted and time renumbered from 0.01 s upstream (p03_NBWT_01, p14_NBWT_02, p40_WBNT_02, p40_WBWT_01, p40_WBWT_02, p44_WBWT_02; COP-CoM lag up to +1.76 s). Flagged qc_com_valid=False with qc_reasons=['com_clock_shifted_upstream'] so harmonization omits their shifted CoM while retaining valid COP."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "cop": [
+          "sensor_raw"
+        ],
+        "static_cop": [
+          "sensor_raw"
+        ],
+        "grf": [
+          "sensor_raw"
+        ],
+        "static_grf": [
+          "sensor_raw"
+        ],
+        "com": [
+          "derived_trajectory"
+        ],
+        "joint_angles": [
+          "derived_trajectory"
+        ],
+        "pointer_projection": [
+          "derived_trajectory"
+        ],
+        "pointer_path": [
+          "derived_trajectory"
+        ]
+      }
+    },
+    {
+      "id": "oreilly25",
+      "status": "included",
+      "year": 2025,
+      "title": "Balance board EMG and Stabilometer data",
+      "doi_data": "10.6084/m9.figshare.29594546.v1",
+      "doi_data_concept": "10.6084/m9.figshare.29594546",
+      "doi_article": "10.1016/j.isci.2024.111613",
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "OReilly25/data",
+      "notebook": "notebooks/oreilly25_integration.py",
+      "bibtex_keys": [
+        "oreilly25_article",
+        "oreilly25_data"
+      ],
+      "eligible_scope": "30 documented paired wobble-board trials across 3 subjects (oreilly25_s01..oreilly25_s03 in public export; verified 30/30 by 8-muscle EMG cross-correlation). 20 additional undocumented Pilot/Unlabeled trials are integrated and flagged for exclusion from participant-level pooling.",
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Board rests on its mechanical stop at trial start in 42/50 trials (<= -14 deg, median 0.95 s before lift-off), |angle| >= 15 deg in 12.5% of all samples, and 8,551/87,016 samples within the post-initial window still contact the mechanical stop across all 30 recommended trials (ORE-1); exposed via trials.t_first_off_stop_s, frac_at_stop, n_stop_samples_in_window, max_contiguous_stop_free_s, qc_window_start_s/end_s, and qc_recommended_include.",
+        "Sample 0 of stabilometer angle is 0.000 artifact in upstream files; EMG uses integer primary key (trial, sample) because rounded float timestamps alternate 0.6/0.7 ms (ORE-3).",
+        "Upstream short subject codes are replaced with opaque identifiers (oreilly25_s01..oreilly25_s03) and Noraxon recording timestamps are stripped in the public export (see docs/privacy_review.md)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "signals": [
+          "sensor_raw"
+        ],
+        "emg": [
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "cherian26",
+      "status": "included",
+      "year": 2026,
+      "title": "FreeMoCap Validation Dataset: Multi-Camera Markerless Motion Capture of Treadmill Gait and Standing Balance",
+      "doi_data": "10.5281/zenodo.23041223",
+      "doi_data_concept": "10.5281/zenodo.23041222",
+      "doi_article": null,
+      "version": "1.0",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Cherian26/data",
+      "notebook": "notebooks/cherian26_integration.py",
+      "bibtex_keys": [
+        "cherian26_data"
+      ],
+      "eligible_scope": "48 mCTSIB quiet-standing epochs (primary analysis unit, 4 conditions x 2 sessions x 6 subjects) sliced from 12 continuous multi-camera captures.",
+      "processing_level": [
+        "aligned",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Use mCTSIB epochs (epochs.parquet) as the primary quiet-standing unit rather than whole continuous captures (CHE-1); Qualisys keypoints are anatomical joint centres rather than skin markers.",
+        "Half-open epoch boundary rule follows upstream description; ZIP archives verified against SHA256SUMS.txt."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "com": [
+          "aligned",
+          "derived_trajectory"
+        ],
+        "qualisys": [
+          "aligned",
+          "derived_trajectory"
+        ],
+        "mediapipe": [
+          "aligned",
+          "derived_trajectory"
+        ],
+        "rtmpose": [
+          "aligned",
+          "derived_trajectory"
+        ],
+        "vitpose": [
+          "aligned",
+          "derived_trajectory"
+        ]
+      }
+    },
+    {
+      "id": "copeland26",
+      "status": "included",
+      "year": 2026,
+      "title": "Multimodal Synchronized Motion Capture, Force Plate, and Radar Dataset of the One-Legged Stand Test for Fall-Risk Assessment",
+      "doi_data": "10.13026/46hn-6b25",
+      "doi_data_concept": null,
+      "doi_article": "10.1038/s41597-026-06831-1",
+      "version": "1.0",
+      "repository": "PhysioNet",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Copeland26/data",
+      "notebook": "notebooks/copeland26_integration.py",
+      "bibtex_keys": [
+        "copeland26_article",
+        "copeland26_data"
+      ],
+      "eligible_scope": "1,089 positive stable one-legged-stand intervals (825 break-terminated, 264 right-censored; note 204 positive intervals are < 1 s and require metric-specific minimum duration for sway/spectral analyses) across 335 force-plate/mocap captures from 32 participants; 152 attempts have no positive stable interval.",
+      "processing_level": [
+        "sensor_raw",
+        "derived_events"
+      ],
+      "approved_modality_exceptions": [
+        "OLST_QTM/ (6.01 GB proprietary .qtm project files) and Processed/Radar_RDMs/ (4.95 GB 2D radar imagery) omitted."
+      ],
+      "known_qc_caveats": [
+        "264 of 1,089 positive stable intervals have t_break IS NULL and are right-censored at the labeled window end (not touchdowns, COP-1); exposed via attempts.is_stable_interval_censored and stable_end_reason (825 break / 264 right_censored / 152 none). Use survival analysis or filter uncensored intervals.",
+        "Plate-to-lab transform resolved (COP-2): raw plate forces are action applied onto the plate in a Z-down local frame (verified against pelvis acceleration), mapping to lab reaction force GRF_lab = (fy, fx, fz) and approximate COP_lab = (cx - cop_y, cy - cop_x) within ~0.24 deg of ForcePlate_Settings.xlsx measured plate corners (local COP-moment identity verified to <=1.2e-5 mm on all 23,320,012 rows with fz > 50 N).",
+        "Unloaded force plates emit an exact (0, 0) COP sentinel (8,306,253 rows, all fz <= 7.78 N); 5,770 loaded rows (fz >= 50 N) fall outside plate bounds; 44 GRF rows at sample 48000 are NULL and 179 marker frames are (0,0,0) (COP-3). Use stance-plate COP with fz > 50 N.",
+        "Trial 45_TRLGL_V2 has 0 attempts; trial 35_MNTRL_V4 has no force-plate data (exposed via attempts.has_forceplate/has_mocap); excluded OLST_QTM archive contains 2 unique captures (12_MNTRL_V1, 51_TRLGR_V3) not present in CSV folders (COP-6).",
+        "204 of 1,089 positive stable intervals are shorter than 1 s (meaningful for survival/duration analysis, insufficient for sway/spectral metrics), and 7 positive stable endpoints extend up to 1.44 s beyond radar-aligned mocap_end_time while remaining within the actual MOCAP/ForcePlate recording (COP-01).",
+      "Bilateral marker-label swap (D-11): trial 13_MNTRL_V2 has left/right upper-body markers swapped (shoulder_l_y < shoulder_r_y); flagged qc_recommended_include=False with qc_reasons=['marker_labels_swapped']."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "attempts": [
+          "derived_events"
+        ],
+        "grf": [
+          "sensor_raw"
+        ],
+        "markers": [
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "fukuchi26",
+      "status": "included",
+      "year": 2026,
+      "title": "PPDS: plantar pressure data set",
+      "doi_data": "10.5281/zenodo.24544934",
+      "doi_data_concept": "10.5281/zenodo.14674775",
+      "doi_article": null,
+      "version": "1.1.1",
+      "repository": "Zenodo",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Fukuchi26/data",
+      "notebook": "notebooks/fukuchi26_integration.py",
+      "bibtex_keys": [
+        "fukuchi26_data"
+      ],
+      "eligible_scope": "All 95 eyes-open 10 s quiet-standing trials (condition = 'ss') at 10 Hz across 95 participants; gait conditions excluded.",
+      "processing_level": [
+        "plantar_pressure_grid",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [
+        "Plantar pressure quiet-standing subset (ss) of PPDS v1.1.1; local runs require explicit source directory or opt-in --ppds-cache flag (CAT-1)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "signals": [
+          "derived_trajectory"
+        ],
+        "standing_maps": [
+          "plantar_pressure_grid"
+        ],
+        "pressure": [
+          "plantar_pressure_grid"
+        ]
+      }
+    },
+    {
+      "id": "jensenius26",
+      "status": "included",
+      "year": 2026,
+      "title": "Headphones-Speakers (HpSp): A Multimodal Dataset of Human Standstill and Micromotion to Music",
+      "doi_data": "10.5281/zenodo.22040643",
+      "doi_data_concept": "10.5281/zenodo.21804176",
+      "doi_article": "10.3389/fpsyg.2020.00698",
+      "version": "2.1.4",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Jensenius26/data/HpSp",
+      "notebook": "notebooks/jensenius26_integration.py",
+      "bibtex_keys": [
+        "jensenius26_article",
+        "jensenius26_data",
+        "jensenius26_umbrella"
+      ],
+      "eligible_scope": "All 86 standstill sessions (42 subjects; 80 sessions with 13 silence/music segments each). Upstream paper inclusion filters (filter_35_headphones_or_speakers, filter_34_who_moves_to_music) carried on subjects and trials.",
+      "processing_level": [
+        "sensor_raw",
+        "gap_filled",
+        "resampled",
+        "filtered"
+      ],
+      "approved_modality_exceptions": [
+        "Excluded room_sound/ (1 Hz derived ambient acoustic series) and audio stimulus files as non-biomechanical modalities (JEN-5)."
+      ],
+      "known_qc_caveats": [
+        "Balance-board pairing clock anomaly in S32/S33 (S32 balance file recorded before its paired mocap session) and +5..+84 s wall-clock skew between the balance-board computer and mocap computer across recording weeks (JEN-1, JEN-2, D-2); exposed via balance_files.parquet and trials.balance_clock_skew_s / balance_usable (diagnostic for file pairing only). Relative balance time (timestamp_ms - min(timestamp_ms))/1000 is already aligned to mocap time to ~0.2 s; do NOT add balance_clock_skew_s when aligning balance samples to mocap segments.",
+        "subjects.hp_sp_first normalized to {'headphones', 'speakers'} with upstream typos preserved in hp_sp_first_source (JEN-3).",
+        "Accelerometer actual rates vary widely (14/85 sessions < 120 Hz; S13_speakers_01 ~14 Hz) and 25.4% of rows are all-NULL dead sensors blanked upstream; full per-sensor diagnostics carried in accelerometer_provenance.parquet (JEN-5).",
+        "Wii Balance Board sensor spacing uses source 433 x 228 mm (Leach et al. report 238 mm -> ~4% cop_y scale uncertainty); all 381 ZIP members verified against SHA256SUMS.txt (JEN-6). Possible unlinked participant overlap with later Oslo Standstill editions (catalog/participant_overlap.json).",
+        "Upstream analysis_windows.tsv defines standstill windows on the usable-span clock rather than mocap file start (JEN-01); exposed separately as trials.usable_span_start_s / usable_span_end_s with window_clock_status ('recording_aligned' vs 'usable_span_offset_unknown' for 2 sessions where qc_window_start_s/end_s are NULL)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "balance": [
+          "sensor_raw"
+        ],
+        "markers": [
+          "sensor_raw",
+          "gap_filled"
+        ],
+        "accelerometers": [
+          "resampled",
+          "filtered"
+        ],
+        "breathing": [
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "lau26",
+      "status": "included",
+      "year": 2026,
+      "title": "Comparison of methods for determining parameters related to ankle joint quasi-stiffness during quiet standing",
+      "doi_data": "10.5683/SP3/KUDTGD",
+      "doi_data_concept": null,
+      "doi_article": "10.1371/journal.pone.0338581",
+      "version": "1.0",
+      "repository": "Borealis",
+      "license_spdx": "CC0-1.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "Lau26/data",
+      "notebook": "notebooks/lau26_integration.py",
+      "bibtex_keys": [
+        "lau26_article",
+        "lau26_data"
+      ],
+      "eligible_scope": "All 22 quiet-standing 130 s trials (11 healthy young males x eyes open quietopen and eyes closed quietclosed); perturbation (trial), voluntary-sway (VolunSway), and resting EMG.Baseline structs excluded.",
+      "processing_level": [
+        "sensor_raw",
+        "uncalibrated_voltage",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [
+        "Excluded PAPPS perturbation condition (upstream PAPPS arrays are copied static arrays rather than active perturbation recordings) and non-quiet-standing conditions; integrates quietopen and quietclosed only."
+      ],
+      "known_qc_caveats": [
+        "Observed CoM z range is 855-1,022 mm (x corresponds to AP sway); subject names and experiment dates stripped during integration (verified in docs/privacy_review.md)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "com": [
+          "derived_trajectory"
+        ],
+        "force_plate": [
+          "sensor_raw",
+          "uncalibrated_voltage"
+        ],
+        "emg": [
+          "sensor_raw",
+          "uncalibrated_voltage"
+        ]
+      }
+    },
+    {
+      "id": "leeuwis26",
+      "status": "included",
+      "year": 2026,
+      "title": "Energetic cost of weight shifting and asymmetric weight-bearing during standing in humans",
+      "doi_data": "10.34894/IB09YA",
+      "doi_data_concept": null,
+      "doi_article": "10.1152/japplphysiol.00294.2026",
+      "version": "2.1",
+      "repository": "DataverseNL",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "Leeuwis26/data",
+      "notebook": "notebooks/leeuwis26_integration.py",
+      "bibtex_keys": [
+        "leeuwis26_article",
+        "leeuwis26_data"
+      ],
+      "eligible_scope": "All 20 static symmetric Baseline ('B') 190 s trials (20 healthy adults: S04..S24 excluding S10); dynamic Shifting ('S') and Asymmetric ('A') conditions excluded.",
+      "processing_level": [
+        "sensor_raw",
+        "gap_filled",
+        "uncalibrated_voltage"
+      ],
+      "approved_modality_exceptions": [
+        "Breath-by-breath metabolic calorimetry (T_Met) and unused SVS analog channel omitted as non-sway channels."
+      ],
+      "known_qc_caveats": [
+        "Trailing upstream zero-filled EMG samples (19 trials x 48 samples plus S07_baseline 8,957 samples) are decoded to SQL NULL rather than retained as fake 0.0 V (LEE-1).",
+        "Upstream marker time is a linspace(min, max, Frames) artifact (dt = 0.0100004737 s, drifting up to 9 ms from 100 Hz analog); integer markers.frame and time_aligned = frame/100 are added so frame k aligns exactly with analog sample 10k (LEE-2).",
+        "EMG voltage is uncalibrated QTM amplifier analog output (unknown gain, 53-93 mV DC offsets, range +/-1.77 V, LEE-3). Per-marker occlusion fractions (e.g. S18 rcal 87.5% NULL) are exposed."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "grf": [
+          "sensor_raw"
+        ],
+        "markers": [
+          "sensor_raw",
+          "gap_filled"
+        ],
+        "emg": [
+          "uncalibrated_voltage"
+        ]
+      }
+    },
+    {
+      "id": "oslo_standstill26",
+      "status": "included",
+      "year": 2026,
+      "title": "Championships of Standstill (University of Oslo) \u2014 seven editions (2012-2024)",
+      "doi_data": "10.5281/zenodo.22035479",
+      "doi_data_concept": "10.5281/zenodo.21827101",
+      "doi_article": null,
+      "version": "1.0.6 (umbrella 22035479 + 7 child editions)",
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "OsloStandstill26/data",
+      "notebook": "notebooks/oslo_standstill26_integration.py",
+      "bibtex_keys": [
+        "oslo_standstill26_data"
+      ],
+      "eligible_scope": "All 721 competition-standstill participant recordings across 7 editions: 6 optical head-marker editions (nm2012, nm2015, nm2017, nm2018, nm2019, ec2022; 665 trials at 100/120/200 Hz) and 1 head-mounted AX3 accelerometer edition (nm2024; 56 trials at ~200 Hz).",
+      "processing_level": [
+        "sensor_raw",
+        "gap_filled"
+      ],
+      "approved_modality_exceptions": [
+        "Audio stimulus WAVs, C3D duplicates of ec2022 TSVs, analysis scripts, and study PDFs omitted from Parquet tables while edition ZIP archives are hashed verbatim in sources.parquet."
+      ],
+      "known_qc_caveats": [
+        "nm2024 upstream analysis_windows.tsv uses a usable-span clock rather than file start (OSL-1); trials.window_clock_status distinguishes recording-aligned vs usable_span_offset_unknown (window_start_s/end_s set to NULL when offset is unknown).",
+        "Upstream QC flags carried on trials.parquet (OSL-2, D-9): included_in_analysis=0 in nm2018 (16 trials), nm2019 (populated from demographics/self_report.tsv), and ec2022 (7 trials), matched=False in unmatched/mismatched trials, nm2012 group P flagged is_pilot=True (17 trials), plus per-marker marker_quality ratings.",
+      "Upstream nm2012 demographic key mismatch (D-1): in 6 of 9 nm2012 groups (B, C, D, E, G, H; 62 trials), participants.tsv height differs from optical head_height by up to 32 cm due to shifted participant numbering. For those groups, sex, age, and height are set to NULL with matched=False and qc_reasons=['demographic_key_mismatch']; groups A, F, and P match within 7.2 mm.",
+        "Principal horizontal sway axis is head_x in nm2017 (66/71 trials, 90 deg venue rotation) vs head_y in all other 5 optical editions (exposed via trials.principal_sway_axis, OSL-5).",
+        "ec2022 TSVs are gap-filled upstream (4 files have NO_OF_FRAMES headers exceeding body rows by 1-19); nm2024 AX3 effective sampling rates vary per device from 191.3 to 207.7 Hz vs 200 Hz nominal (exposed via trials.effective_rate_hz, OSL-6).",
+        "Unassessed potential repeat competitors across Championship editions and with jensenius26 (nm2019/ec2022/nm2024); see catalog/participant_overlap.json (OSL-4)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "markers": [
+          "sensor_raw",
+          "gap_filled"
+        ],
+        "accelerometers": [
+          "sensor_raw"
+        ]
+      },
+      "editions": [
+        {
+          "edition": "nm2012",
+          "year": 2012,
+          "concept_doi": "10.5281/zenodo.21827103",
+          "version_doi": "10.5281/zenodo.21986172",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 100.0,
+          "n_trials": 93
+        },
+        {
+          "edition": "nm2015",
+          "year": 2015,
+          "concept_doi": "10.5281/zenodo.21827105",
+          "version_doi": "10.5281/zenodo.21986310",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 100.0,
+          "n_trials": 108
+        },
+        {
+          "edition": "nm2017",
+          "year": 2017,
+          "concept_doi": "10.5281/zenodo.21827107",
+          "version_doi": "10.5281/zenodo.22035389",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 200.0,
+          "n_trials": 71
+        },
+        {
+          "edition": "nm2018",
+          "year": 2018,
+          "concept_doi": "10.5281/zenodo.21827109",
+          "version_doi": "10.5281/zenodo.21986369",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 200.0,
+          "n_trials": 110
+        },
+        {
+          "edition": "nm2019",
+          "year": 2019,
+          "concept_doi": "10.5281/zenodo.21827111",
+          "version_doi": "10.5281/zenodo.21986395",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 120.0,
+          "n_trials": 116
+        },
+        {
+          "edition": "ec2022",
+          "year": 2022,
+          "concept_doi": "10.5281/zenodo.21827113",
+          "version_doi": "10.5281/zenodo.21986428",
+          "modality": "optical_head_marker",
+          "nominal_rate_hz": 120.0,
+          "n_trials": 167
+        },
+        {
+          "edition": "nm2024",
+          "year": 2024,
+          "concept_doi": "10.5281/zenodo.21827115",
+          "version_doi": "10.5281/zenodo.21986439",
+          "modality": "head_accelerometer",
+          "nominal_rate_hz": 200.0,
+          "n_trials": 56
+        }
+      ],
+      "component_sources": [
+        {
+          "component": "nm2012",
+          "title": "Championship of Standstill 2012 (NM2012): motion capture of groups standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.21986172",
+          "doi_concept": "10.5281/zenodo.21827103",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Zelechowska, Agata",
+            "Gonzalez-Sanchez, Victor E."
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2012/"
+        },
+        {
+          "component": "nm2015",
+          "title": "Championship of Standstill 2015 (NM2015): motion capture of groups standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.21986310",
+          "doi_concept": "10.5281/zenodo.21827105",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Zelechowska, Agata",
+            "Gonzalez-Sanchez, Victor E."
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2015/"
+        },
+        {
+          "component": "nm2017",
+          "title": "Championship of Standstill 2017 (NM2017): motion capture of groups standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.22035389",
+          "doi_concept": "10.5281/zenodo.21827107",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Zelechowska, Agata",
+            "Gonzalez-Sanchez, Victor E."
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2017/"
+        },
+        {
+          "component": "nm2018",
+          "title": "Championship of Standstill 2018 (NM2018): motion capture of groups standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.21986369",
+          "doi_concept": "10.5281/zenodo.21827109",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Zelechowska, Agata",
+            "Gonzalez-Sanchez, Victor E."
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2018/"
+        },
+        {
+          "component": "nm2019",
+          "title": "Championship of Standstill 2019 (NM2019): motion capture of groups standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.21986395",
+          "doi_concept": "10.5281/zenodo.21827111",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Zelechowska, Agata",
+            "Gonzalez-Sanchez, Victor E."
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2019/"
+        },
+        {
+          "component": "ec2022",
+          "title": "Championship of Standstill 2022 (EC2022): Optical motion-capture data of standstill to music, drums and silence",
+          "doi": "10.5281/zenodo.21986428",
+          "doi_concept": "10.5281/zenodo.21827113",
+          "creators": [
+            "Swarbrick, Dana",
+            "Jensenius, Alexander Refsum"
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "ec2022/"
+        },
+        {
+          "component": "nm2024",
+          "title": "Championship of Standstill 2024 (NM2024): Head-mounted accelerometry of participants standing still to auditory stimuli",
+          "doi": "10.5281/zenodo.21986439",
+          "doi_concept": "10.5281/zenodo.21827115",
+          "creators": [
+            "Jensenius, Alexander Refsum",
+            "Guo, Jinyue",
+            "Serdar, Bilge",
+            "Riaz, Maham"
+          ],
+          "repository": "Zenodo",
+          "license_spdx": "CC-BY-4.0",
+          "source_prefix": "nm2024/"
+        }
+      ]
+    },
+    {
+      "id": "wang26",
+      "status": "included",
+      "year": 2026,
+      "title": "Stroke Patients' Balance Ability Test Dataset Utilizing Array Pressure Acquisition System",
+      "doi_data": "10.17632/kcym3ptsyw.1",
+      "doi_data_concept": "10.17632/kcym3ptsyw",
+      "doi_article": "10.1016/j.dib.2026.112751",
+      "version": "v1",
+      "repository": "Mendeley Data",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-06",
+      "access": "open",
+      "local_source_dir": "Wang26/data",
+      "notebook": "notebooks/wang26_integration.py",
+      "bibtex_keys": [
+        "wang26_article",
+        "wang26_data"
+      ],
+      "eligible_scope": "All 307 static quiet-standing EO/EC trials (152 open, 155 closed; including S53 singular eye_open/eye_closed filenames) across 51 adults (36 healthy controls, 15 stroke patients; BBS Normal/Mild/Moderate). Dynamic tasks (seat_to_stand, step_in_place, eyes_closed_soft_mat stepping), dynamic-only stroke participants 41 and 51, and PNG preview heatmaps excluded.",
+      "processing_level": [
+        "plantar_pressure_grid",
+        "sensor_raw",
+        "derived_trajectory"
+      ],
+      "approved_modality_exceptions": [
+        "Preview PNG heatmaps (~4 GB across 53 .7z archives) and dynamic-task/seat-cushion CSVs omitted; all 307 static plantar-pressure CSVs extracted into datasets/Wang26/data/static_csv/."
+      ],
+      "known_qc_caveats": [
+        "Arrival timestamps are severely bursty (34% of intervals <= 5 ms including 3,325 zero-dt pairs; median 37 ms, p95 197 ms, max 1,248 ms; frame-index vs time residuals up to 0.90 s; endpoint rate (n_frames-1)/duration = 19.07-19.22 Hz in trials.effective_rate_hz, OLS fitted slope = 18.70-19.18 Hz in trials.fitted_rate_hz, vs 20 Hz nominal; time_uniform=False, W26-01). Velocity/spectral analysis on arrival timestamps is invalid.",
+        "Lattice orientation has +row_idx anterior (heels at low rows) with unconfirmed ML sign; 448.7 x 319.3 mm span taken from Data in Brief article. Source directory holds manually extracted static_csv/ (307 CSVs) plus participant Excel workbook (large .7z dynamic archives not stored locally)."
+      ],
+      "exclusion_reason": null,
+      "processing_level_by_modality": {
+        "signals": [
+          "derived_trajectory"
+        ],
+        "pressure": [
+          "plantar_pressure_grid",
+          "sensor_raw"
+        ]
+      }
+    },
+    {
+      "id": "sbrollini23",
+      "status": "excluded",
+      "year": 2023,
+      "title": "Data for: Postural data from Stargardt's syndrome patients",
+      "doi_data": "10.17632/5rz9j8t6p4.2",
+      "doi_data_concept": "10.17632/5rz9j8t6p4",
+      "doi_article": "10.1016/j.dib.2020.105452",
+      "version": "v2",
+      "repository": "Mendeley Data",
+      "license_spdx": "CC-BY-NC-3.0",
+      "license_permissive": false,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Sbrollini23/data",
+      "notebook": null,
+      "bibtex_keys": [],
+      "eligible_scope": null,
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [],
+      "exclusion_reason": "Repository-level license on Mendeley Data (v1 and v2) and DataCite metadata is CC BY-NC 3.0 (non-commercial), failing the permissive license requirement."
+    },
+    {
+      "id": "loram22",
+      "status": "excluded",
+      "year": 2022,
+      "title": "Actuated wobble-board step perturbation standing dataset",
+      "doi_data": null,
+      "doi_data_concept": null,
+      "doi_article": null,
+      "version": null,
+      "repository": "Zenodo",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Loram22/data",
+      "notebook": null,
+      "bibtex_keys": [],
+      "eligible_scope": null,
+      "processing_level": [
+        "sensor_raw"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [],
+      "exclusion_reason": "Applies momentary mechanical step perturbations on an actuated wobble board to investigate perturbation responses, outside the unperturbed quiet-standing scope."
+    },
+    {
+      "id": "yazd26",
+      "status": "excluded",
+      "year": 2026,
+      "title": "Posturography ML matrix deposit (zenodo.rar)",
+      "doi_data": null,
+      "doi_data_concept": null,
+      "doi_article": null,
+      "version": null,
+      "repository": "Zenodo",
+      "license_spdx": "MIT",
+      "license_permissive": false,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": "Yazd26/data",
+      "notebook": null,
+      "bibtex_keys": [],
+      "eligible_scope": null,
+      "processing_level": [
+        "filtered"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [],
+      "exclusion_reason": "Unpacked zenodo.rar contains only pre-filtered (0.1-25 Hz) flattened ML train/test matrices (Train_D/Test_D) and 4 s 25 Hz slots (Input_open.mat) without participant/trial identifiers or trial boundaries, and carries an MIT software license text."
+    },
+    {
+      "id": "bargiotas18_mirror",
+      "status": "excluded",
+      "year": 2018,
+      "title": "dataset_plosone.zip (mirror of Audiffren et al. 2016)",
+      "doi_data": "10.6084/m9.figshare.5854593.v1",
+      "doi_data_concept": "10.6084/m9.figshare.5854593",
+      "doi_article": null,
+      "version": "v1",
+      "repository": "Figshare",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": null,
+      "notebook": null,
+      "bibtex_keys": [],
+      "eligible_scope": null,
+      "processing_level": [
+        "resampled"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [],
+      "exclusion_reason": "Confirmed 100% byte-identical mirror (size 1,615,271 B, MD5 1742a9773e2ed63ebe6ef020d47fda35) of audiffren16 (10.6084/m9.figshare.4244456.v1)."
+    },
+    {
+      "id": "foulger24",
+      "status": "excluded",
+      "year": 2024,
+      "title": "Data and Code for 'Estimating whole-body centre of mass sway during quiet standing with inertial measurement units'",
+      "doi_data": "10.5683/SP3/GG5M6B",
+      "doi_data_concept": null,
+      "doi_article": null,
+      "version": "1.0",
+      "repository": "Borealis",
+      "license_spdx": "CC-BY-4.0",
+      "license_permissive": true,
+      "license_verified_date": "2026-12-05",
+      "access": "open",
+      "local_source_dir": null,
+      "notebook": null,
+      "bibtex_keys": [],
+      "eligible_scope": null,
+      "processing_level": [
+        "summary_only"
+      ],
+      "approved_modality_exceptions": [],
+      "known_qc_caveats": [],
+      "exclusion_reason": "Inspected allData.mat and readme.txt: deposit contains only cohort summary statistics (correlations/RMSE/SD across 16 participants) plus a single demonstration participant's IMU sample (sampleData.mat), lacking participant- and trial-resolved cohort time series."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Outputs written by the notebooks (integrated and, later, harmonized Parquet files)
+/data/
+/benchmarks/results/runs/
+
+# Downloaded harmonized dataset (default output of scripts/download_harmonized.py)
+/ihds_harmonized/
+
+# Generated GitHub Pages site (built locally or in Actions by scripts/build_pages.py)
+/_site/
+.pages-build-*
+
+# Local link to the source dataset collection (see README)
+/datasets
+
+# Python, build, and tool artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+*.log
+.ipynb_checkpoints/
+__marimo__/
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+
+# Maintainer audit reports (private review artifacts, not part of public source releases)
+/docs/audits/
+
+# Local manuscript drafts, LibreOffice lock files, reference PDFs, and skill license notices
+*.odt
+.~lock.*#
+.licenses/
+**/*.pdf

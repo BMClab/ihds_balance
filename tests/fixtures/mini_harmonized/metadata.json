@@ -1,0 +1,1149 @@
+{
+  "schema_version": "1.1",
+  "dataset": "ihds_balance_harmonized",
+  "stage": "harmonization",
+  "producer": "ihds_balance src/ihds_balance/harmonization.py",
+  "toolkit_version": "0.2.0",
+  "created_utc": "2026-12-09T07:23:16+00:00",
+  "duckdb_version": "2.0.1",
+  "git_commit": "7d66c2fe7f0e5c3cf76c5102e41bff789f14947d",
+  "git_dirty": true,
+  "notebook_sha256": "935351216bd91cd0d1dffc042e4a47c0922c45905f4b90217bac69b11bb5a2f1",
+  "catalog_sha256": "aa53d29d536afcd8e1738338f2af3c69584d8302a6055a613a972db8be055161",
+  "source_semantics_sha256": "784ff49a1f603cd1aa38b2e73026f74f06c94eb9a335ee5885af0b53c8af2918",
+  "qc_reasons_sha256": "627cb26db256cde7229936ac3ed5c8f37451be585c202793e432bff0a77e6b9e",
+  "toolkit_sha256": "196d3817e055ad05735fbfc895e9f6d7166a3639a22104a1b0d5d82d2978ab97",
+  "bibliography_sha256": "1b0310cc903ccae7c5537377e2e718999355e6be91d298cf268e074388f740a1",
+  "lockfile_sha256": "181b673d426fac38cfb28d059e24be2374b400b85de55c54adda6ce457c61ce5",
+  "source": {
+    "license_spdx": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_verified_date": "2026-12-09",
+    "repository": "ihds_balance",
+    "doi_data": "derived_from_public_exports",
+    "attribution": {
+      "creators": [
+        "BMClab"
+      ],
+      "title": "ihds_balance Harmonized Standing Balance Dataset (derived from 4 datasets)",
+      "year": 2026,
+      "publisher": "BMClab",
+      "doi": "derived_from_public_exports"
+    }
+  },
+  "release_tier": "harmonized",
+  "publishable": true,
+  "canonical_frame": {
+    "name": "ml_ap_v_rhs",
+    "handedness": "right_handed",
+    "axes": {
+      "x": {
+        "anatomical": "ml",
+        "positive_direction": "right"
+      },
+      "y": {
+        "anatomical": "ap",
+        "positive_direction": "anterior"
+      },
+      "z": {
+        "anatomical": "v",
+        "positive_direction": "up"
+      }
+    },
+    "force_polarity": "on_participant",
+    "units": {
+      "time": "s",
+      "cop": "mm",
+      "cogv": "mm",
+      "com": "mm",
+      "grf": "N",
+      "height": "m",
+      "mass": "kg"
+    }
+  },
+  "requested_datasets": [
+    "audiffren16",
+    "bargiotas21",
+    "boari21",
+    "santos16"
+  ],
+  "admitted_datasets": [
+    "audiffren16",
+    "bargiotas21",
+    "boari21",
+    "santos16"
+  ],
+  "skipped_datasets": {},
+  "derived_from_datasets": [
+    "audiffren16",
+    "bargiotas21",
+    "boari21",
+    "santos16"
+  ],
+  "input_lineage": {
+    "santos16": {
+      "manifest_sha256": "90b5b389e6fc206a6bfc325bfeb29c5aaaf027555eca28ee895dc47a0cb320ff",
+      "source_git_commit": null,
+      "policy_sha256": null,
+      "resources_sha256": {
+        "subjects": "e42afa3260579b3c148f96b9f5bee2b03e8b4d52c85d199b9faa683430a43c91",
+        "trials": "8c6485d8426606b23cf979df4de8089c028daba4006ffe35f551e59cc78440e7",
+        "signals": "7a95b811477bf824f860ad3f299aaa65c897a6b5ba6ff5045c139169b0c2be82"
+      }
+    },
+    "boari21": {
+      "manifest_sha256": "d9f3bb2ac6d1fc3e38852946d823db059b67c3bd0af03f14c483b36f3cfb8a1b",
+      "source_git_commit": null,
+      "policy_sha256": null,
+      "resources_sha256": {
+        "subjects": "f9264aa8807d80f218577d9724466a74080d7fa6f055351299db4fdaac11223a",
+        "trials": "eafd33803601f3ca0fc97d1da58b0866be3e0c40835c27ba96212915091e75d7",
+        "signals": "4a3bf3f7662e915b6172aafa95aa29a0523207682b8a8e0623109701b8915d3d"
+      }
+    },
+    "audiffren16": {
+      "manifest_sha256": "b8706e516de86375c9dda6b120f6f22335e79ea39fab486125c292dea47c08c5",
+      "source_git_commit": null,
+      "policy_sha256": null,
+      "resources_sha256": {
+        "subjects": "a8ea81024868799c846e6affae24ee7d4cd30b2bc6798b3a4c6633fb2586f9b9",
+        "trials": "883fda74f7139762c0f3f2393a9032f6b414f8491f4a57f007741a65426358ed",
+        "signals": "bf3629e8b496b7a3ef5316ba9fc2b78060aa15df929b0fdb86711e58c6cfabd0"
+      }
+    },
+    "bargiotas21": {
+      "manifest_sha256": "151a8e52475711ab0fd27edde3a871f53f4c97d5330f28eaf066345c7693939f",
+      "source_git_commit": null,
+      "policy_sha256": null,
+      "resources_sha256": {
+        "subjects": "d302fb0811d1520628494e12f8c96eb1c6d89f62a8aa7df2a1cdbd415782f69f",
+        "trials": "cc74dd6f8cbf89d9ffd0f0243b4960a02f868e1d043102defa087a46484ea4a8",
+        "signals": "1c7b237e3ba17a15b9fc54a6b9b211ebfed9a939c293b2d7d9e7473d09513c2e"
+      }
+    }
+  },
+  "features_csv_sha256": "1f43761444deb67ec20bbcffec37d6ae35a81dde645b7ed059135f32c802c044",
+  "harmonization_sha256": "935351216bd91cd0d1dffc042e4a47c0922c45905f4b90217bac69b11bb5a2f1",
+  "harmonization_map_sha256": "6fea07e26f0aeffa2750e626cf048e4853464e4e931f63df6032f1043e70e7b7",
+  "signal_processing_sha256": "4842d2ee4bd5f5a2290774fbe5283924ffdfdc5603007e832858adacd49c2340",
+  "features_sha256": "d1b4a814a7a25e1d993eadb58bbedc8bb41522fdbb56046795a0ddb727adf331",
+  "overlap_registry_sha256": "8edd11d923b191bd52ef1a80152f6090cb98aacca2ebc97c7169cf6f602f649f",
+  "harmonization_config": {
+    "target_fs_hz": 100.0,
+    "lpf_method": "butterworth",
+    "lpf_cutoff_hz": 10.0,
+    "lpf_order": 4,
+    "skip_lpf_if_already_filtered": true,
+    "min_fs_hz": 20.0,
+    "min_duration_s": 20.0,
+    "demean_cop": true,
+    "demean_com": true,
+    "demean_horizontal_grf": true,
+    "duration_mode": "n_over_fs",
+    "welch_window_s": 10.0,
+    "default_caron_height_m": 1.7,
+    "gravity_m_s2": 9.8,
+    "round_cop_decimals": 3,
+    "round_com_decimals": 2,
+    "round_grf_decimals": 3,
+    "write_signals": true
+  },
+  "physics_summary": {
+    "santos16": {
+      "included_records": 12,
+      "skipped_records": 0,
+      "skip_reasons": {},
+      "median_grf_v_n": 682.5,
+      "median_cop_com_corr_ap": null,
+      "median_cop_com_corr_ml": null
+    },
+    "boari21": {
+      "included_records": 12,
+      "skipped_records": 0,
+      "skip_reasons": {},
+      "median_grf_v_n": 730.0,
+      "median_cop_com_corr_ap": null,
+      "median_cop_com_corr_ml": null
+    },
+    "audiffren16": {
+      "included_records": 2,
+      "skipped_records": 0,
+      "skip_reasons": {},
+      "median_grf_v_n": null,
+      "median_cop_com_corr_ap": null,
+      "median_cop_com_corr_ml": null
+    },
+    "bargiotas21": {
+      "included_records": 2,
+      "skipped_records": 0,
+      "skip_reasons": {},
+      "median_grf_v_n": null,
+      "median_cop_com_corr_ap": null,
+      "median_cop_com_corr_ml": null
+    }
+  },
+  "coordinate_system": {
+    "convention": "Canonical dual RHS frame ml_ap_v_rhs (X=ML +right, Y=AP +anterior, Z=V +up; grf_* reaction force on participant)",
+    "force_polarity": "on_participant",
+    "frames": {
+      "ml_ap_v_rhs": {
+        "name": "ml_ap_v_rhs",
+        "handedness": "right_handed",
+        "axes": {
+          "x": {
+            "anatomical": "ml",
+            "positive_direction": "right"
+          },
+          "y": {
+            "anatomical": "ap",
+            "positive_direction": "anterior"
+          },
+          "z": {
+            "anatomical": "v",
+            "positive_direction": "up"
+          }
+        },
+        "force_polarity": "on_participant",
+        "units": {
+          "time": "s",
+          "cop": "mm",
+          "cogv": "mm",
+          "com": "mm",
+          "grf": "N",
+          "height": "m",
+          "mass": "kg"
+        }
+      }
+    }
+  },
+  "resources": {
+    "subjects": {
+      "path": "subjects.parquet",
+      "format": "parquet",
+      "bytes": 2473,
+      "rows": 16,
+      "column_count": 10,
+      "row_groups": 1,
+      "sha256": "6e249a5cd6e6bbd40af33b31c013b5b002f4225de11b8c67c20fd65fd61d4cbc",
+      "description": "Harmonized participant metadata across all included harmonized datasets.",
+      "primary_key": [
+        "subject_id"
+      ],
+      "columns": {
+        "subject_id": {
+          "type": "varchar",
+          "description": "Harmonized subjects.subject_id"
+        },
+        "dataset": {
+          "type": "varchar",
+          "description": "Harmonized subjects.dataset"
+        },
+        "source_subject_id": {
+          "type": "varchar",
+          "description": "Harmonized subjects.source_subject_id"
+        },
+        "age_years": {
+          "type": "double",
+          "description": "Harmonized subjects.age_years",
+          "unit": "a"
+        },
+        "sex": {
+          "type": "varchar",
+          "description": "Harmonized subjects.sex"
+        },
+        "height_m": {
+          "type": "double",
+          "description": "Harmonized subjects.height_m",
+          "unit": "m"
+        },
+        "mass_kg": {
+          "type": "double",
+          "description": "Harmonized subjects.mass_kg",
+          "unit": "kg"
+        },
+        "clinical_group": {
+          "type": "varchar",
+          "description": "Harmonized subjects.clinical_group"
+        },
+        "overlap_group_id": {
+          "type": "varchar",
+          "description": "Harmonized subjects.overlap_group_id"
+        },
+        "subject_pool_include": {
+          "type": "boolean",
+          "description": "Harmonized subjects.subject_pool_include"
+        }
+      }
+    },
+    "records": {
+      "path": "records.parquet",
+      "format": "parquet",
+      "bytes": 10606,
+      "rows": 28,
+      "column_count": 46,
+      "row_groups": 1,
+      "sha256": "ff92b46efdf51df3204466884dcd5fb50cc057dedc114e3f175f097fca43739a",
+      "description": "Harmonized trial/epoch index linking subjects, protocol conditions, QC/filter provenance, and overlap flags.",
+      "primary_key": [
+        "record_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "subject_id"
+          ],
+          "ref_table": "subjects",
+          "ref_columns": [
+            "subject_id"
+          ]
+        }
+      ],
+      "columns": {
+        "record_id": {
+          "type": "varchar",
+          "description": "Harmonized records.record_id"
+        },
+        "dataset": {
+          "type": "varchar",
+          "description": "Harmonized records.dataset"
+        },
+        "subject_id": {
+          "type": "varchar",
+          "description": "Harmonized records.subject_id"
+        },
+        "source_trial_id": {
+          "type": "varchar",
+          "description": "Harmonized records.source_trial_id"
+        },
+        "grain": {
+          "type": "varchar",
+          "description": "Harmonized records.grain"
+        },
+        "vision": {
+          "type": "varchar",
+          "description": "Harmonized records.vision"
+        },
+        "surface": {
+          "type": "varchar",
+          "description": "Harmonized records.surface"
+        },
+        "clinical_group": {
+          "type": "varchar",
+          "description": "Harmonized records.clinical_group"
+        },
+        "condition_raw": {
+          "type": "varchar",
+          "description": "Harmonized records.condition_raw"
+        },
+        "native_fs_hz": {
+          "type": "double",
+          "description": "Harmonized records.native_fs_hz",
+          "unit": "Hz"
+        },
+        "cop_native_fs_hz": {
+          "type": "double",
+          "description": "Harmonized records.cop_native_fs_hz",
+          "unit": "Hz"
+        },
+        "com_native_fs_hz": {
+          "type": "double",
+          "description": "Harmonized records.com_native_fs_hz",
+          "unit": "Hz"
+        },
+        "grf_native_fs_hz": {
+          "type": "double",
+          "description": "Harmonized records.grf_native_fs_hz",
+          "unit": "Hz"
+        },
+        "harmonized_fs_hz": {
+          "type": "double",
+          "description": "Harmonized records.harmonized_fs_hz",
+          "unit": "Hz"
+        },
+        "is_upsampled": {
+          "type": "boolean",
+          "description": "Harmonized records.is_upsampled"
+        },
+        "n_samples": {
+          "type": "bigint",
+          "description": "Harmonized records.n_samples",
+          "unit": "1"
+        },
+        "duration_s": {
+          "type": "double",
+          "description": "Harmonized records.duration_s",
+          "unit": "s"
+        },
+        "has_cop": {
+          "type": "boolean",
+          "description": "Harmonized records.has_cop"
+        },
+        "has_cop_2d": {
+          "type": "boolean",
+          "description": "Harmonized records.has_cop_2d"
+        },
+        "has_com": {
+          "type": "boolean",
+          "description": "Harmonized records.has_com"
+        },
+        "has_grf": {
+          "type": "boolean",
+          "description": "Harmonized records.has_grf"
+        },
+        "has_grf_3d": {
+          "type": "boolean",
+          "description": "Harmonized records.has_grf_3d"
+        },
+        "cogv_method": {
+          "type": "varchar",
+          "description": "Harmonized records.cogv_method"
+        },
+        "cogv_height_used_m": {
+          "type": "double",
+          "description": "Harmonized records.cogv_height_used_m",
+          "unit": "m"
+        },
+        "cogv_height_source": {
+          "type": "varchar",
+          "description": "Harmonized records.cogv_height_source"
+        },
+        "cop_lpf_status": {
+          "type": "varchar",
+          "description": "Harmonized records.cop_lpf_status"
+        },
+        "com_lpf_status": {
+          "type": "varchar",
+          "description": "Harmonized records.com_lpf_status"
+        },
+        "grf_lpf_status": {
+          "type": "varchar",
+          "description": "Harmonized records.grf_lpf_status"
+        },
+        "raw_cop_mean_ml_mm": {
+          "type": "double",
+          "description": "Harmonized records.raw_cop_mean_ml_mm",
+          "unit": "mm"
+        },
+        "raw_cop_mean_ap_mm": {
+          "type": "double",
+          "description": "Harmonized records.raw_cop_mean_ap_mm",
+          "unit": "mm"
+        },
+        "raw_cop_centered_upstream": {
+          "type": "boolean",
+          "description": "Harmonized records.raw_cop_centered_upstream"
+        },
+        "raw_grf_mean_ml_n": {
+          "type": "double",
+          "description": "Harmonized records.raw_grf_mean_ml_n",
+          "unit": "N"
+        },
+        "raw_grf_mean_ap_n": {
+          "type": "double",
+          "description": "Harmonized records.raw_grf_mean_ap_n",
+          "unit": "N"
+        },
+        "ml_polarity_verified": {
+          "type": "boolean",
+          "description": "Harmonized records.ml_polarity_verified"
+        },
+        "ap_polarity_verified": {
+          "type": "boolean",
+          "description": "Harmonized records.ap_polarity_verified"
+        },
+        "cop_axis_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.cop_axis_confidence"
+        },
+        "cop_polarity_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.cop_polarity_confidence"
+        },
+        "com_axis_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.com_axis_confidence"
+        },
+        "com_polarity_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.com_polarity_confidence"
+        },
+        "grf_axis_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.grf_axis_confidence"
+        },
+        "grf_polarity_confidence": {
+          "type": "varchar",
+          "description": "Harmonized records.grf_polarity_confidence"
+        },
+        "cop_com_corr_ap": {
+          "type": "double",
+          "description": "Harmonized records.cop_com_corr_ap",
+          "unit": "1"
+        },
+        "cop_com_corr_ml": {
+          "type": "double",
+          "description": "Harmonized records.cop_com_corr_ml",
+          "unit": "1"
+        },
+        "overlap_group_id": {
+          "type": "varchar",
+          "description": "Harmonized records.overlap_group_id"
+        },
+        "duplicate_of": {
+          "type": "varchar",
+          "description": "Harmonized records.duplicate_of"
+        },
+        "pool_include": {
+          "type": "boolean",
+          "description": "Harmonized records.pool_include"
+        }
+      }
+    },
+    "features": {
+      "path": "features.parquet",
+      "format": "parquet",
+      "bytes": 26901,
+      "rows": 28,
+      "column_count": 101,
+      "row_groups": 1,
+      "sha256": "b7b7a1c24a402effb9a59ee450ba472d599407d53076612e9f5401b541f4df21",
+      "description": "Wide flat table of harmonized metadata and full-precision postural sway & GRF summary features.",
+      "primary_key": [
+        "record_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "record_id"
+          ],
+          "ref_table": "records",
+          "ref_columns": [
+            "record_id"
+          ]
+        },
+        {
+          "columns": [
+            "subject_id"
+          ],
+          "ref_table": "subjects",
+          "ref_columns": [
+            "subject_id"
+          ]
+        }
+      ],
+      "columns": {
+        "record_id": {
+          "type": "varchar",
+          "description": "Harmonized features.record_id"
+        },
+        "dataset": {
+          "type": "varchar",
+          "description": "Harmonized features.dataset"
+        },
+        "subject_id": {
+          "type": "varchar",
+          "description": "Harmonized features.subject_id"
+        },
+        "age_years": {
+          "type": "double",
+          "description": "Harmonized features.age_years",
+          "unit": "a"
+        },
+        "sex": {
+          "type": "varchar",
+          "description": "Harmonized features.sex"
+        },
+        "height_m": {
+          "type": "double",
+          "description": "Harmonized features.height_m",
+          "unit": "m"
+        },
+        "mass_kg": {
+          "type": "double",
+          "description": "Harmonized features.mass_kg",
+          "unit": "kg"
+        },
+        "clinical_group": {
+          "type": "varchar",
+          "description": "Harmonized features.clinical_group"
+        },
+        "vision": {
+          "type": "varchar",
+          "description": "Harmonized features.vision"
+        },
+        "surface": {
+          "type": "varchar",
+          "description": "Harmonized features.surface"
+        },
+        "condition_raw": {
+          "type": "varchar",
+          "description": "Harmonized features.condition_raw"
+        },
+        "duration_s": {
+          "type": "double",
+          "description": "Harmonized features.duration_s",
+          "unit": "s"
+        },
+        "cogv_method": {
+          "type": "varchar",
+          "description": "Harmonized features.cogv_method"
+        },
+        "cogv_height_source": {
+          "type": "varchar",
+          "description": "Harmonized features.cogv_height_source"
+        },
+        "pool_include": {
+          "type": "boolean",
+          "description": "Harmonized features.pool_include"
+        },
+        "cop_sd_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_sd_ap",
+          "unit": "mm"
+        },
+        "cop_rms_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_rms_ap",
+          "unit": "mm"
+        },
+        "cop_range_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_range_ap",
+          "unit": "mm"
+        },
+        "cop_path_length_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_path_length_ap",
+          "unit": "mm"
+        },
+        "cop_mean_vel_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_mean_vel_ap",
+          "unit": "mm/s"
+        },
+        "cop_f_mean_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_f_mean_ap",
+          "unit": "Hz"
+        },
+        "cop_f_median_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_f_median_ap",
+          "unit": "Hz"
+        },
+        "cop_f95_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_f95_ap",
+          "unit": "Hz"
+        },
+        "cop_total_power_ap": {
+          "type": "double",
+          "description": "Harmonized features.cop_total_power_ap",
+          "unit": "mm2"
+        },
+        "cop_sd_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_sd_ml",
+          "unit": "mm"
+        },
+        "cop_rms_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_rms_ml",
+          "unit": "mm"
+        },
+        "cop_range_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_range_ml",
+          "unit": "mm"
+        },
+        "cop_path_length_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_path_length_ml",
+          "unit": "mm"
+        },
+        "cop_mean_vel_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_mean_vel_ml",
+          "unit": "mm/s"
+        },
+        "cop_f_mean_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_f_mean_ml",
+          "unit": "Hz"
+        },
+        "cop_f_median_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_f_median_ml",
+          "unit": "Hz"
+        },
+        "cop_f95_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_f95_ml",
+          "unit": "Hz"
+        },
+        "cop_total_power_ml": {
+          "type": "double",
+          "description": "Harmonized features.cop_total_power_ml",
+          "unit": "mm2"
+        },
+        "cop_rms_rd": {
+          "type": "double",
+          "description": "Harmonized features.cop_rms_rd",
+          "unit": "mm"
+        },
+        "cop_mean_dist_rd": {
+          "type": "double",
+          "description": "Harmonized features.cop_mean_dist_rd",
+          "unit": "mm"
+        },
+        "cop_path_length_2d": {
+          "type": "double",
+          "description": "Harmonized features.cop_path_length_2d",
+          "unit": "mm"
+        },
+        "cop_mean_vel_2d": {
+          "type": "double",
+          "description": "Harmonized features.cop_mean_vel_2d",
+          "unit": "mm/s"
+        },
+        "cop_ellipse_area_95": {
+          "type": "double",
+          "description": "Harmonized features.cop_ellipse_area_95",
+          "unit": "mm2"
+        },
+        "cop_ellipse_major_95": {
+          "type": "double",
+          "description": "Harmonized features.cop_ellipse_major_95",
+          "unit": "mm"
+        },
+        "cop_ellipse_minor_95": {
+          "type": "double",
+          "description": "Harmonized features.cop_ellipse_minor_95",
+          "unit": "mm"
+        },
+        "cop_ellipse_angle_deg": {
+          "type": "double",
+          "description": "Harmonized features.cop_ellipse_angle_deg",
+          "unit": "deg"
+        },
+        "cop_sway_area_rate": {
+          "type": "double",
+          "description": "Harmonized features.cop_sway_area_rate",
+          "unit": "mm2/s"
+        },
+        "cogv_sd_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_sd_ap",
+          "unit": "mm"
+        },
+        "cogv_rms_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_rms_ap",
+          "unit": "mm"
+        },
+        "cogv_range_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_range_ap",
+          "unit": "mm"
+        },
+        "cogv_path_length_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_path_length_ap",
+          "unit": "mm"
+        },
+        "cogv_mean_vel_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_mean_vel_ap",
+          "unit": "mm/s"
+        },
+        "cogv_f_mean_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f_mean_ap",
+          "unit": "Hz"
+        },
+        "cogv_f_median_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f_median_ap",
+          "unit": "Hz"
+        },
+        "cogv_f95_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f95_ap",
+          "unit": "Hz"
+        },
+        "cogv_total_power_ap": {
+          "type": "double",
+          "description": "Harmonized features.cogv_total_power_ap",
+          "unit": "mm2"
+        },
+        "cogv_sd_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_sd_ml",
+          "unit": "mm"
+        },
+        "cogv_rms_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_rms_ml",
+          "unit": "mm"
+        },
+        "cogv_range_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_range_ml",
+          "unit": "mm"
+        },
+        "cogv_path_length_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_path_length_ml",
+          "unit": "mm"
+        },
+        "cogv_mean_vel_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_mean_vel_ml",
+          "unit": "mm/s"
+        },
+        "cogv_f_mean_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f_mean_ml",
+          "unit": "Hz"
+        },
+        "cogv_f_median_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f_median_ml",
+          "unit": "Hz"
+        },
+        "cogv_f95_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_f95_ml",
+          "unit": "Hz"
+        },
+        "cogv_total_power_ml": {
+          "type": "double",
+          "description": "Harmonized features.cogv_total_power_ml",
+          "unit": "mm2"
+        },
+        "cogv_rms_rd": {
+          "type": "double",
+          "description": "Harmonized features.cogv_rms_rd",
+          "unit": "mm"
+        },
+        "cogv_mean_dist_rd": {
+          "type": "double",
+          "description": "Harmonized features.cogv_mean_dist_rd",
+          "unit": "mm"
+        },
+        "cogv_path_length_2d": {
+          "type": "double",
+          "description": "Harmonized features.cogv_path_length_2d",
+          "unit": "mm"
+        },
+        "cogv_mean_vel_2d": {
+          "type": "double",
+          "description": "Harmonized features.cogv_mean_vel_2d",
+          "unit": "mm/s"
+        },
+        "cogv_ellipse_area_95": {
+          "type": "double",
+          "description": "Harmonized features.cogv_ellipse_area_95",
+          "unit": "mm2"
+        },
+        "cogv_ellipse_major_95": {
+          "type": "double",
+          "description": "Harmonized features.cogv_ellipse_major_95",
+          "unit": "mm"
+        },
+        "cogv_ellipse_minor_95": {
+          "type": "double",
+          "description": "Harmonized features.cogv_ellipse_minor_95",
+          "unit": "mm"
+        },
+        "cogv_ellipse_angle_deg": {
+          "type": "double",
+          "description": "Harmonized features.cogv_ellipse_angle_deg",
+          "unit": "deg"
+        },
+        "cogv_sway_area_rate": {
+          "type": "double",
+          "description": "Harmonized features.cogv_sway_area_rate",
+          "unit": "mm2/s"
+        },
+        "com_sd_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_sd_ap",
+          "unit": "mm"
+        },
+        "com_rms_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_rms_ap",
+          "unit": "mm"
+        },
+        "com_range_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_range_ap",
+          "unit": "mm"
+        },
+        "com_path_length_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_path_length_ap",
+          "unit": "mm"
+        },
+        "com_mean_vel_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_mean_vel_ap",
+          "unit": "mm/s"
+        },
+        "com_f_mean_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_f_mean_ap",
+          "unit": "Hz"
+        },
+        "com_f_median_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_f_median_ap",
+          "unit": "Hz"
+        },
+        "com_f95_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_f95_ap",
+          "unit": "Hz"
+        },
+        "com_total_power_ap": {
+          "type": "double",
+          "description": "Harmonized features.com_total_power_ap",
+          "unit": "mm2"
+        },
+        "com_sd_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_sd_ml",
+          "unit": "mm"
+        },
+        "com_rms_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_rms_ml",
+          "unit": "mm"
+        },
+        "com_range_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_range_ml",
+          "unit": "mm"
+        },
+        "com_path_length_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_path_length_ml",
+          "unit": "mm"
+        },
+        "com_mean_vel_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_mean_vel_ml",
+          "unit": "mm/s"
+        },
+        "com_f_mean_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_f_mean_ml",
+          "unit": "Hz"
+        },
+        "com_f_median_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_f_median_ml",
+          "unit": "Hz"
+        },
+        "com_f95_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_f95_ml",
+          "unit": "Hz"
+        },
+        "com_total_power_ml": {
+          "type": "double",
+          "description": "Harmonized features.com_total_power_ml",
+          "unit": "mm2"
+        },
+        "com_rms_rd": {
+          "type": "double",
+          "description": "Harmonized features.com_rms_rd",
+          "unit": "mm"
+        },
+        "com_mean_dist_rd": {
+          "type": "double",
+          "description": "Harmonized features.com_mean_dist_rd",
+          "unit": "mm"
+        },
+        "com_path_length_2d": {
+          "type": "double",
+          "description": "Harmonized features.com_path_length_2d",
+          "unit": "mm"
+        },
+        "com_mean_vel_2d": {
+          "type": "double",
+          "description": "Harmonized features.com_mean_vel_2d",
+          "unit": "mm/s"
+        },
+        "com_ellipse_area_95": {
+          "type": "double",
+          "description": "Harmonized features.com_ellipse_area_95",
+          "unit": "mm2"
+        },
+        "com_ellipse_major_95": {
+          "type": "double",
+          "description": "Harmonized features.com_ellipse_major_95",
+          "unit": "mm"
+        },
+        "com_ellipse_minor_95": {
+          "type": "double",
+          "description": "Harmonized features.com_ellipse_minor_95",
+          "unit": "mm"
+        },
+        "com_ellipse_angle_deg": {
+          "type": "double",
+          "description": "Harmonized features.com_ellipse_angle_deg",
+          "unit": "deg"
+        },
+        "com_sway_area_rate": {
+          "type": "double",
+          "description": "Harmonized features.com_sway_area_rate",
+          "unit": "mm2/s"
+        },
+        "com_sd_v": {
+          "type": "double",
+          "description": "Harmonized features.com_sd_v",
+          "unit": "mm"
+        },
+        "grf_v_mean": {
+          "type": "double",
+          "description": "Harmonized features.grf_v_mean",
+          "unit": "N"
+        },
+        "grf_v_sd": {
+          "type": "double",
+          "description": "Harmonized features.grf_v_sd",
+          "unit": "N"
+        },
+        "grf_ml_sd": {
+          "type": "double",
+          "description": "Harmonized features.grf_ml_sd",
+          "unit": "N"
+        },
+        "grf_ap_sd": {
+          "type": "double",
+          "description": "Harmonized features.grf_ap_sd",
+          "unit": "N"
+        }
+      }
+    },
+    "cop_signals": {
+      "path": "cop_signals.parquet",
+      "format": "parquet",
+      "bytes": 551479,
+      "rows": 70000,
+      "column_count": 7,
+      "row_groups": 1,
+      "sha256": "698f6d44967967b2d02c640935cb53babb3d3af6789d1868370de7a38c0ca738",
+      "description": "Harmonized 100 Hz COP and COGv trajectories in ml_ap_v_rhs (mm, rounded to 0.001 mm).",
+      "primary_key": [
+        "record_id",
+        "sample"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "record_id"
+          ],
+          "ref_table": "records",
+          "ref_columns": [
+            "record_id"
+          ]
+        }
+      ],
+      "columns": {
+        "record_id": {
+          "type": "varchar",
+          "description": "Harmonized cop_signals.record_id"
+        },
+        "sample": {
+          "type": "bigint",
+          "description": "Harmonized cop_signals.sample",
+          "unit": "1"
+        },
+        "time": {
+          "type": "double",
+          "description": "Harmonized cop_signals.time",
+          "unit": "s"
+        },
+        "cop_ml": {
+          "type": "double",
+          "description": "Harmonized cop_signals.cop_ml",
+          "unit": "mm"
+        },
+        "cop_ap": {
+          "type": "double",
+          "description": "Harmonized cop_signals.cop_ap",
+          "unit": "mm"
+        },
+        "cogv_ml": {
+          "type": "double",
+          "description": "Harmonized cop_signals.cogv_ml",
+          "unit": "mm"
+        },
+        "cogv_ap": {
+          "type": "double",
+          "description": "Harmonized cop_signals.cogv_ap",
+          "unit": "mm"
+        }
+      }
+    },
+    "grf_signals": {
+      "path": "grf_signals.parquet",
+      "format": "parquet",
+      "bytes": 33228,
+      "rows": 60000,
+      "column_count": 6,
+      "row_groups": 1,
+      "sha256": "fabda28124868a8f76c9b95833227e190ac2dde13d45919c102e201039c7823b",
+      "description": "Harmonized 100 Hz calibrated GRF reaction forces on participant in ml_ap_v_rhs (N, rounded to 0.001 N).",
+      "primary_key": [
+        "record_id",
+        "sample"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "record_id"
+          ],
+          "ref_table": "records",
+          "ref_columns": [
+            "record_id"
+          ]
+        }
+      ],
+      "columns": {
+        "record_id": {
+          "type": "varchar",
+          "description": "Harmonized grf_signals.record_id"
+        },
+        "sample": {
+          "type": "bigint",
+          "description": "Harmonized grf_signals.sample",
+          "unit": "1"
+        },
+        "time": {
+          "type": "double",
+          "description": "Harmonized grf_signals.time",
+          "unit": "s"
+        },
+        "grf_ml": {
+          "type": "double",
+          "description": "Harmonized grf_signals.grf_ml",
+          "unit": "N"
+        },
+        "grf_ap": {
+          "type": "double",
+          "description": "Harmonized grf_signals.grf_ap",
+          "unit": "N"
+        },
+        "grf_v": {
+          "type": "double",
+          "description": "Harmonized grf_signals.grf_v",
+          "unit": "N"
+        }
+      }
+    }
+  }
+}

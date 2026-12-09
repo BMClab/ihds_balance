@@ -1,0 +1,118 @@
+{
+  "sample_trials": [
+    "PDS01CF1",
+    "PDS04CR1",
+    "PDS07OF1",
+    "PDS10OR1",
+    "PDS14CF1",
+    "PDS17CR1",
+    "PDS20OF1",
+    "PDS23OR1",
+    "PDS27CF1",
+    "PDS30CR1",
+    "PDS33OF1",
+    "PDS36OR1",
+    "PDS40CF1",
+    "PDS43CR1",
+    "PDS46OF1"
+  ],
+  "n_trials": 588,
+  "kinds": {
+    "grf": {
+      "columns": 21,
+      "text_bytes_sample": 18319162,
+      "text_bytes_all": 718047008,
+      "files_all": 588,
+      "sample_bytes": {
+        "parquet_float64_zstd": 8859811,
+        "parquet_decimal_zstd_v2": 3258323,
+        "duckdb_float64": 4993024,
+        "duckdb_decimal": 4206592
+      },
+      "ratio_to_text": {
+        "parquet_float64_zstd": 0.4836362602175798,
+        "parquet_decimal_zstd_v2": 0.1778641948796566,
+        "duckdb_float64": 0.27255744558621187,
+        "duckdb_decimal": 0.22962797097378143
+      },
+      "projected_bytes_all": {
+        "parquet_float64_zstd": 347273570,
+        "parquet_decimal_zstd_v2": 127714853,
+        "duckdb_float64": 195709058,
+        "duckdb_decimal": 164883678
+      },
+      "decimal_lossless": {
+        "parquet_decimal_zstd_v2": true,
+        "duckdb_decimal": true
+      }
+    },
+    "ang": {
+      "columns": 74,
+      "text_bytes_sample": 63922632,
+      "text_bytes_all": 2505547020,
+      "files_all": 588,
+      "sample_bytes": {
+        "parquet_float64_zstd": 40879962,
+        "parquet_decimal_zstd_v2": 13755808,
+        "duckdb_float64": 19148800,
+        "duckdb_decimal": 18886656
+      },
+      "ratio_to_text": {
+        "parquet_float64_zstd": 0.6395225090230953,
+        "parquet_decimal_zstd_v2": 0.21519464342456987,
+        "duckdb_float64": 0.2995621331737404,
+        "duckdb_decimal": 0.2954611756286881
+      },
+      "projected_bytes_all": {
+        "parquet_float64_zstd": 1602353717,
+        "parquet_decimal_zstd_v2": 539180298,
+        "duckdb_float64": 750567010,
+        "duckdb_decimal": 740291868
+      },
+      "decimal_lossless": {
+        "parquet_decimal_zstd_v2": true,
+        "duckdb_decimal": true
+      }
+    },
+    "mkr": {
+      "columns": 130,
+      "text_bytes_sample": 106986682,
+      "text_bytes_all": 4201067501,
+      "files_all": 588,
+      "sample_bytes": {
+        "parquet_float64_zstd": 45811365,
+        "parquet_decimal_zstd_v2": 14228041,
+        "duckdb_float64": 31731712,
+        "duckdb_decimal": 17313792
+      },
+      "ratio_to_text": {
+        "parquet_float64_zstd": 0.42819689463778304,
+        "parquet_decimal_zstd_v2": 0.13298889856215934,
+        "duckdb_float64": 0.29659497244713134,
+        "duckdb_decimal": 0.16183128288808882
+      },
+      "projected_bytes_all": {
+        "parquet_float64_zstd": 1798884058,
+        "parquet_decimal_zstd_v2": 558695340,
+        "duckdb_float64": 1246015500,
+        "duckdb_decimal": 679864143
+      },
+      "decimal_lossless": {
+        "parquet_decimal_zstd_v2": true,
+        "duckdb_decimal": true
+      }
+    }
+  },
+  "projected_total_bytes": {
+    "parquet_float64_zstd": 3748511345,
+    "parquet_decimal_zstd_v2": 1225590491,
+    "duckdb_float64": 2192291568,
+    "duckdb_decimal": 1585039689
+  },
+  "text_total_bytes": 7424661529,
+  "environment": {
+    "python": "3.14.9",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "duckdb": "2.0.1"
+  }
+}

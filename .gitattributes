@@ -1,0 +1,6 @@
+# Normalize text line endings to LF across OSes (keeps Windows working tree byte-identical to wheel)
+* text=auto eol=lf
+*.whl binary
+
+# Preserve exact fixture bytes (especially LF line endings in features.csv for SHA-256 verification on Windows)
+tests/fixtures/** -text

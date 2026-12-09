@@ -1,0 +1,67 @@
+name: Publish example notebooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ihds-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - name: Set up Python 3.14
+        run: uv python install 3.14
+      - name: Install locked environment with plotting support
+        run: uv sync --python 3.14 --extra plot --locked
+      - name: Validate example notebooks
+        run: uv run --python 3.14 marimo check examples/*.py
+      - name: Restore Harmonized Standing Balance release (Zenodo 25021565)
+        id: data
+        uses: actions/cache@v4
+        with:
+          path: ihds_harmonized
+          key: ihds-harmonized-${{ hashFiles('catalog/zenodo_releases.json') }}
+      - name: Verify or download pinned Harmonized release (SHA-256 + MD5 checked)
+        run: uv run --python 3.14 python scripts/download_harmonized.py --out ihds_harmonized
+      - name: Build GitHub Pages site and execute all example notebooks
+        run: uv run --python 3.14 --extra plot python scripts/build_pages.py
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4

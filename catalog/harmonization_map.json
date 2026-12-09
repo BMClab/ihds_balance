@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-07",
+  "description": "Interpretive harmonization mappings from integrated source releases into the canonical right-handed harmonized frame ml_ap_v_rhs (X=ML +right, Y=AP +anterior, Z=V +up). Versioned with the toolkit outside the 26 Zenodo integrated manifests so polarity verifications or per-subject overrides never cause integrated Zenodo v2 churn (H-8).",
+  "canonical_frame": {
+    "name": "ml_ap_v_rhs",
+    "handedness": "right_handed",
+    "axes": {
+      "x": {
+        "anatomical": "ml",
+        "positive_direction": "right"
+      },
+      "y": {
+        "anatomical": "ap",
+        "positive_direction": "anterior"
+      },
+      "z": {
+        "anatomical": "v",
+        "positive_direction": "up"
+      }
+    },
+    "force_polarity": "on_participant",
+    "units": {
+      "time": "s",
+      "cop": "mm",
+      "cogv": "mm",
+      "com": "mm",
+      "grf": "N",
+      "height": "m",
+      "mass": "kg"
+    }
+  },
+  "eligibility_criteria": {
+    "min_sampling_rate_hz": 20.0,
+    "min_duration_s": 20.0,
+    "require_uniform_clock": true,
+    "target_lowpass_hz": 10.0,
+    "target_sampling_rate_hz": 100.0,
+    "duration_formula": "n_samples / native_fs_hz"
+  },
+  "harmonized_datasets": {
+    "santos16": {
+      "grain": "trial",
+      "native_fs_hz": 100.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "cm",
+        "ml": {
+          "col": "cop_y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "grf": {
+        "resource": "signals",
+        "source_unit": "N",
+        "source_force_polarity": "on_plate",
+        "ml": {
+          "col": "fy",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "fx",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "fz",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "santos17": {
+      "grain": "trial",
+      "native_fs_hz": 100.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "grf",
+        "source_unit": "m",
+        "ml": {
+          "col": "cop_net_z",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_net_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "com": {
+        "resource": "markers",
+        "source_unit": "m",
+        "com_method": "whole_body_kinematic",
+        "vertical_origin": "lab_floor",
+        "ml": {
+          "col": "cog_z",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cog_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "cog_y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "valid_flag_col": "qc_kinematics_valid",
+        "availability_col": "has_cog"
+      },
+      "grf": {
+        "resource": "grf",
+        "source_unit": "N",
+        "source_force_polarity": "on_participant",
+        "dual_plate_sum": true,
+        "ml": {
+          "cols": [
+            "r_grf_z",
+            "l_grf_z"
+          ],
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "cols": [
+            "r_grf_x",
+            "l_grf_x"
+          ],
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "cols": [
+            "r_grf_y",
+            "l_grf_y"
+          ],
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "boari21": {
+      "grain": "trial",
+      "native_fs_hz": 100.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "m",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": true
+      },
+      "grf": {
+        "resource": "signals",
+        "source_unit": "N",
+        "source_force_polarity": "on_participant",
+        "vertical_only": true,
+        "horizontal_grf_excluded_reason": "BOA-4: upstream horizontal GRF swapped relative to COP on S01..S19 (bp_corr ~ -0.95) vs S20..S32; grf_v is consistent across all 32 subjects.",
+        "v": {
+          "col": "grf_v",
+          "net_sign": 1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "streepey21": {
+      "grain": "trial",
+      "native_fs_hz": 1000.0,
+      "time_unit": "s",
+      "trial_overrides": {
+        "S18_ECL1": {
+          "drop_trailing_samples": 1,
+          "reason": "Exclude single final 4 ms step anomaly so stream is strictly uniform 1,000 Hz"
+        }
+      },
+      "cop": {
+        "resource": "signals",
+        "source_unit": "m",
+        "ml": {
+          "col": "cop_x",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_y",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "grf": {
+        "resource": "signals",
+        "source_unit": "N",
+        "source_force_polarity": "on_participant",
+        "ml": null,
+        "ap": null,
+        "v": {
+          "col": "fz",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "aprigio21": {
+      "grain": "trial",
+      "native_fs_hz": 1000.0,
+      "time_unit": "s",
+      "use_qc_window": true,
+      "cop": {
+        "resource": "cop",
+        "source_unit": "mm",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false,
+        "subject_overrides": {
+          "S0037": {
+            "ap_sign_multiplier": -1,
+            "excluded_by_default_qc": true,
+            "note": "APR-3 inverted AP axis; both S0037 trials fail upstream qc_recommended_include=False and remain excluded from default harmonized builds (override preserved strictly for diagnostic/opt-in re-analysis)."
+          }
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "laboissiere16": {
+      "grain": "trial",
+      "native_fs_hz": 100.0,
+      "time_unit": "ms",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "mm",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "unverified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "unverified"
+        },
+        "mean_removed_upstream": false
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "lions16": {
+      "grain": "trial",
+      "native_fs_hz": 50.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "mm",
+        "ml": {
+          "col": "cop_x",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_y",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "caron_cogv": {
+        "default_applicable": true,
+        "inapplicable_where": {
+          "platform": [
+            "mobile"
+          ]
+        }
+      }
+    },
+    "mangalam25": {
+      "grain": "trial",
+      "native_fs_hz": 1000.0,
+      "com_native_fs_hz": 100.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "cop",
+        "source_unit": "m",
+        "ml": {
+          "col": "cop_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false,
+        "upstream_cutoff_hz": 60.0,
+        "valid_flag_col": "qc_cop_valid"
+      },
+      "com": {
+        "resource": "com",
+        "source_unit": "m",
+        "com_method": "whole_body_kinematic",
+        "vertical_origin": "lab_floor",
+        "ml": {
+          "col": "com_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "com_y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "com_z",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "upstream_cutoff_hz": 6.0,
+        "valid_flag_col": "qc_com_valid",
+        "native_fs_hz": 100.0
+      },
+      "grf": null,
+      "grf_exclusion_reason": "Uncalibrated vertical gain (1.09-2.32x BW, 11.55% drift in p09), separate ~5-7x horizontal gain, and moment==force copy bug.",
+      "caron_cogv": {
+        "default_applicable": true,
+        "inapplicable_where": {
+          "surface": [
+            "wobble_board"
+          ]
+        }
+      }
+    },
+    "leeuwis26": {
+      "grain": "trial",
+      "native_fs_hz": 1000.0,
+      "time_unit": "s",
+      "use_qc_window": true,
+      "cop": {
+        "resource": "grf",
+        "source_unit": "mm",
+        "ml": {
+          "col": "cop_y",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "grf": {
+        "resource": "grf",
+        "source_unit": "N",
+        "source_force_polarity": "on_plate",
+        "ml": {
+          "col": "fy",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "fx",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "fz",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "engel25": {
+      "grain": "trial",
+      "native_fs_hz": 50.0,
+      "time_unit": "s",
+      "com_cop_synchronized": false,
+      "com_cop_sync_note": "Force plate (COP) and Azure Kinect (CoM) were recorded on separate unsynchronized clocks; CoM lags COP by a median of ~0.31 s (10th-90th percentile 0.23-0.41 s) across all 308 records. Per-modality COP and CoM signals/features are both retained, per-record lag is published in records.cop_com_lag_s, and cop_signals.cogv_* is computed via Caron (1997) so COP and COGv share an exact clock.",
+      "cop": {
+        "resource": "cop",
+        "source_unit": "cm",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "com": {
+        "resource": "com",
+        "source_unit": "m",
+        "com_method": "whole_body_kinematic",
+        "vertical_origin": "camera_1_40m",
+        "camera_pitch_deg_approx": 7.5,
+        "ml": {
+          "col": "com_ml",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "com_ap",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "com_si",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "availability_col": "has_com"
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "funato16": {
+      "grain": "trial",
+      "native_fs_hz": 200.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "mm",
+        "ml": null,
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "caron_cogv": {
+        "default_applicable": true,
+        "inapplicable_where": {
+          "floor": [
+            "rotational"
+          ]
+        }
+      }
+    },
+    "audiffren16": {
+      "grain": "trial",
+      "native_fs_hz": 25.0,
+      "time_unit": "ms",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "cm",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "bargiotas21": {
+      "grain": "trial",
+      "native_fs_hz": 25.0,
+      "time_unit": "ms",
+      "cop": {
+        "resource": "signals",
+        "source_unit": "cm",
+        "ml": {
+          "col": "cop_ml",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "cop_ap",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "cherian26": {
+      "grain": "epoch",
+      "epoch_resource": "epochs",
+      "native_fs_hz": 30.0,
+      "time_unit": "s",
+      "com": {
+        "resource": "com",
+        "tracker_filter": "qualisys",
+        "source_unit": "mm",
+        "com_method": "whole_body_kinematic",
+        "vertical_origin": "lab_floor",
+        "ml": {
+          "col": "x",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "z",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      }
+    },
+    "lau26": {
+      "grain": "trial",
+      "native_fs_hz": 200.0,
+      "time_unit": "s",
+      "com": {
+        "resource": "com",
+        "source_unit": "mm",
+        "com_method": "whole_body_kinematic",
+        "vertical_origin": "lab_floor",
+        "ml": {
+          "col": "com_y",
+          "net_sign": 1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "inferred"
+        },
+        "ap": {
+          "col": "com_x",
+          "net_sign": -1,
+          "polarity_confidence": "unverified",
+          "axis_confidence": "inferred"
+        },
+        "v": {
+          "col": "com_z",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      }
+    },
+    "hagio19": {
+      "grain": "trial",
+      "native_fs_hz": 1000.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "force",
+        "derived": "kistler_9281b_8ch",
+        "a_mm": 120.0,
+        "b_mm": 200.0,
+        "az0_mm": -63.0,
+        "ml": {
+          "derived_axis": "cy",
+          "net_sign": 1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "unverified"
+        },
+        "ap": {
+          "derived_axis": "cx",
+          "net_sign": 1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "unverified"
+        },
+        "mean_removed_upstream": false
+      },
+      "grf": {
+        "resource": "force",
+        "source_unit": "N",
+        "source_force_polarity": "on_plate",
+        "kistler_8ch_sum": true,
+        "ml": {
+          "cols": [
+            "fy14",
+            "fy23"
+          ],
+          "net_sign": -1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "unverified"
+        },
+        "ap": {
+          "cols": [
+            "fx12",
+            "fx34"
+          ],
+          "net_sign": -1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "unverified"
+        },
+        "v": {
+          "cols": [
+            "fz1",
+            "fz2",
+            "fz3",
+            "fz4"
+          ],
+          "net_sign": 1,
+          "axis_confidence": "verified",
+          "polarity_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    },
+    "wang20": {
+      "grain": "trial",
+      "native_fs_hz": 100.0,
+      "time_unit": "s",
+      "cop": {
+        "resource": "grf",
+        "derived": "motek_y_up_moments",
+        "source_unit": "m",
+        "ml": {
+          "derived_axis": "cop_z",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "derived_axis": "cop_x",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "mean_removed_upstream": false
+      },
+      "grf": {
+        "resource": "grf",
+        "source_unit": "N",
+        "source_force_polarity": "on_participant",
+        "ml": {
+          "col": "fp1_for_z",
+          "demean_required": true,
+          "note": "W20-3 steady -12 to -18 N ML shear offset",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "ap": {
+          "col": "fp1_for_x",
+          "net_sign": -1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        },
+        "v": {
+          "col": "fp1_for_y",
+          "net_sign": 1,
+          "polarity_confidence": "verified",
+          "axis_confidence": "verified"
+        }
+      },
+      "caron_cogv": {
+        "default_applicable": true
+      }
+    }
+  },
+  "integrated_only_datasets": {
+    "priplata03": "Right-shoulder optical marker displacement (not COP, whole-body CoM, or GRF).",
+    "kerkman18": "Uncalibrated 8-channel Kistler 9281B transducer voltages in V.",
+    "oreilly25": "Single-axis balance-board angular tilt in deg (not COP/CoM/GRF).",
+    "oslo_standstill26": "Head marker and head-mounted accelerometer (not COP/CoM/GRF).",
+    "fukuchi26": "10 Hz sampling rate and 9.9 s duration fall below harmonization minimums (fs >= 20 Hz, T >= 20 s).",
+    "copeland26": "Single-leg stance time-to-failure survival protocol (outside bipedal quiet-standing scope; median 2.7 s; only 6 right-censored attempts from 3 participants reach the 20.0-20.8 s sustained-protocol cap).",
+    "maudsleybarton23": "3-joint trunk/hip centroid CoM proxy (not whole-body CoM or COP) on nominal 30 Hz / 20 s Kinect recordings.",
+    "jensenius26": "Irregular WBB arrival timestamps (122,963 duplicate intervals, 83 backward steps, 65 s max gap, 361,723 zero-load rows).",
+    "wang26": "Irregular bursty arrival timestamps (~19.2 Hz, 3,325 zero-dt pairs, time_uniform=False)."
+  },
+  "sign_convention_note": "Every axis entry specifies net_sign (+1 or -1): the COMPLETE multiplier applied to the raw integrated column(s) to obtain the canonical ml_ap_v_rhs value (reaction force on_participant for GRF). Action-to-reaction reversal is already folded into net_sign and MUST NOT be applied twice."
+}

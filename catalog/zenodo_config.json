@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "project_name": "IHDS Balance",
+  "project_subtitle": "Integrated and Harmonized Dataset of Standing Balance",
+  "community_slug": "ihds-balance",
+  "user_agent": "ihds_balance/0.2.0 (BMClab; https://github.com/BMClab/ihds_balance)",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "family_name": "Duarte",
+        "given_name": "Marcos",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0000-0002-0344-7460"
+          }
+        ]
+      },
+      "affiliations": [
+        {
+          "name": "Federal University of ABC (UFABC) — Biomechanics and Motor Control Lab (BMClab)"
+        }
+      ]
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "family_name": "Watanabe",
+        "given_name": "Renato",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0000-0003-2872-6543"
+          }
+        ]
+      },
+      "affiliations": [
+        {
+          "name": "Federal University of ABC (UFABC) — Biomechanics and Motor Control Lab (BMClab)"
+        }
+      ]
+    }
+  ],
+  "default_subjects": [
+    "postural sway",
+    "human balance",
+    "quiet standing",
+    "biomechanics",
+    "open dataset",
+    "ihds_balance"
+  ],
+  "spdx_to_zenodo_license": {
+    "CC-BY-4.0": "cc-by-4.0",
+    "CC0-1.0": "cc0-1.0",
+    "ODC-BY-1.0": "odc-by-1.0"
+  },
+  "environments": {
+    "sandbox": {
+      "base_url": "https://sandbox.zenodo.org",
+      "token_env": "ZENODO_SANDBOX_TOKEN",
+      "doi_prefix": "10.5072"
+    },
+    "prod": {
+      "base_url": "https://zenodo.org",
+      "token_env": "ZENODO_TOKEN",
+      "doi_prefix": "10.5281"
+    }
+  }
+}

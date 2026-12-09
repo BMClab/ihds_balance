@@ -1,0 +1,485 @@
+{
+  "schema_version": "1.0",
+  "policy_mode": "option_a_private_faithful_public_minimized",
+  "git_history_policy": "private_repo_only_purge_to_single_clean_first_commit_before_public_release",
+  "updated": "2026-12-07",
+  "description": "Machine-readable Option-A privacy minimization policy for public integrated and harmonized releases (PRIV-01, PRIV-02). Private local integrations retain public upstream fields verbatim (after stripping direct identifiers like lau26 names); public exports must apply every rule below.",
+  "rules": [
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "surgery",
+      "action": "drop",
+      "rationale": "Free-text surgical history in small n=32 clinical PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "other_disease",
+      "action": "drop",
+      "rationale": "Free-text comorbidity narrative in small n=32 clinical PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "family_history_pd",
+      "action": "drop",
+      "rationale": "Family clinical history in small n=32 clinical PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "ortho_prosthesis",
+      "action": "drop",
+      "rationale": "Free-text orthosis/prosthesis detail in small n=32 PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "initial_symptoms",
+      "action": "drop",
+      "rationale": "Free-text initial-symptom narrative in small n=32 PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "rehabilitation_or_physical_activity",
+      "action": "drop",
+      "rationale": "Free-text rehabilitation narrative in small n=32 PD cohort"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "subjects",
+      "column": "medication_improvement",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Coarse binary/categorical clinical response indicator"
+    },
+    {
+      "dataset": "boari21",
+      "resource": "trials",
+      "column": "medication",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Experimental condition factor ('ON' vs 'OFF' medication)"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "age",
+      "action": "coarsen_int_years",
+      "rationale": "Reported with fractional years on 1,762/1,930 rows; coarsen via floor(age)"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "date",
+      "action": "drop",
+      "rationale": "Exact ms-precision local evaluation timestamp"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "illness_2",
+      "action": "drop",
+      "rationale": "Free-text medical condition list"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "medication",
+      "action": "drop",
+      "rationale": "Free-text medication names"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "ortho_prosthesis_2",
+      "action": "drop",
+      "rationale": "Free-text orthosis/prosthesis list"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "disability_2",
+      "action": "drop",
+      "rationale": "Free-text disability description"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "illness",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "n_medication",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Integer medication count"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "disability",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "age",
+      "action": "coarsen_int_years",
+      "rationale": "Reported with fractional years on 564/588 rows; coarsen via floor(age)"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "date",
+      "action": "drop",
+      "rationale": "Exact local evaluation timestamp (49 distinct values)"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "illness_2",
+      "action": "drop",
+      "rationale": "Free-text medical condition list"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "medication",
+      "action": "drop",
+      "rationale": "Named medications (23 distinct values)"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "ortho_prosthesis_2",
+      "action": "drop",
+      "rationale": "Free-text orthosis/prosthesis list"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "disability_2",
+      "action": "drop",
+      "rationale": "Free-text disability description"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "illness",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "n_medication",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Integer medication count"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "disability",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "age",
+      "action": "coarsen_int_years",
+      "rationale": "Reported to 0.1 y on 84/95 subjects; coarsen via floor(age)"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "medication_name",
+      "action": "drop",
+      "rationale": "Named medications (8 distinct values) paired with anthropometrics"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "surgery_name",
+      "action": "drop",
+      "rationale": "Named surgical history (4 distinct values) paired with anthropometrics"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "msk_injury_names",
+      "action": "drop",
+      "rationale": "Named musculoskeletal injury history paired with anthropometrics"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "illness_2",
+      "action": "drop",
+      "rationale": "Free-text illness detail"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "illness",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "medication",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "surgery",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "foot_orthosis",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Binary Yes/No indicator"
+    },
+    {
+      "dataset": "kerkman18",
+      "resource": "subjects",
+      "column": "age",
+      "action": "coarsen_int_years",
+      "rationale": "Reported to 0.01 y (~3.6 days); coarsen via floor(age)"
+    },
+    {
+      "dataset": "kerkman18",
+      "resource": "subjects",
+      "column": "comments",
+      "action": "drop",
+      "rationale": "Free-text source participant comments"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "subjects",
+      "column": "subject",
+      "action": "opaque_id",
+      "rationale": "2-letter codes (2-letter codes, n=3) may be participant initials; replace consistently across all linked tables"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "trials",
+      "column": "subject",
+      "action": "opaque_id",
+      "rationale": "FK to subjects.subject carrying 2-letter possible initials (2-letter codes, n=3)"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "trials",
+      "column": "trial",
+      "action": "opaque_id",
+      "rationale": "Trial ID embeds 2-letter subject code (2-letter codes, n=3); remap consistently across signals/emg"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "signals",
+      "column": "trial",
+      "action": "opaque_id",
+      "rationale": "FK to trials.trial embedding 2-letter subject code (2-letter codes, n=3)"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "emg",
+      "column": "trial",
+      "action": "opaque_id",
+      "rationale": "FK to trials.trial embedding 2-letter subject code (2-letter codes, n=3)"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "trials",
+      "column": "stabilometer_file",
+      "action": "drop",
+      "rationale": "Upstream filename embeds 2-letter subject code (2-letter codes, n=3)"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "trials",
+      "column": "emg_file",
+      "action": "drop",
+      "rationale": "Upstream filename embeds 2-letter subject code (2-letter codes, n=3)"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "sources",
+      "column": "file",
+      "action": "redact_opaque_id",
+      "rationale": "Upstream filenames in provenance inventory embed 2-letter subject codes (2-letter codes, n=3); substitute opaque subject IDs in public exports"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "subjects",
+      "column": "recording_date",
+      "action": "drop",
+      "rationale": "Exact session recording date in small n=3 cohort"
+    },
+    {
+      "dataset": "oreilly25",
+      "resource": "trials",
+      "column": "emg_recorded_at",
+      "action": "drop",
+      "rationale": "Noraxon wall-clock recording timestamp in small n=3 cohort"
+    },
+    {
+      "dataset": "maudsleybarton23",
+      "resource": "subjects",
+      "column": "age_raw",
+      "action": "preserve_topcode",
+      "rationale": "Preserve HIPAA Safe Harbor >89 top-coding verbatim"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "trials",
+      "column": "mocap_recorded_at",
+      "action": "drop",
+      "rationale": "Wall-clock Qualisys start timestamp (retain relative balance_clock_skew_s for pairing)"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "balance_files",
+      "column": "balance_save_at",
+      "action": "drop",
+      "rationale": "Wall-clock balance file save timestamp"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "balance_files",
+      "column": "balance_file",
+      "action": "opaque_id",
+      "rationale": "Upstream filename embeds exact balance save date/time (date-bearing filename); replace with opaque ID consistently with trials.balance_file"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "trials",
+      "column": "balance_file",
+      "action": "opaque_id",
+      "rationale": "FK to balance_files.balance_file embedding exact date/time; replace consistently with opaque ID"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "breathing",
+      "column": "breathing_file",
+      "action": "opaque_id",
+      "rationale": "Upstream filename embeds Bluetooth MAC device ID and exact date/time across 86 files; replace with opaque ID"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "breathing",
+      "column": "device",
+      "action": "opaque_id",
+      "rationale": "5 hardware Bluetooth MAC device addresses across 428,106/448,189 rows; replace with opaque device IDs"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "segments",
+      "column": "patch_timestamp",
+      "action": "drop",
+      "rationale": "Wall-clock Max/MSP audio-patch launch timestamp (80 distinct YYYY-DD-MMTHH-MM-SS values)"
+    },
+    {
+      "dataset": "jensenius26",
+      "resource": "balance",
+      "column": "timestamp_ms",
+      "action": "keep_verified_relative",
+      "rationale": "Relative OSCulator elapsed milliseconds since balance recording start"
+    },
+    {
+      "dataset": "wang20",
+      "resource": "grf",
+      "column": "timestamp",
+      "action": "keep_verified_relative",
+      "rationale": "Raw D-Flow host-clock seconds [206.71, 8394.49] s with no calendar date; exact host-clock zero origin undocumented upstream (non-identifying relative/elapsed clock; optional per-trial zero-rebase in public export)"
+    },
+    {
+      "dataset": "wang20",
+      "resource": "markers",
+      "column": "timestamp",
+      "action": "keep_verified_relative",
+      "rationale": "Raw D-Flow host-clock seconds [206.71, 8394.49] s with no calendar date; exact host-clock zero origin undocumented upstream (non-identifying relative/elapsed clock; optional per-trial zero-rebase in public export)"
+    },
+    {
+      "dataset": "leeuwis26",
+      "resource": "trials",
+      "column": "source_trial_name",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Experimental condition label ('B' baseline), no participant name"
+    },
+    {
+      "dataset": "wang26",
+      "resource": "trials",
+      "column": "n_dup_timestamps",
+      "action": "keep_verified_non_identifying",
+      "rationale": "Integer count of zero-dt packet arrival bursts"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "nationality",
+      "action": "drop",
+      "rationale": "Sensitive demographic attribute with rare/singleton categories unnecessary for sway analysis"
+    },
+    {
+      "dataset": "santos16",
+      "resource": "trials",
+      "column": "skin_color",
+      "action": "drop",
+      "rationale": "Sensitive demographic attribute (LGPD Art. 5 II / GDPR Art. 9) with rare categories unnecessary for sway analysis"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "nationality",
+      "action": "drop",
+      "rationale": "Sensitive demographic attribute with rare/singleton categories unnecessary for sway analysis"
+    },
+    {
+      "dataset": "santos17",
+      "resource": "trials",
+      "column": "skin_color",
+      "action": "drop",
+      "rationale": "Sensitive demographic attribute (LGPD Art. 5 II / GDPR Art. 9) with rare categories unnecessary for sway analysis"
+    },
+    {
+      "dataset": "fukuchi26",
+      "resource": "subjects",
+      "column": "ortho_prosthesis_2",
+      "action": "drop",
+      "rationale": "Free-text orthosis/prosthesis detail column (constant 'None'; dropped for symmetry with santos16/santos17)"
+    },
+    {
+      "dataset": "audiffren16",
+      "resource": "subjects",
+      "column": "diagnosis_via_overlap",
+      "action": "drop",
+      "rationale": "Drop derived cross-dataset clinical-imputation column from standalone audiffren16 public export so it stays faithful to its single-study upstream scope; the 9-person waveform overlap with bargiotas21 remains intentionally documented in catalog/participant_overlap.json, harmonized overlap_group_id/pool_include, and trials.signal_sha256 for scientific deduplication"
+    },
+    {
+      "dataset": "audiffren16",
+      "resource": "subjects",
+      "column": "overlap_bargiotas21",
+      "action": "drop",
+      "rationale": "Drop derived cross-dataset linkage column from standalone audiffren16 public export; canonical deduplication is maintained in catalog/participant_overlap.json and harmonized overlap_group_id/pool_include"
+    },
+    {
+      "dataset": "bargiotas21",
+      "resource": "subjects",
+      "column": "overlap_audiffren16",
+      "action": "drop",
+      "rationale": "Drop derived cross-dataset linkage column from standalone bargiotas21 public export; canonical deduplication is maintained in catalog/participant_overlap.json and harmonized overlap_group_id/pool_include"
+    }
+  ]
+}

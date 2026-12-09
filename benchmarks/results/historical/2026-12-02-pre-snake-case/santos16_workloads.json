@@ -1,0 +1,1181 @@
+{
+  "environment": {
+    "python": "3.14.9",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "duckdb": "2.0.1",
+    "polars": "2.2.0",
+    "pyarrow": "26.0.1",
+    "pandas": "3.1.2",
+    "h5py": "3.16.0"
+  },
+  "cpu_count": 16,
+  "method": "Time representative workloads on each Santos16 layout, verifying every answer.\n\nUsage, from the repository root, after benchmarks/build_layouts.py:\n\n    uv run --group bench python benchmarks/run_workloads.py\n\nEach (layout, reader, workload) runs in a fresh process. The layout's files are evicted from the\noperating system's page cache (posix_fadvise DONTNEED) before the first, \"cold\" run; three \"warm\"\nruns follow, each with a new reader. Imports happen before timing. Peak memory is the peak resident\nset size during the runs minus the resident size after imports (Linux: the peak counter is reset\nthrough /proc/self/clear_refs, then read from VmHWM in /proc/self/status). Each answer is compared\nwith a reference computed by DuckDB on the integrated tables; the reference for the feature\nworkload is itself compared with the authors' published COPvelo values (BDSinfoCOP.txt).\n\nWorkloads\n  one_trial  all nine signal columns of one trial, as a (6000, 9) NumPy array\n  cohort     older adults, eyes closed, foam: per-trial standard deviation of COPx (SQL-like)\n  features   every trial: COP arrays handed to NumPy, mean COP speed computed per trial\n  counts     trials per age group, vision and surface (metadata only)\n  load_all   read the whole layout into a DataFrame (pandas, Polars)\n",
+  "published_check": {
+    "trials_compared": 1930,
+    "same_trials": true,
+    "max_relative_difference": 1.1214456020579033e-15
+  },
+  "records": [
+    {
+      "layout": "legacy_single",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 1.2995262129697949,
+      "warm_median_s": 1.0082266150275245,
+      "warm_s": [
+        1.0615193209960125,
+        1.0082266150275245,
+        0.9998117189970799
+      ],
+      "peak_extra_MiB": 1716.08203125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.2565411129617132,
+      "warm_median_s": 0.23261868301779032,
+      "warm_s": [
+        0.23261868301779032,
+        0.2395240610348992,
+        0.23236985999392346
+      ],
+      "peak_extra_MiB": 359.40234375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.5626794809941202,
+      "warm_median_s": 0.4843864680151455,
+      "warm_s": [
+        0.48991073796059936,
+        0.4778054680209607,
+        0.4843864680151455
+      ],
+      "peak_extra_MiB": 778.84375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.25300104200141504,
+      "warm_median_s": 0.23044484900310636,
+      "warm_s": [
+        0.2311975249904208,
+        0.22968637401936576,
+        0.23044484900310636
+      ],
+      "peak_extra_MiB": 101.0390625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "polars",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.3872355589992367,
+      "warm_median_s": 0.09798452898394316,
+      "warm_s": [
+        0.10751472495030612,
+        0.09798452898394316,
+        0.08492580999154598
+      ],
+      "peak_extra_MiB": 1707.12890625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "polars",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.1068284219945781,
+      "warm_median_s": 0.03970732097513974,
+      "warm_s": [
+        0.03984947700519115,
+        0.03937731898622587,
+        0.03970732097513974
+      ],
+      "peak_extra_MiB": 308.57421875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "polars",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.3911802400252782,
+      "warm_median_s": 0.17803719302173704,
+      "warm_s": [
+        0.17865228600567207,
+        0.17803719302173704,
+        0.17755348404170945
+      ],
+      "peak_extra_MiB": 937.8125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "polars",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.09377427096478641,
+      "warm_median_s": 0.06843488599406555,
+      "warm_s": [
+        0.07501798099838197,
+        0.06843488599406555,
+        0.06419192696921527
+      ],
+      "peak_extra_MiB": 349.765625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "polars",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [11580000]",
+      "cold_s": 1.8674862370244227,
+      "warm_median_s": 1.2143949249875732,
+      "warm_s": [
+        1.2119397860369645,
+        1.2143949249875732,
+        1.2387277370435186
+      ],
+      "peak_extra_MiB": 10048.01953125,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 6814.651966094971
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "pandas",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.6512361739878543,
+      "warm_median_s": 0.33503997401567176,
+      "warm_s": [
+        0.33503997401567176,
+        0.31648616603342816,
+        0.365258468023967
+      ],
+      "peak_extra_MiB": 4171.75390625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "pandas",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.405136966961436,
+      "warm_median_s": 0.32349478697869927,
+      "warm_s": [
+        0.3526735210325569,
+        0.32275578600820154,
+        0.32349478697869927
+      ],
+      "peak_extra_MiB": 1996.43359375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "pandas",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.6661332540097646,
+      "warm_median_s": 0.5616546649835072,
+      "warm_s": [
+        0.55588792799972,
+        0.5680023540044203,
+        0.5616546649835072
+      ],
+      "peak_extra_MiB": 1296.109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "pandas",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 1.3623446410056204,
+      "warm_median_s": 1.3379861770081334,
+      "warm_s": [
+        1.3379861770081334,
+        1.3230366060161032,
+        1.3392054730211385
+      ],
+      "peak_extra_MiB": 1677.578125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "legacy_single",
+      "reader": "pandas",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [11580000]",
+      "cold_s": 3.031183695013169,
+      "warm_median_s": 2.2036304099601693,
+      "warm_s": [
+        2.4916948819882236,
+        2.2036304099601693,
+        1.5433036779868416
+      ],
+      "peak_extra_MiB": 17229.44921875,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 8577.478534698486
+    },
+    {
+      "layout": "single",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.07269346300745383,
+      "warm_median_s": 0.057750590960495174,
+      "warm_s": [
+        0.056606611993629485,
+        0.059654987999238074,
+        0.057750590960495174
+      ],
+      "peak_extra_MiB": 60.63671875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 1.2e-15",
+      "cold_s": 0.08420391601976007,
+      "warm_median_s": 0.05960021197097376,
+      "warm_s": [
+        0.05960021197097376,
+        0.06123872101306915,
+        0.059283516951836646
+      ],
+      "peak_extra_MiB": 171.75,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.27170250902418047,
+      "warm_median_s": 0.22682106401771307,
+      "warm_s": [
+        0.22463072696700692,
+        0.22682106401771307,
+        0.22759145800955594
+      ],
+      "peak_extra_MiB": 655.55859375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.07595102401683107,
+      "warm_median_s": 0.05996625998523086,
+      "warm_s": [
+        0.058742037042975426,
+        0.06156703503802419,
+        0.05996625998523086
+      ],
+      "peak_extra_MiB": 65.92578125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "polars",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.019559750973712653,
+      "warm_median_s": 0.008770849963184446,
+      "warm_s": [
+        0.008659889979753643,
+        0.008770849963184446,
+        0.009153513994533569
+      ],
+      "peak_extra_MiB": 75.01953125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "polars",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.2e-15",
+      "cold_s": 0.04316349403234199,
+      "warm_median_s": 0.01827575801871717,
+      "warm_s": [
+        0.01827575801871717,
+        0.01844240300124511,
+        0.016435212979558855
+      ],
+      "peak_extra_MiB": 158.078125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "polars",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.3513066840241663,
+      "warm_median_s": 0.2301613789750263,
+      "warm_s": [
+        0.2266831110464409,
+        0.2301613789750263,
+        0.23036476696142927
+      ],
+      "peak_extra_MiB": 1286.0390625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "polars",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.07124223100254312,
+      "warm_median_s": 0.06018059700727463,
+      "warm_s": [
+        0.05975505901733413,
+        0.06208816298749298,
+        0.06018059700727463
+      ],
+      "peak_extra_MiB": 303.9296875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "polars",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [11580000]",
+      "cold_s": 0.8733400559867732,
+      "warm_median_s": 0.6215724450303242,
+      "warm_s": [
+        0.6223072669818066,
+        0.6215724450303242,
+        0.6177118420018815
+      ],
+      "peak_extra_MiB": 9811.0546875,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 6810.642471313477
+    },
+    {
+      "layout": "single",
+      "reader": "pandas",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.04729419300565496,
+      "warm_median_s": 0.012132201984059066,
+      "warm_s": [
+        0.013380628020968288,
+        0.011518532002810389,
+        0.012132201984059066
+      ],
+      "peak_extra_MiB": 135.85546875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "pandas",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.16588557104114443,
+      "warm_median_s": 0.1232468819944188,
+      "warm_s": [
+        0.12349359097424895,
+        0.1232468819944188,
+        0.12189918902004138
+      ],
+      "peak_extra_MiB": 722.171875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "pandas",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.41618760098936036,
+      "warm_median_s": 0.34582999598933384,
+      "warm_s": [
+        0.34582999598933384,
+        0.3374296869733371,
+        0.35594224801752716
+      ],
+      "peak_extra_MiB": 1245.62109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "pandas",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 1.2285919899586588,
+      "warm_median_s": 1.1760806039674208,
+      "warm_s": [
+        1.1760806039674208,
+        1.1899738700012676,
+        1.1662568210158497
+      ],
+      "peak_extra_MiB": 1889.59375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single",
+      "reader": "pandas",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [11580000]",
+      "cold_s": 2.1846719440072775,
+      "warm_median_s": 1.2934893880155869,
+      "warm_s": [
+        1.2818192330305465,
+        1.2934893880155869,
+        1.311051441996824
+      ],
+      "peak_extra_MiB": 16640.21484375,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 8577.478534698486
+    },
+    {
+      "layout": "two_tables",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.05702841398306191,
+      "warm_median_s": 0.03987033903831616,
+      "warm_s": [
+        0.039227475004736334,
+        0.03987033903831616,
+        0.041151363984681666
+      ],
+      "peak_extra_MiB": 54.33203125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 0.0e+00",
+      "cold_s": 0.08182260801550001,
+      "warm_median_s": 0.05543605098500848,
+      "warm_s": [
+        0.053632933006156236,
+        0.05735460401047021,
+        0.05543605098500848
+      ],
+      "peak_extra_MiB": 202.05859375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.24475805996917188,
+      "warm_median_s": 0.1946814139955677,
+      "warm_s": [
+        0.1957816859940067,
+        0.1946814139955677,
+        0.18877256102859974
+      ],
+      "peak_extra_MiB": 643.234375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.028811908036004752,
+      "warm_median_s": 0.01800323702627793,
+      "warm_s": [
+        0.01800323702627793,
+        0.018090431985910982,
+        0.01783229102147743
+      ],
+      "peak_extra_MiB": 34.98046875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "polars",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.021096951968502253,
+      "warm_median_s": 0.005081948998849839,
+      "warm_s": [
+        0.00866104499436915,
+        0.005025478021707386,
+        0.005081948998849839
+      ],
+      "peak_extra_MiB": 72.41015625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "polars",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 1.9e-15",
+      "cold_s": 0.05066141998395324,
+      "warm_median_s": 0.02389284601667896,
+      "warm_s": [
+        0.022596095979679376,
+        0.025001209985930473,
+        0.02389284601667896
+      ],
+      "peak_extra_MiB": 164.58203125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "polars",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.3703743820078671,
+      "warm_median_s": 0.26684451301116496,
+      "warm_s": [
+        0.26684451301116496,
+        0.30508308799471706,
+        0.2498460119822994
+      ],
+      "peak_extra_MiB": 1313.82421875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "polars",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.010074194986373186,
+      "warm_median_s": 0.0011076059890910983,
+      "warm_s": [
+        0.0014107549795880914,
+        0.0011076059890910983,
+        0.001000899006612599
+      ],
+      "peak_extra_MiB": 26.69921875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "polars",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [1930, 11580000]",
+      "cold_s": 0.34424344898434356,
+      "warm_median_s": 0.15674642898375168,
+      "warm_s": [
+        0.1599738959921524,
+        0.15364830603357404,
+        0.15674642898375168
+      ],
+      "peak_extra_MiB": 1624.34765625,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 884.4871416091919
+    },
+    {
+      "layout": "two_tables",
+      "reader": "pandas",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.04255663399817422,
+      "warm_median_s": 0.007668138016015291,
+      "warm_s": [
+        0.00855821097502485,
+        0.007668138016015291,
+        0.007101558963768184
+      ],
+      "peak_extra_MiB": 102.80859375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "pandas",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.1500354070449248,
+      "warm_median_s": 0.09955603501293808,
+      "warm_s": [
+        0.0996488860109821,
+        0.09518522501457483,
+        0.09955603501293808
+      ],
+      "peak_extra_MiB": 634.99609375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "pandas",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.4115835499833338,
+      "warm_median_s": 0.3468014459940605,
+      "warm_s": [
+        0.3452951680519618,
+        0.3468014459940605,
+        0.36120548500912264
+      ],
+      "peak_extra_MiB": 1238.4140625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "pandas",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.03526070999214426,
+      "warm_median_s": 0.003207556961569935,
+      "warm_s": [
+        0.004266424977686256,
+        0.003207556961569935,
+        0.002849217038601637
+      ],
+      "peak_extra_MiB": 32.921875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables",
+      "reader": "pandas",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [1930, 11580000]",
+      "cold_s": 0.4331021399702877,
+      "warm_median_s": 0.21576876600738615,
+      "warm_s": [
+        0.2104770439909771,
+        0.21576876600738615,
+        0.22008498199284077
+      ],
+      "peak_extra_MiB": 3376.921875,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 973.129584312439
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.04257685499032959,
+      "warm_median_s": 0.02743204397847876,
+      "warm_s": [
+        0.027990661037620157,
+        0.02743204397847876,
+        0.027332739962730557
+      ],
+      "peak_extra_MiB": 46.77734375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 0.0e+00",
+      "cold_s": 0.05743192398222163,
+      "warm_median_s": 0.04035318101523444,
+      "warm_s": [
+        0.04035318101523444,
+        0.040099659003317356,
+        0.04168103402480483
+      ],
+      "peak_extra_MiB": 102.75,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.19916774198645726,
+      "warm_median_s": 0.1724173969705589,
+      "warm_s": [
+        0.1724173969705589,
+        0.17153649701504037,
+        0.17749805701896548
+      ],
+      "peak_extra_MiB": 506.87109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.02834001899464056,
+      "warm_median_s": 0.01754434301983565,
+      "warm_s": [
+        0.017371947003994137,
+        0.018093625956680626,
+        0.01754434301983565
+      ],
+      "peak_extra_MiB": 35.2421875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "polars",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.01205264701275155,
+      "warm_median_s": 0.0045920940465293825,
+      "warm_s": [
+        0.005581001052632928,
+        0.0045920940465293825,
+        0.0036641440237872303
+      ],
+      "peak_extra_MiB": 70.28515625,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "polars",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.1e-15",
+      "cold_s": 0.03723830601666123,
+      "warm_median_s": 0.019020512991119176,
+      "warm_s": [
+        0.019020512991119176,
+        0.019542530993930995,
+        0.016339187044650316
+      ],
+      "peak_extra_MiB": 150.3203125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "polars",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.3370112130069174,
+      "warm_median_s": 0.2251053630025126,
+      "warm_s": [
+        0.22974597697611898,
+        0.2251053630025126,
+        0.22476869903039187
+      ],
+      "peak_extra_MiB": 1327.39453125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "polars",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.007030018954537809,
+      "warm_median_s": 0.00134111795341596,
+      "warm_s": [
+        0.001542817975860089,
+        0.00134111795341596,
+        0.0012309770099818707
+      ],
+      "peak_extra_MiB": 26.83984375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "polars",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [1930, 11580000]",
+      "cold_s": 0.21666973299579695,
+      "warm_median_s": 0.12198939500376582,
+      "warm_s": [
+        0.11994286300614476,
+        0.12198939500376582,
+        0.12243172101443633
+      ],
+      "peak_extra_MiB": 2248.734375,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 1679.622639656067
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "pandas",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.0692676329636015,
+      "warm_median_s": 0.036543051013723016,
+      "warm_s": [
+        0.03589824098162353,
+        0.04177750903181732,
+        0.036543051013723016
+      ],
+      "peak_extra_MiB": 153.85546875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "pandas",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.7233650470152497,
+      "warm_median_s": 0.6940158270299435,
+      "warm_s": [
+        0.6940158270299435,
+        0.7240893000271171,
+        0.6888927199761383
+      ],
+      "peak_extra_MiB": 789.921875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "pandas",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 10.899812566989567,
+      "warm_median_s": 11.062931329011917,
+      "warm_s": [
+        10.88760097604245,
+        11.339800780988298,
+        11.062931329011917
+      ],
+      "peak_extra_MiB": 4118.75,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "pandas",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.035101054003462195,
+      "warm_median_s": 0.0030363869736902416,
+      "warm_s": [
+        0.003176086989697069,
+        0.0027122930041514337,
+        0.0030363869736902416
+      ],
+      "peak_extra_MiB": 32.8984375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "two_tables_decimal",
+      "reader": "pandas",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [1930, 11580000]",
+      "cold_s": 46.66871804697439,
+      "warm_median_s": 47.31988653296139,
+      "warm_s": [
+        47.31988653296139,
+        47.59234241704689,
+        45.59998345299391
+      ],
+      "peak_extra_MiB": 15964.0703125,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 12900.162055015564
+    },
+    {
+      "layout": "single_nested",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.08642849599709734,
+      "warm_median_s": 0.06677377899177372,
+      "warm_s": [
+        0.06677377899177372,
+        0.07182090199785307,
+        0.06622215500101447
+      ],
+      "peak_extra_MiB": 79.10546875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 2.5e-15",
+      "cold_s": 0.08651190804084763,
+      "warm_median_s": 0.0608898579957895,
+      "warm_s": [
+        0.05994874401949346,
+        0.0608898579957895,
+        0.06294814898865297
+      ],
+      "peak_extra_MiB": 168.7109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.2515589559916407,
+      "warm_median_s": 0.20136664801975712,
+      "warm_s": [
+        0.20012715202756226,
+        0.20619741996051744,
+        0.20136664801975712
+      ],
+      "peak_extra_MiB": 685.7109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.05754846299532801,
+      "warm_median_s": 0.042609562049619853,
+      "warm_s": [
+        0.042609562049619853,
+        0.04636599705554545,
+        0.040488014987204224
+      ],
+      "peak_extra_MiB": 53.37109375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "polars",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.020078508998267353,
+      "warm_median_s": 0.007110586040653288,
+      "warm_s": [
+        0.007362452975939959,
+        0.007110586040653288,
+        0.006988027016632259
+      ],
+      "peak_extra_MiB": 92.98828125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "polars",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 3.3e-15",
+      "cold_s": 0.048349927994422615,
+      "warm_median_s": 0.019126908970065415,
+      "warm_s": [
+        0.019126908970065415,
+        0.018735568970441818,
+        0.019402411009650677
+      ],
+      "peak_extra_MiB": 149.4296875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "polars",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.24049429298611358,
+      "warm_median_s": 0.12312664301134646,
+      "warm_s": [
+        0.12312664301134646,
+        0.12374616001034155,
+        0.11969271401176229
+      ],
+      "peak_extra_MiB": 682.44921875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "polars",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.013952937966678292,
+      "warm_median_s": 0.004189469967968762,
+      "warm_s": [
+        0.003692295984365046,
+        0.005356278968974948,
+        0.004189469967968762
+      ],
+      "peak_extra_MiB": 40.24609375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "single_nested",
+      "reader": "polars",
+      "workload": "load_all",
+      "verified": true,
+      "detail": "rows [1930]",
+      "cold_s": 0.3570679539698176,
+      "warm_median_s": 0.1747391250100918,
+      "warm_s": [
+        0.17867320700315759,
+        0.16931219899561256,
+        0.1747391250100918
+      ],
+      "peak_extra_MiB": 1871.50390625,
+      "resident_before_cold_bytes": 0,
+      "dataframe_MiB": 796.2706146240234
+    },
+    {
+      "layout": "duckdb_file",
+      "reader": "duckdb",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.039838793978560716,
+      "warm_median_s": 0.020776466000825167,
+      "warm_s": [
+        0.02133096195757389,
+        0.020776466000825167,
+        0.020299920986872166
+      ],
+      "peak_extra_MiB": 41.8984375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "duckdb_file",
+      "reader": "duckdb",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 0.0e+00",
+      "cold_s": 0.07103398098843172,
+      "warm_median_s": 0.039857097959611565,
+      "warm_s": [
+        0.039857097959611565,
+        0.040149688022211194,
+        0.03800280502764508
+      ],
+      "peak_extra_MiB": 117.71875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "duckdb_file",
+      "reader": "duckdb",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 0.19750983000267297,
+      "warm_median_s": 0.1548674920341,
+      "warm_s": [
+        0.1548674920341,
+        0.1567959999665618,
+        0.15457823901670054
+      ],
+      "peak_extra_MiB": 508.76171875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "duckdb_file",
+      "reader": "duckdb",
+      "workload": "counts",
+      "verified": true,
+      "detail": "8 groups",
+      "cold_s": 0.029679619998205453,
+      "warm_median_s": 0.019413508009165525,
+      "warm_s": [
+        0.019413508009165525,
+        0.017551354016177356,
+        0.01990888500586152
+      ],
+      "peak_extra_MiB": 37.01953125,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "hdf5",
+      "reader": "h5py",
+      "workload": "one_trial",
+      "verified": true,
+      "detail": "shape (6000, 9), bitwise identical",
+      "cold_s": 0.007528310001362115,
+      "warm_median_s": 0.0025178930372931063,
+      "warm_s": [
+        0.0025178930372931063,
+        0.0026509040035307407,
+        0.002472394029609859
+      ],
+      "peak_extra_MiB": 2.8046875,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "hdf5",
+      "reader": "h5py",
+      "workload": "cohort",
+      "verified": true,
+      "detail": "216 trials, max relative difference 3.3e-15",
+      "cold_s": 0.4638634489965625,
+      "warm_median_s": 0.3871887749992311,
+      "warm_s": [
+        0.3871887749992311,
+        0.38549299497390166,
+        0.39495091000571847
+      ],
+      "peak_extra_MiB": 36.375,
+      "resident_before_cold_bytes": 0
+    },
+    {
+      "layout": "hdf5",
+      "reader": "h5py",
+      "workload": "features",
+      "verified": true,
+      "detail": "1930 trials, max relative difference 0.0e+00",
+      "cold_s": 4.139181916019879,
+      "warm_median_s": 3.937679231981747,
+      "warm_s": [
+        3.922934191999957,
+        3.988616410002578,
+        3.937679231981747
+      ],
+      "peak_extra_MiB": 24.93359375,
+      "resident_before_cold_bytes": 0
+    }
+  ]
+}

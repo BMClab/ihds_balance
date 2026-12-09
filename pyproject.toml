@@ -1,0 +1,100 @@
+[project]
+name = "ihds_balance"
+version = "0.2.0"
+description = "Integrated and harmonized open datasets and analysis toolkit for human quiet-standing balance"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Marcos Duarte" },
+    { name = "Renato Watanabe" },
+]
+keywords = [
+    "biomechanics",
+    "posturography",
+    "balance",
+    "center-of-pressure",
+    "stabilography",
+    "force-plate",
+    "open-data",
+    "parquet",
+    "polars",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "duckdb>=1.2.0",
+    "numpy>=2.0.0",
+    "polars>=1.20.0",
+    "pyarrow>=18.0.0",
+    "readdata[release]>=0.3.2",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.9"]
+ingest = [
+    "openpyxl>=3.1.5",
+    "xlrd>=2.0.1",
+]
+
+[project.scripts]
+ihds-balance = "ihds_balance.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/BMClab/ihds_balance"
+Repository = "https://github.com/BMClab/ihds_balance"
+Issues = "https://github.com/BMClab/ihds_balance/issues"
+ZenodoCommunity = "https://zenodo.org/communities/ihds-balance"
+HarmonizedDataset = "https://doi.org/10.5281/zenodo.25021565"
+DatasetIndex = "https://doi.org/10.5281/zenodo.25021970"
+
+[dependency-groups]
+bench = [
+    "h5py>=3.16.0",
+    "pandas>=3.1.2",
+    "vortex-data>=0.96.0",
+]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.6",
+    "ruff>=0.9",
+]
+notebook = [
+    "ihds-balance[ingest]",
+    "marimo>=0.26.0",
+    "markdown>=3.6",
+]
+
+[tool.uv]
+default-groups = ["dev", "notebook"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests taking > 5s over materialized multi-GB local releases (deselect with '-m \"not slow\"')",
+]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.py" = ["B018", "B905", "E741"]
+"examples/*.py" = ["B018", "B905", "E741"]

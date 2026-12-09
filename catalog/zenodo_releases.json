@@ -1,0 +1,2281 @@
+{
+  "schema_version": "1.0",
+  "sandbox": {
+    "community": {
+      "slug": "ihds-balance",
+      "id": null
+    },
+    "index": {
+      "kind": "index",
+      "id": "index",
+      "status": "published",
+      "edit_mode": null,
+      "record_id": "656452",
+      "draft_id": null,
+      "parent_id": "656451",
+      "concept_doi": "10.5072/zenodo.656451",
+      "version_doi": "10.5072/zenodo.656452",
+      "version": "1.0.0",
+      "record_url": "https://sandbox.zenodo.org/records/656452",
+      "community_attached": false,
+      "community_review_status": "community_not_found",
+      "content_fingerprint": "d38cf2410047e8728e7faa985066ce93cfd7a8237458a2f04f8ecf52c68323ae",
+      "metadata_fingerprint": "afce66109b4319ac1182186e222c1ca0f138650c89cb7f28e13c0370612d0c92",
+      "files": {
+        "README.md": {
+          "size": 1449,
+          "sha256": "d6d1603adc8b0164db5ee1c889bbfe51115b2afb88ce724c8843ac7c9791ca6b",
+          "md5": "14d3c0578baaab107ffab2a6362341a7",
+          "zenodo_checksum": "md5:14d3c0578baaab107ffab2a6362341a7"
+        },
+        "catalog.json": {
+          "size": 7504,
+          "sha256": "acb9dbd4d51d7f725276e707199a012121cbcf3b16f8cf298d6536ae32dda860",
+          "md5": "f3afca32fccb20bba698d44cd389d373",
+          "zenodo_checksum": "md5:f3afca32fccb20bba698d44cd389d373"
+        },
+        "datasets.json": {
+          "size": 65706,
+          "sha256": "fa872d9c800f4fac1cb7c0f5ac7c0d2d776d0ffea2390b90951b31f7d05851bc",
+          "md5": "e334418af301c951f0ecf5e5ac24e4a9",
+          "zenodo_checksum": "md5:e334418af301c951f0ecf5e5ac24e4a9"
+        },
+        "participant_overlap.json": {
+          "size": 9099,
+          "sha256": "47006317cd2130b5e741b66e3036cbcf2426c4b2c7e64a7abf0655828144ca37",
+          "md5": "a130a93018ff4934b4e8ec690093f990",
+          "zenodo_checksum": "md5:a130a93018ff4934b4e8ec690093f990"
+        },
+        "public_privacy_policy.json": {
+          "size": 16019,
+          "sha256": "d4919580e4601755585cf0daa553c181886e2880390a55527b800db97e2604be",
+          "md5": "a93f633cef4c94533aa0cba458e60424",
+          "zenodo_checksum": "md5:a93f633cef4c94533aa0cba458e60424"
+        },
+        "references.bib": {
+          "size": 30524,
+          "sha256": "1b0310cc903ccae7c5537377e2e718999355e6be91d298cf268e074388f740a1",
+          "md5": "62a7429ca2c1891e1ee7c55e521966d4",
+          "zenodo_checksum": "md5:62a7429ca2c1891e1ee7c55e521966d4"
+        }
+      },
+      "updated_utc": "2026-12-07T21:32:15+00:00",
+      "fingerprint_version": 2
+    },
+    "harmonized": {
+      "kind": "harmonized",
+      "id": "harmonized",
+      "status": "published",
+      "edit_mode": null,
+      "record_id": "656450",
+      "draft_id": null,
+      "parent_id": "656449",
+      "concept_doi": "10.5072/zenodo.656449",
+      "version_doi": "10.5072/zenodo.656450",
+      "version": "1.0.0",
+      "record_url": "https://sandbox.zenodo.org/records/656450",
+      "community_attached": false,
+      "community_review_status": "community_not_found",
+      "content_fingerprint": "2b4f78fd99e10ddf1c9115a0ffb1c9a1fe7c3416ebed9b2671ab5e68167dabb4",
+      "metadata_fingerprint": "8ba39ef40e4b8e18d1fce4447f082a540e1d7ad1d0978a78677f23732cfcf334",
+      "files": {
+        "README.md": {
+          "size": 2279,
+          "sha256": "45a8eed8d6c2fd996f25dc899693bd9c4fc0830927dd9d14a3d376f2eda42831",
+          "md5": "81e4debc95adb75f22b447c4fc74c0da",
+          "zenodo_checksum": "md5:81e4debc95adb75f22b447c4fc74c0da"
+        },
+        "com_signals.parquet": {
+          "size": 86366082,
+          "sha256": "3290d353bdce8581cbcc86b26aa2c0a422e72d8b9d7505fe1d07910c2e8a9eb7",
+          "md5": "23712b80c00596afc505bf91ec3e0af2",
+          "zenodo_checksum": "md5:23712b80c00596afc505bf91ec3e0af2"
+        },
+        "cop_signals.parquet": {
+          "size": 446675710,
+          "sha256": "1ac4f11d43acd9e33d1cff23207c79f4c61ebb8f414ae4408f6680fc488103f6",
+          "md5": "bcb704f4aad4e69f992c95c9a4701d11",
+          "zenodo_checksum": "md5:bcb704f4aad4e69f992c95c9a4701d11"
+        },
+        "features.csv": {
+          "size": 6946373,
+          "sha256": "910a9a9047062bf15e480423cdd688b6eb768a0c8ebbdf35d570741fbe52ef85",
+          "md5": "ab84c5d1bb4e7eec4f89ac0201fae657",
+          "zenodo_checksum": "md5:ab84c5d1bb4e7eec4f89ac0201fae657"
+        },
+        "features.parquet": {
+          "size": 2525589,
+          "sha256": "67968fb92616279e0bfd96e9881f77bedcf6375c1c957ca9f14cce6c9f537a95",
+          "md5": "28cae8c05482e2eb27609fb70061853b",
+          "zenodo_checksum": "md5:28cae8c05482e2eb27609fb70061853b"
+        },
+        "grf_signals.parquet": {
+          "size": 129864145,
+          "sha256": "9ee0076ae784e41a4ff34b2278860a4625723304c779363f41f58229852ed6d6",
+          "md5": "4d72fb4d24861a8619201ea2dcae57a2",
+          "zenodo_checksum": "md5:4d72fb4d24861a8619201ea2dcae57a2"
+        },
+        "metadata.json": {
+          "size": 35534,
+          "sha256": "e4aa0a2df56d492737053217e2eb499720db8f789122b37ae254f7e2dce9ea9a",
+          "md5": "4f81a330ef9f7361ae2ab8047e3baf18",
+          "zenodo_checksum": "md5:4f81a330ef9f7361ae2ab8047e3baf18"
+        },
+        "records.parquet": {
+          "size": 168720,
+          "sha256": "0d38366b2c0af8c16b8387714bf2fdc2235a9090cd99062272fb50b2b8398e86",
+          "md5": "682c93719edffb366a007e2b952444bd",
+          "zenodo_checksum": "md5:682c93719edffb366a007e2b952444bd"
+        },
+        "subjects.parquet": {
+          "size": 7652,
+          "sha256": "0d4515c889611f30b8ab1fb1566714cb2a70cec64206270ab625d962671faf28",
+          "md5": "74a57958d36e11dcbfd92c953253bde7",
+          "zenodo_checksum": "md5:74a57958d36e11dcbfd92c953253bde7"
+        }
+      },
+      "updated_utc": "2026-12-07T21:31:59+00:00"
+    },
+    "datasets": {
+      "audiffren16": {
+        "kind": "dataset",
+        "id": "audiffren16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "656442",
+        "draft_id": null,
+        "parent_id": "656441",
+        "concept_doi": "10.5072/zenodo.656441",
+        "version_doi": "10.5072/zenodo.656442",
+        "version": "1.0.0",
+        "record_url": "https://sandbox.zenodo.org/records/656442",
+        "community_attached": false,
+        "community_review_status": "community_not_found",
+        "content_fingerprint": "693a7d8dbf52e08071c77cb1011313d3bfd40689d34475ad62d5d062c81a2cf9",
+        "metadata_fingerprint": "d4a3a848a3f54f8a04cb05f7a4250356a9701316b3ec293984d726dbadc956bd",
+        "files": {
+          "README.md": {
+            "size": 2139,
+            "sha256": "c5f0840418ed8bb7e3c55cb749f9e20f7979ec69b0e2a0d5f073a8488716e272",
+            "md5": "01794b7d6a3d212bd5458d9ff4a58446",
+            "zenodo_checksum": "md5:01794b7d6a3d212bd5458d9ff4a58446"
+          },
+          "audiffren16__signals.parquet": {
+            "size": 1508722,
+            "sha256": "3d325fac96f0d43c07c29b7c1cb04c6f7289c08a4fb4a9b2dc627b135a45482e",
+            "md5": "1a5922304379e03876bb87be810d69aa",
+            "zenodo_checksum": "md5:1a5922304379e03876bb87be810d69aa"
+          },
+          "audiffren16__sources.parquet": {
+            "size": 1271,
+            "sha256": "58d9fafacd61f0b5cf1e291d6c8f3ca793057563df03f446a1d1e0c469b22adb",
+            "md5": "26f26ea496427c8fdb546bd33d2e50db",
+            "zenodo_checksum": "md5:26f26ea496427c8fdb546bd33d2e50db"
+          },
+          "audiffren16__subjects.parquet": {
+            "size": 1457,
+            "sha256": "f1843774335b2e6663fcba3fd4295f0e8a34750a3a442411802b5d27291f789b",
+            "md5": "72701d8074539976b7b2546d7773d7d8",
+            "zenodo_checksum": "md5:72701d8074539976b7b2546d7773d7d8"
+          },
+          "audiffren16__trials.parquet": {
+            "size": 10101,
+            "sha256": "e54474699242258c0ea81eb293b2520bc23853e2b2a8b58f72ba3a5c93490e97",
+            "md5": "9e40aa87d3090dbf6949af34a5241795",
+            "zenodo_checksum": "md5:9e40aa87d3090dbf6949af34a5241795"
+          },
+          "metadata.json": {
+            "size": 12081,
+            "sha256": "1f1341c1e4283d3317960c72febf5a0ec3ab479f5787449b588701b11e7c52fb",
+            "md5": "0c5405c39771fe131154517a680ec3a9",
+            "zenodo_checksum": "md5:0c5405c39771fe131154517a680ec3a9"
+          }
+        },
+        "updated_utc": "2026-12-07T21:31:46+00:00",
+        "fingerprint_version": 2
+      },
+      "laboissiere16": {
+        "kind": "dataset",
+        "id": "laboissiere16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "656444",
+        "draft_id": null,
+        "parent_id": "656443",
+        "concept_doi": "10.5072/zenodo.656443",
+        "version_doi": "10.5072/zenodo.656444",
+        "version": "1.0.0",
+        "record_url": "https://sandbox.zenodo.org/records/656444",
+        "community_attached": false,
+        "community_review_status": "community_not_found",
+        "content_fingerprint": "63166f0eeb9ba89be179cbc217bc3a4eca269be0116b331ea2659e72a47a078f",
+        "metadata_fingerprint": "b3789ce26b92fbe3a15e44d1f419670a451a56249b4c33c21b981c21d5658d36",
+        "files": {
+          "README.md": {
+            "size": 1812,
+            "sha256": "93c333ec9789e933276485dd58dd0e1824a13725fc8a0792dca8b1fba84f0623",
+            "md5": "9c6f7c5895576722ba4a3af97e0e3035",
+            "zenodo_checksum": "md5:9c6f7c5895576722ba4a3af97e0e3035"
+          },
+          "laboissiere16__signals.parquet": {
+            "size": 2100872,
+            "sha256": "f680cbd9ca1d16aab31cf30934f03448f245e14eef937b2a7b710fbbba5a1215",
+            "md5": "109e350a0739917a528e2798e0cbeeb5",
+            "zenodo_checksum": "md5:109e350a0739917a528e2798e0cbeeb5"
+          },
+          "laboissiere16__sources.parquet": {
+            "size": 5944,
+            "sha256": "c6046994577c020a382296f539e5197fd5dac38fc93598a4f642d31f89df08d0",
+            "md5": "48d81cbc3a0ace5c654b755f2832a8b0",
+            "zenodo_checksum": "md5:48d81cbc3a0ace5c654b755f2832a8b0"
+          },
+          "laboissiere16__subjects.parquet": {
+            "size": 3335,
+            "sha256": "a3764887a80bcf1c241cbb18fd92112abcace4df99a22e10eabffc2acc5f7c60",
+            "md5": "a92a7e3d147131f95f205f050c91b7b8",
+            "zenodo_checksum": "md5:a92a7e3d147131f95f205f050c91b7b8"
+          },
+          "laboissiere16__trials.parquet": {
+            "size": 2461,
+            "sha256": "591d0f50b0f4a6f2e857eeecf2ac8179cafbf4755b81748b1d043c7927673036",
+            "md5": "d62779ddd2f3bb2bf6e7dea333e58e38",
+            "zenodo_checksum": "md5:d62779ddd2f3bb2bf6e7dea333e58e38"
+          },
+          "metadata.json": {
+            "size": 12060,
+            "sha256": "29f58e829fd9769bea5b0d777a8c2f94d98cb1878f469c207f837d5f912a6191",
+            "md5": "0742f306966fc3b0c4a08f4ddd672574",
+            "zenodo_checksum": "md5:0742f306966fc3b0c4a08f4ddd672574"
+          }
+        },
+        "updated_utc": "2026-12-07T21:31:49+00:00",
+        "fingerprint_version": 2
+      },
+      "priplata03": {
+        "kind": "dataset",
+        "id": "priplata03",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "656446",
+        "draft_id": null,
+        "parent_id": "656445",
+        "concept_doi": "10.5072/zenodo.656445",
+        "version_doi": "10.5072/zenodo.656446",
+        "version": "1.0.0",
+        "record_url": "https://sandbox.zenodo.org/records/656446",
+        "community_attached": false,
+        "community_review_status": "community_not_found",
+        "content_fingerprint": "dbab40c4e3b3d1754ed25fa7d2c52b45e78ab93e99942787d13cad583bd8e3a7",
+        "metadata_fingerprint": "65a19055f020bae3042c39d95ef1bacd0c6918dc703825e1f13ad50a3db90c86",
+        "files": {
+          "README.md": {
+            "size": 2479,
+            "sha256": "201b4509bf04ac99fd8fc5e497d2fa048b05d403d0d6ccf78df423bdfc8a737f",
+            "md5": "bb9766ed1219c76ce864f93152dab9ec",
+            "zenodo_checksum": "md5:bb9766ed1219c76ce864f93152dab9ec"
+          },
+          "metadata.json": {
+            "size": 10896,
+            "sha256": "169417c7352201c9158f37b078e1deb151f8f6eadb8cef6edd61642e3d5757cc",
+            "md5": "737281a3003fa38b041e8e8d49dc36a2",
+            "zenodo_checksum": "md5:737281a3003fa38b041e8e8d49dc36a2"
+          },
+          "priplata03__signals.parquet": {
+            "size": 7110910,
+            "sha256": "80bb91f709d1b8a63acaf351d3ee425268cd3a374d85098f672269d1be09b9a9",
+            "md5": "8fb9bbbb91ac66206a6156eb38e6ab46",
+            "zenodo_checksum": "md5:8fb9bbbb91ac66206a6156eb38e6ab46"
+          },
+          "priplata03__sources.parquet": {
+            "size": 16841,
+            "sha256": "743e4f2482a61c98307b647a1770a0f0a8de5c802d91684d422ce84d84091bf5",
+            "md5": "f33f37a03d2f935d0f0c3ac8ebc631b6",
+            "zenodo_checksum": "md5:f33f37a03d2f935d0f0c3ac8ebc631b6"
+          },
+          "priplata03__subjects.parquet": {
+            "size": 1088,
+            "sha256": "2d527f7d5828e6bc70ffcd586473f52bd67e95a4620903a8a9a09fa5bc4049c4",
+            "md5": "708fbd44d36716546813489f8b20688c",
+            "zenodo_checksum": "md5:708fbd44d36716546813489f8b20688c"
+          },
+          "priplata03__trials.parquet": {
+            "size": 2548,
+            "sha256": "1db3ef6026589079fcf38d74a75f8a7f2f32b93f49bbb3f2c4fed57ede3e9c53",
+            "md5": "26c959e92895315711bdf7920835a4e8",
+            "zenodo_checksum": "md5:26c959e92895315711bdf7920835a4e8"
+          }
+        },
+        "updated_utc": "2026-12-07T21:31:52+00:00",
+        "fingerprint_version": 2
+      },
+      "oreilly25": {
+        "kind": "dataset",
+        "id": "oreilly25",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "656448",
+        "draft_id": null,
+        "parent_id": "656447",
+        "concept_doi": "10.5072/zenodo.656447",
+        "version_doi": "10.5072/zenodo.656448",
+        "version": "1.0.0",
+        "record_url": "https://sandbox.zenodo.org/records/656448",
+        "community_attached": false,
+        "community_review_status": "community_not_found",
+        "content_fingerprint": "48c79aeae1d0882b7e03f506795dd6f1504c978f9b32acd5fe62d25f3a180eac",
+        "metadata_fingerprint": "17b0d28e2ab1d9bc32cf241f21b6b0a8610266c3a3efc4eb0c0983f1acf2545f",
+        "files": {
+          "README.md": {
+            "size": 2730,
+            "sha256": "b4c1fc8b9cbda2a2889215995061ea3af4c6a1b15108ea32633c9d39142a70bf",
+            "md5": "21369c90d937b239b2ab7924e460c8f6",
+            "zenodo_checksum": "md5:21369c90d937b239b2ab7924e460c8f6"
+          },
+          "metadata.json": {
+            "size": 19138,
+            "sha256": "29b564fb960c471dfae8a2bc4a64f3867c0903bebf64acbd2045f647ae4017bb",
+            "md5": "fea5705e325c82765208c83358665970",
+            "zenodo_checksum": "md5:fea5705e325c82765208c83358665970"
+          },
+          "oreilly25__emg.parquet": {
+            "size": 22995856,
+            "sha256": "b285bc4cd2f2498beaa14504a8b06aa46e7e0d59b140ae8f91a3a0a7f6363383",
+            "md5": "18223d303a30aaae7ac6323f705ced95",
+            "zenodo_checksum": "md5:18223d303a30aaae7ac6323f705ced95"
+          },
+          "oreilly25__signals.parquet": {
+            "size": 534148,
+            "sha256": "fe90f0d55af7fcc23dd385624bd3f685245843748a01e4ca49eeb2f60c0f4860",
+            "md5": "48cfb2c73d0ef594834c19febfe82196",
+            "zenodo_checksum": "md5:48cfb2c73d0ef594834c19febfe82196"
+          },
+          "oreilly25__sources.parquet": {
+            "size": 4327,
+            "sha256": "17b2c0b9b7d4719ecee7c9f4262bea00c4db9b5d9476c50ce95be9a619ded908",
+            "md5": "0371713b86decd38041d453df87f5a39",
+            "zenodo_checksum": "md5:0371713b86decd38041d453df87f5a39"
+          },
+          "oreilly25__subjects.parquet": {
+            "size": 808,
+            "sha256": "405a7e5bd193ed2efbfd58bf3b4aac723b832ced2b60037f60c31aa296216b9d",
+            "md5": "539cd5e19285730db012afaf611ad66a",
+            "zenodo_checksum": "md5:539cd5e19285730db012afaf611ad66a"
+          },
+          "oreilly25__trials.parquet": {
+            "size": 4560,
+            "sha256": "41307a827a706038e680aa0d6906103d3da740afaa3b49a7fb3e51b725d15afc",
+            "md5": "b8fc2e937652ae1b9534fe08ea5d6e81",
+            "zenodo_checksum": "md5:b8fc2e937652ae1b9534fe08ea5d6e81"
+          }
+        },
+        "updated_utc": "2026-12-07T21:31:55+00:00",
+        "fingerprint_version": 2
+      }
+    }
+  },
+  "prod": {
+    "community": {
+      "slug": "ihds-balance",
+      "id": "a40da81f-b384-4027-b0d6-6d81036fa228"
+    },
+    "index": {
+      "kind": "index",
+      "id": "index",
+      "status": "published",
+      "edit_mode": null,
+      "previous_record_id": "24983931",
+      "record_id": "25021970",
+      "draft_id": null,
+      "parent_id": "24983930",
+      "concept_doi": "10.5281/zenodo.24983930",
+      "version_doi": "10.5281/zenodo.25021970",
+      "version": "1.1.0",
+      "record_url": "https://zenodo.org/records/25021970",
+      "community_attached": true,
+      "community_review_status": "included",
+      "content_fingerprint": "29295a1193be06267f351115d30454cd8438f862a65b4fcc16feafda3faa3d4e",
+      "metadata_fingerprint": "6d1c1ef3cecdc4406096bf6eb53ff8156da10261e628877011a76546ad3f35bb",
+      "files": {
+        "README.md": {
+          "size": 4089,
+          "sha256": "96a6f6c3a49c568bfe342d13c308010fcc3a625f3f2db63a54d4bae0a94aa197",
+          "md5": "b143944e7f7f955ecc8098b05be6a1fd",
+          "zenodo_checksum": "md5:b143944e7f7f955ecc8098b05be6a1fd"
+        },
+        "catalog.json": {
+          "size": 44627,
+          "sha256": "42064db63c320f41cd028d5a3ff90399fe393f461d7db08d50612e1cd8b4e59a",
+          "md5": "2cf2a98504eca42e07daf25f44306a8a",
+          "zenodo_checksum": "md5:2cf2a98504eca42e07daf25f44306a8a"
+        },
+        "datasets.json": {
+          "size": 69215,
+          "sha256": "4f47118ce86a7b5ceb3ccd9ad3f167be2dbe390228dc3d8b84256ea215b79f64",
+          "md5": "efa30ae9fab6452f4f1fc3662998ae18",
+          "zenodo_checksum": "md5:efa30ae9fab6452f4f1fc3662998ae18"
+        },
+        "participant_overlap.json": {
+          "size": 8577,
+          "sha256": "8edd11d923b191bd52ef1a80152f6090cb98aacca2ebc97c7169cf6f602f649f",
+          "md5": "093bc5d7b0d365f2ac6dafb1b679ab18",
+          "zenodo_checksum": "md5:093bc5d7b0d365f2ac6dafb1b679ab18"
+        },
+        "public_privacy_policy.json": {
+          "size": 16023,
+          "sha256": "2c88ddff7525b2c36511b88c3b5b3522d39d8ad92897f8cc68fcb40594433894",
+          "md5": "d30e6ecdfe04401eee41353ba0e5ef26",
+          "zenodo_checksum": "md5:d30e6ecdfe04401eee41353ba0e5ef26"
+        },
+        "references.bib": {
+          "size": 30524,
+          "sha256": "1b0310cc903ccae7c5537377e2e718999355e6be91d298cf268e074388f740a1",
+          "md5": "62a7429ca2c1891e1ee7c55e521966d4",
+          "zenodo_checksum": "md5:62a7429ca2c1891e1ee7c55e521966d4"
+        }
+      },
+      "updated_utc": "2026-12-09T19:07:26+00:00",
+      "fingerprint_version": 2,
+      "publication_date": "2026-12-09"
+    },
+    "harmonized": {
+      "kind": "harmonized",
+      "id": "harmonized",
+      "status": "published",
+      "edit_mode": null,
+      "previous_record_id": "24983199",
+      "record_id": "25021565",
+      "draft_id": null,
+      "parent_id": "24983198",
+      "concept_doi": "10.5281/zenodo.24983198",
+      "version_doi": "10.5281/zenodo.25021565",
+      "version": "1.1.0",
+      "record_url": "https://zenodo.org/records/25021565",
+      "community_attached": true,
+      "community_review_status": "included",
+      "content_fingerprint": "0b2e62028b418b03258c65270a5899e1229d9ea60742512634759f66df004bb9",
+      "metadata_fingerprint": "2bb88d3200e9c81c64c8d04a2dc87b631bd5b686c925233d78032e000a0e626d",
+      "files": {
+        "README.md": {
+          "size": 3765,
+          "sha256": "7989f0cff7860f8be32267570f663950ae6f5ec066c75308b1cf3804b1fd9a35",
+          "md5": "bed420e8dcb288cd55f8d68e4b564ad9",
+          "zenodo_checksum": "md5:bed420e8dcb288cd55f8d68e4b564ad9"
+        },
+        "com_signals.parquet": {
+          "size": 85178912,
+          "sha256": "8213866da79c79bdf313e59f92eba6880020f0c9514cc0ea732f081ee4c2dbfb",
+          "md5": "f317067f93aea21c02cb3785398baef4",
+          "zenodo_checksum": "md5:f317067f93aea21c02cb3785398baef4"
+        },
+        "cop_signals.parquet": {
+          "size": 445910345,
+          "sha256": "0b1a125d3f731b7a4a24ce981532247282eb196a9620245667127b50a350273d",
+          "md5": "3cb3a7e9a1d4f617b40fc25d9efc27dd",
+          "zenodo_checksum": "md5:3cb3a7e9a1d4f617b40fc25d9efc27dd"
+        },
+        "features.csv": {
+          "size": 6931072,
+          "sha256": "8b6230b509a993874e6fde061d5f48a2e7238553fc3912fe1bc27c52fedf819b",
+          "md5": "c9591873a07b2e7144412835e54634aa",
+          "zenodo_checksum": "md5:c9591873a07b2e7144412835e54634aa"
+        },
+        "features.parquet": {
+          "size": 2520807,
+          "sha256": "f9dacc20781696a41cc31bfcb78bbe1eab91985527d2e28ea22696378a279dc3",
+          "md5": "a106d511cf742f375852df0c0d12b7b1",
+          "zenodo_checksum": "md5:a106d511cf742f375852df0c0d12b7b1"
+        },
+        "grf_signals.parquet": {
+          "size": 129864145,
+          "sha256": "9ee0076ae784e41a4ff34b2278860a4625723304c779363f41f58229852ed6d6",
+          "md5": "4d72fb4d24861a8619201ea2dcae57a2",
+          "zenodo_checksum": "md5:4d72fb4d24861a8619201ea2dcae57a2"
+        },
+        "metadata.json": {
+          "size": 49507,
+          "sha256": "09b251d0ff58bb0841bac735c9eaae429701fc7dac1b67d0e1d7d52659dbf3c1",
+          "md5": "1c6c7dac3399949079b968438d8b00af",
+          "zenodo_checksum": "md5:1c6c7dac3399949079b968438d8b00af"
+        },
+        "records.parquet": {
+          "size": 163651,
+          "sha256": "56ebf4a00412970585bba8ce6842023303ce7d1e62cd150272c50d6f0374b52f",
+          "md5": "09129b832015c703d3160e299a4f6053",
+          "zenodo_checksum": "md5:09129b832015c703d3160e299a4f6053"
+        },
+        "subjects.parquet": {
+          "size": 7955,
+          "sha256": "7721d186847a0cb89a24f3f5be42f4177ae458473311c91021ea9df2b17b1cc5",
+          "md5": "785f43ba9155109bc2dc57c54e834993",
+          "zenodo_checksum": "md5:785f43ba9155109bc2dc57c54e834993"
+        }
+      },
+      "updated_utc": "2026-12-09T19:07:06+00:00",
+      "fingerprint_version": 2,
+      "publication_date": "2026-12-09"
+    },
+    "datasets": {
+      "priplata03": {
+        "kind": "dataset",
+        "id": "priplata03",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955357",
+        "draft_id": null,
+        "parent_id": "24955356",
+        "concept_doi": "10.5281/zenodo.24955356",
+        "version_doi": "10.5281/zenodo.24955357",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955357",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "dbab40c4e3b3d1754ed25fa7d2c52b45e78ab93e99942787d13cad583bd8e3a7",
+        "metadata_fingerprint": "eb50f46292d3ae9d82a543882ff85c270fe4e6473d8906098e26d1055bd9ee34",
+        "files": {
+          "README.md": {
+            "size": 2479,
+            "sha256": "201b4509bf04ac99fd8fc5e497d2fa048b05d403d0d6ccf78df423bdfc8a737f",
+            "md5": "bb9766ed1219c76ce864f93152dab9ec",
+            "zenodo_checksum": "md5:bb9766ed1219c76ce864f93152dab9ec"
+          },
+          "metadata.json": {
+            "size": 10896,
+            "sha256": "169417c7352201c9158f37b078e1deb151f8f6eadb8cef6edd61642e3d5757cc",
+            "md5": "737281a3003fa38b041e8e8d49dc36a2",
+            "zenodo_checksum": "md5:737281a3003fa38b041e8e8d49dc36a2"
+          },
+          "priplata03__signals.parquet": {
+            "size": 7110910,
+            "sha256": "80bb91f709d1b8a63acaf351d3ee425268cd3a374d85098f672269d1be09b9a9",
+            "md5": "8fb9bbbb91ac66206a6156eb38e6ab46",
+            "zenodo_checksum": "md5:8fb9bbbb91ac66206a6156eb38e6ab46"
+          },
+          "priplata03__sources.parquet": {
+            "size": 16841,
+            "sha256": "743e4f2482a61c98307b647a1770a0f0a8de5c802d91684d422ce84d84091bf5",
+            "md5": "f33f37a03d2f935d0f0c3ac8ebc631b6",
+            "zenodo_checksum": "md5:f33f37a03d2f935d0f0c3ac8ebc631b6"
+          },
+          "priplata03__subjects.parquet": {
+            "size": 1088,
+            "sha256": "2d527f7d5828e6bc70ffcd586473f52bd67e95a4620903a8a9a09fa5bc4049c4",
+            "md5": "708fbd44d36716546813489f8b20688c",
+            "zenodo_checksum": "md5:708fbd44d36716546813489f8b20688c"
+          },
+          "priplata03__trials.parquet": {
+            "size": 2548,
+            "sha256": "1db3ef6026589079fcf38d74a75f8a7f2f32b93f49bbb3f2c4fed57ede3e9c53",
+            "md5": "26c959e92895315711bdf7920835a4e8",
+            "zenodo_checksum": "md5:26c959e92895315711bdf7920835a4e8"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:32+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "audiffren16": {
+        "kind": "dataset",
+        "id": "audiffren16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955374",
+        "draft_id": null,
+        "parent_id": "24955373",
+        "concept_doi": "10.5281/zenodo.24955373",
+        "version_doi": "10.5281/zenodo.24955374",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955374",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "693a7d8dbf52e08071c77cb1011313d3bfd40689d34475ad62d5d062c81a2cf9",
+        "metadata_fingerprint": "33a352b303b1682458d04a748539e48c83f191e372332febc4330d3b2bda6e9e",
+        "files": {
+          "README.md": {
+            "size": 2139,
+            "sha256": "c5f0840418ed8bb7e3c55cb749f9e20f7979ec69b0e2a0d5f073a8488716e272",
+            "md5": "01794b7d6a3d212bd5458d9ff4a58446",
+            "zenodo_checksum": "md5:01794b7d6a3d212bd5458d9ff4a58446"
+          },
+          "audiffren16__signals.parquet": {
+            "size": 1508722,
+            "sha256": "3d325fac96f0d43c07c29b7c1cb04c6f7289c08a4fb4a9b2dc627b135a45482e",
+            "md5": "1a5922304379e03876bb87be810d69aa",
+            "zenodo_checksum": "md5:1a5922304379e03876bb87be810d69aa"
+          },
+          "audiffren16__sources.parquet": {
+            "size": 1271,
+            "sha256": "58d9fafacd61f0b5cf1e291d6c8f3ca793057563df03f446a1d1e0c469b22adb",
+            "md5": "26f26ea496427c8fdb546bd33d2e50db",
+            "zenodo_checksum": "md5:26f26ea496427c8fdb546bd33d2e50db"
+          },
+          "audiffren16__subjects.parquet": {
+            "size": 1457,
+            "sha256": "f1843774335b2e6663fcba3fd4295f0e8a34750a3a442411802b5d27291f789b",
+            "md5": "72701d8074539976b7b2546d7773d7d8",
+            "zenodo_checksum": "md5:72701d8074539976b7b2546d7773d7d8"
+          },
+          "audiffren16__trials.parquet": {
+            "size": 10101,
+            "sha256": "e54474699242258c0ea81eb293b2520bc23853e2b2a8b58f72ba3a5c93490e97",
+            "md5": "9e40aa87d3090dbf6949af34a5241795",
+            "zenodo_checksum": "md5:9e40aa87d3090dbf6949af34a5241795"
+          },
+          "metadata.json": {
+            "size": 12081,
+            "sha256": "1f1341c1e4283d3317960c72febf5a0ec3ab479f5787449b588701b11e7c52fb",
+            "md5": "0c5405c39771fe131154517a680ec3a9",
+            "zenodo_checksum": "md5:0c5405c39771fe131154517a680ec3a9"
+          }
+        },
+        "updated_utc": "2026-12-08T18:37:38+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "funato16": {
+        "kind": "dataset",
+        "id": "funato16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955384",
+        "draft_id": null,
+        "parent_id": "24955383",
+        "concept_doi": "10.5281/zenodo.24955383",
+        "version_doi": "10.5281/zenodo.24955384",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955384",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "9ee92ec0396098269a59e23830aff5ff599eb9ea19a770804f627387220e5f6d",
+        "metadata_fingerprint": "2df61a65e3734ed9d910a01c025b725312c5ada446d97956b841dad43a6ccf3e",
+        "files": {
+          "README.md": {
+            "size": 1860,
+            "sha256": "34e4c118a59eaee17703950185ff32fdbc03b408a1b597af7d626fca13492cfd",
+            "md5": "57c56c93287acd9e71aad9eebb21c32c",
+            "zenodo_checksum": "md5:57c56c93287acd9e71aad9eebb21c32c"
+          },
+          "funato16__signals.parquet": {
+            "size": 28824084,
+            "sha256": "915e3dd09113cfb46cdc54352ce9c5274b89f2cc6cf6f493f640cbcb648c1165",
+            "md5": "9c67c8e145be55562f8c288360b6c222",
+            "zenodo_checksum": "md5:9c67c8e145be55562f8c288360b6c222"
+          },
+          "funato16__sources.parquet": {
+            "size": 1465,
+            "sha256": "8a14ebdcc75b5da28f5a1f458d84c0bc8d813d74fc97cfe38323de5f7258db9b",
+            "md5": "9262f9444662bb4f567b8d0f34389e06",
+            "zenodo_checksum": "md5:9262f9444662bb4f567b8d0f34389e06"
+          },
+          "funato16__subjects.parquet": {
+            "size": 681,
+            "sha256": "0a8dc6c40d35e6c5a614f2ca6c47fae24b88a338b84cd07e04ac6592403b2345",
+            "md5": "cf3b48239aa863991857cf064511ffed",
+            "zenodo_checksum": "md5:cf3b48239aa863991857cf064511ffed"
+          },
+          "funato16__trials.parquet": {
+            "size": 1977,
+            "sha256": "ddacc932990469114c16ea1f7384c1b721e07a8af5632f401a7dfe8e007d45a1",
+            "md5": "e564f5c015f44a458eeac3f05cdd308f",
+            "zenodo_checksum": "md5:e564f5c015f44a458eeac3f05cdd308f"
+          },
+          "metadata.json": {
+            "size": 9707,
+            "sha256": "dfccab143b9fe55a61018de5e99295d92898c79cebd3a90ca42c99c07e719589",
+            "md5": "d7dcdcd1450489292e9dab8122191fc9",
+            "zenodo_checksum": "md5:d7dcdcd1450489292e9dab8122191fc9"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:34+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "laboissiere16": {
+        "kind": "dataset",
+        "id": "laboissiere16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955393",
+        "draft_id": null,
+        "parent_id": "24955392",
+        "concept_doi": "10.5281/zenodo.24955392",
+        "version_doi": "10.5281/zenodo.24955393",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955393",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "63166f0eeb9ba89be179cbc217bc3a4eca269be0116b331ea2659e72a47a078f",
+        "metadata_fingerprint": "332a50e92e171971240ae0d780ff0c3f8e734d4e09f15b5f79f0623882ad3330",
+        "files": {
+          "README.md": {
+            "size": 1812,
+            "sha256": "93c333ec9789e933276485dd58dd0e1824a13725fc8a0792dca8b1fba84f0623",
+            "md5": "9c6f7c5895576722ba4a3af97e0e3035",
+            "zenodo_checksum": "md5:9c6f7c5895576722ba4a3af97e0e3035"
+          },
+          "laboissiere16__signals.parquet": {
+            "size": 2100872,
+            "sha256": "f680cbd9ca1d16aab31cf30934f03448f245e14eef937b2a7b710fbbba5a1215",
+            "md5": "109e350a0739917a528e2798e0cbeeb5",
+            "zenodo_checksum": "md5:109e350a0739917a528e2798e0cbeeb5"
+          },
+          "laboissiere16__sources.parquet": {
+            "size": 5944,
+            "sha256": "c6046994577c020a382296f539e5197fd5dac38fc93598a4f642d31f89df08d0",
+            "md5": "48d81cbc3a0ace5c654b755f2832a8b0",
+            "zenodo_checksum": "md5:48d81cbc3a0ace5c654b755f2832a8b0"
+          },
+          "laboissiere16__subjects.parquet": {
+            "size": 3335,
+            "sha256": "a3764887a80bcf1c241cbb18fd92112abcace4df99a22e10eabffc2acc5f7c60",
+            "md5": "a92a7e3d147131f95f205f050c91b7b8",
+            "zenodo_checksum": "md5:a92a7e3d147131f95f205f050c91b7b8"
+          },
+          "laboissiere16__trials.parquet": {
+            "size": 2461,
+            "sha256": "591d0f50b0f4a6f2e857eeecf2ac8179cafbf4755b81748b1d043c7927673036",
+            "md5": "d62779ddd2f3bb2bf6e7dea333e58e38",
+            "zenodo_checksum": "md5:d62779ddd2f3bb2bf6e7dea333e58e38"
+          },
+          "metadata.json": {
+            "size": 12060,
+            "sha256": "29f58e829fd9769bea5b0d777a8c2f94d98cb1878f469c207f837d5f912a6191",
+            "md5": "0742f306966fc3b0c4a08f4ddd672574",
+            "zenodo_checksum": "md5:0742f306966fc3b0c4a08f4ddd672574"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:53+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "lions16": {
+        "kind": "dataset",
+        "id": "lions16",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24955402",
+        "record_id": "25021479",
+        "draft_id": null,
+        "parent_id": "24955401",
+        "concept_doi": "10.5281/zenodo.24955401",
+        "version_doi": "10.5281/zenodo.25021479",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021479",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "27c3585eabda1a0b12af2952daadb6cf08159edb924dcd82ab8c84a6d8f0fe15",
+        "metadata_fingerprint": "9ba7b01122fd2ceecc52e52f9c4eea47ff5c39630246239916870b9c69e9e243",
+        "files": {
+          "README.md": {
+            "size": 3396,
+            "sha256": "5cb8301d92e7b29f2d99899404bfcbe54c3a661634e3a1281bf190734a5ef232",
+            "md5": "5658009fe5eec894c364b1f662b57d5e",
+            "zenodo_checksum": "md5:5658009fe5eec894c364b1f662b57d5e"
+          },
+          "lions16__eye_tracking.parquet": {
+            "size": 396844,
+            "sha256": "fba0d0d4f9eaee1afa7a6a2799d9211ea333b3ebc031d64d0d5866ad8f8695bf",
+            "md5": "daee923c614708ea77f68d309b8fbf00",
+            "zenodo_checksum": "md5:daee923c614708ea77f68d309b8fbf00"
+          },
+          "lions16__inclination.parquet": {
+            "size": 44464,
+            "sha256": "0fa9db5f5a45a51be6c07a58246c7f2c98bb16e57df728700d92a67434ca0217",
+            "md5": "56a914c63f51bbd4b2e8f2e08375f659",
+            "zenodo_checksum": "md5:56a914c63f51bbd4b2e8f2e08375f659"
+          },
+          "lions16__signals.parquet": {
+            "size": 1956342,
+            "sha256": "74cdbbad986df89833e5230250e63b0bb5bfbc6157d156565da659b8294b1786",
+            "md5": "3f62efd59c2a243a510bade926389744",
+            "zenodo_checksum": "md5:3f62efd59c2a243a510bade926389744"
+          },
+          "lions16__sources.parquet": {
+            "size": 7151,
+            "sha256": "ec96102d84509ad96d4a53df90afb844e95b379fa3b12b4fa511c9419abb0bd7",
+            "md5": "861854b3bb68e2ba8feb821dd33406e1",
+            "zenodo_checksum": "md5:861854b3bb68e2ba8feb821dd33406e1"
+          },
+          "lions16__subjects.parquet": {
+            "size": 939,
+            "sha256": "451cc55d2a70299bb9a38cabe5193c49a3e9ec988f283a03df9ef7338929d4db",
+            "md5": "434f1a6580444a7e41f5a661ecb5442c",
+            "zenodo_checksum": "md5:434f1a6580444a7e41f5a661ecb5442c"
+          },
+          "lions16__trials.parquet": {
+            "size": 3365,
+            "sha256": "fdabefa975d5da215e58224cef92a88ae1839cb99a542614471eac753605b3e5",
+            "md5": "67d2e6993d9ccf57a9365102f3c65672",
+            "zenodo_checksum": "md5:67d2e6993d9ccf57a9365102f3c65672"
+          },
+          "metadata.json": {
+            "size": 23697,
+            "sha256": "fb3db7bd64c5325a3147e32939680b4662fb1a241713351711e9ca5070d11328",
+            "md5": "3723a1e2101f0481f672b0ed33c9bbc7",
+            "zenodo_checksum": "md5:3723a1e2101f0481f672b0ed33c9bbc7"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:29+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "santos16": {
+        "kind": "dataset",
+        "id": "santos16",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955414",
+        "draft_id": null,
+        "parent_id": "24955413",
+        "concept_doi": "10.5281/zenodo.24955413",
+        "version_doi": "10.5281/zenodo.24955414",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955414",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "30852bbbecf8da5b2de39eceb7edfb36eef2e9f61513bb4b4936d9222f7af95d",
+        "metadata_fingerprint": "f09ea1261467960582aa6138761e8c6ddb6f1cd5972225013e95b8fdc0287db6",
+        "files": {
+          "README.md": {
+            "size": 1888,
+            "sha256": "3f7f004f6d1f3b34d64ede9f896a630bd0e0e4a3d98816d160e7de8fbd5a4c16",
+            "md5": "3df1f1e40e8c80b9237505c794b211cf",
+            "zenodo_checksum": "md5:3df1f1e40e8c80b9237505c794b211cf"
+          },
+          "metadata.json": {
+            "size": 24927,
+            "sha256": "aecc7fc4a35f20a5ecf301bede5a52c35cd109e12f9868856bbdc239bb931bdf",
+            "md5": "e0c408ac6cb4c9e750541022bca529d8",
+            "zenodo_checksum": "md5:e0c408ac6cb4c9e750541022bca529d8"
+          },
+          "santos16__signals.parquet": {
+            "size": 601920761,
+            "sha256": "9eb852bc449c4cf0a00132b89a294c25faa2ae4ed73481d067368c7da6917388",
+            "md5": "89185775d28fac01f00c0989a1ca873c",
+            "zenodo_checksum": "md5:89185775d28fac01f00c0989a1ca873c"
+          },
+          "santos16__sources.parquet": {
+            "size": 79698,
+            "sha256": "93030fd8868ef6b3f5d633e636506225ec89eaeae5dd4dd49a33d485636eee7b",
+            "md5": "8f8f8093647801841947f64812aca2bd",
+            "zenodo_checksum": "md5:8f8f8093647801841947f64812aca2bd"
+          },
+          "santos16__trials.parquet": {
+            "size": 28541,
+            "sha256": "119aa14a77a32c705e3de4f4dd8e8de16a745c4c0174e753e7b229e50e05686d",
+            "md5": "1c6bd038e04c7568f681e4adeea0c99e",
+            "zenodo_checksum": "md5:1c6bd038e04c7568f681e4adeea0c99e"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:37+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "santos17": {
+        "kind": "dataset",
+        "id": "santos17",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955499",
+        "draft_id": null,
+        "parent_id": "24955498",
+        "concept_doi": "10.5281/zenodo.24955498",
+        "version_doi": "10.5281/zenodo.24955499",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955499",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "004a9b8de83d16efc992459021154b4bb84b089e3ad8b4770cc8a96b7b7ba2f2",
+        "metadata_fingerprint": "2eb5b881bb57083715c05ff1cc6772f2c47b8c2a1a050533fc06fe574224fa9f",
+        "files": {
+          "README.md": {
+            "size": 2627,
+            "sha256": "5b9137001899fb22e7adb3b4843222dd514fc4d150cd8d81f1a0ed3bc0da3005",
+            "md5": "e3e31e81e73f9013508ac27ee5646bda",
+            "zenodo_checksum": "md5:e3e31e81e73f9013508ac27ee5646bda"
+          },
+          "metadata.json": {
+            "size": 148993,
+            "sha256": "1da26b5fb67b301b69fa48707ca7cb20793c1c459a3d77c2540256833a05ccef",
+            "md5": "222ff94145c403fd9f1e6d48429ec835",
+            "zenodo_checksum": "md5:222ff94145c403fd9f1e6d48429ec835"
+          },
+          "santos17__angles.parquet": {
+            "size": 1533736336,
+            "sha256": "75bebff68b5e72aaef2181a66c15dfde6a392f417ee2af0fe8881fffa6c51098",
+            "md5": "cd22ddbcd338e07ec5f619ddd8a15cce",
+            "zenodo_checksum": "md5:cd22ddbcd338e07ec5f619ddd8a15cce"
+          },
+          "santos17__grf.parquet": {
+            "size": 336117984,
+            "sha256": "121206e9feac6a3eb34735d5de760a142675ccf838f02546808c5ffb1f5b757f",
+            "md5": "0a53de892dc363487c7f06c7654435fd",
+            "zenodo_checksum": "md5:0a53de892dc363487c7f06c7654435fd"
+          },
+          "santos17__markers.parquet": {
+            "size": 1630901016,
+            "sha256": "24f25c19f4785c9dcaadcce18b8cb486c1c1506588163eeeb350e20012be9c88",
+            "md5": "0019563f69647781a549e93fb5d659ae",
+            "zenodo_checksum": "md5:0019563f69647781a549e93fb5d659ae"
+          },
+          "santos17__sources.parquet": {
+            "size": 70298,
+            "sha256": "d2ec1df98e5d152a8d4f4f3151747cda2c0bc39f2084363f0c55da6f091f6d47",
+            "md5": "318dd2b37f5a891e002f585f2638fb21",
+            "zenodo_checksum": "md5:318dd2b37f5a891e002f585f2638fb21"
+          },
+          "santos17__static_markers.parquet": {
+            "size": 8813049,
+            "sha256": "a1324b4acaf9b18b3587dc165d8d89c698f6b22e4a61438ba98fa7159f632023",
+            "md5": "05fee46eeb546712570104b0d5938cbd",
+            "zenodo_checksum": "md5:05fee46eeb546712570104b0d5938cbd"
+          },
+          "santos17__trials.parquet": {
+            "size": 10072,
+            "sha256": "5e138237fe7b1d91664bda1eb70c2e4af52b57e5c4f0dbef320cdd3d4ca97d05",
+            "md5": "2073d9c3f6e83ffa70a02fddb9635b10",
+            "zenodo_checksum": "md5:2073d9c3f6e83ffa70a02fddb9635b10"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:42+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "kerkman18": {
+        "kind": "dataset",
+        "id": "kerkman18",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955751",
+        "draft_id": null,
+        "parent_id": "24955750",
+        "concept_doi": "10.5281/zenodo.24955750",
+        "version_doi": "10.5281/zenodo.24955751",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955751",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "8447d147fceb5d3f3697ffdfedcf503dba3b54a4609f13f41ab6b50e71588c7c",
+        "metadata_fingerprint": "53aa5357aa71107adb5f4a331e2fbd03e267ae9e6393980c8096ba531aa1a7ca",
+        "files": {
+          "README.md": {
+            "size": 2387,
+            "sha256": "e7895324b5e7c6bda0203d66334f6bdf5058cf1c509d5c908876b7c813962344",
+            "md5": "c2ae630e9a771d91d91d23bfef042057",
+            "zenodo_checksum": "md5:c2ae630e9a771d91d91d23bfef042057"
+          },
+          "kerkman18__signals.parquet": {
+            "size": 53596999,
+            "sha256": "a45ffc5adcf0d212639cdaa781fa4ef564dfc1137bc3c777d9f11d8d30408c63",
+            "md5": "bbe4615f5a923783f62c213cbbedde85",
+            "zenodo_checksum": "md5:bbe4615f5a923783f62c213cbbedde85"
+          },
+          "kerkman18__sources.parquet": {
+            "size": 29421,
+            "sha256": "37e6c255474afffe3133174ddd8c3d96567788e1271c85177a1d6eb8d52ed3aa",
+            "md5": "63b9f319721a66b3777249cc0ccac1f4",
+            "zenodo_checksum": "md5:63b9f319721a66b3777249cc0ccac1f4"
+          },
+          "kerkman18__subjects.parquet": {
+            "size": 1816,
+            "sha256": "f2546c4f5b658ba95c0c283ae90525d4bbad9f78568bcbeb39ccf3adb6ade70e",
+            "md5": "d53cf9937746ed3cff651fab0a5768ad",
+            "zenodo_checksum": "md5:d53cf9937746ed3cff651fab0a5768ad"
+          },
+          "kerkman18__trials.parquet": {
+            "size": 14823,
+            "sha256": "91ae03a30d06dd48e6ac2f7636ef1efed7a2abdeaeaed779f93842c53b1633ef",
+            "md5": "18bbb701512f1e8d4b12bf946a9ad7d7",
+            "zenodo_checksum": "md5:18bbb701512f1e8d4b12bf946a9ad7d7"
+          },
+          "metadata.json": {
+            "size": 14824,
+            "sha256": "e933324e941936a9cdf70ff2616cdfddf2f1312b373774e0d1c102e6bf1917e8",
+            "md5": "b17ea22db3ca9e52992c7accad3e9cda",
+            "zenodo_checksum": "md5:b17ea22db3ca9e52992c7accad3e9cda"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:49+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "hagio19": {
+        "kind": "dataset",
+        "id": "hagio19",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955771",
+        "draft_id": null,
+        "parent_id": "24955769",
+        "concept_doi": "10.5281/zenodo.24955769",
+        "version_doi": "10.5281/zenodo.24955771",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955771",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "72074dc6dbff1fadb7ae5ccaf0bd282da587444574d803b36a2f94fb9c82419c",
+        "metadata_fingerprint": "22ee827fa72ebd88fc64e6610d5fc447e4fc8df647a89e5951d705478d60757f",
+        "files": {
+          "README.md": {
+            "size": 2318,
+            "sha256": "b5cfdefd45003cdbd9bbe77e0e54f758c1026f4e550b791b7f0f819a6d28461d",
+            "md5": "b3a86899a827a0a32336f2cd0c68d1cb",
+            "zenodo_checksum": "md5:b3a86899a827a0a32336f2cd0c68d1cb"
+          },
+          "hagio19__angles.parquet": {
+            "size": 6088173,
+            "sha256": "bece3608d5186682fa1ce9840033f239acaaec03b4368093e74f894aeabe618f",
+            "md5": "3b0b9b59ae3e90a24044ab280f4ed0af",
+            "zenodo_checksum": "md5:3b0b9b59ae3e90a24044ab280f4ed0af"
+          },
+          "hagio19__breathing.parquet": {
+            "size": 1994635,
+            "sha256": "991c405a3a41bbb27deb38173e174816f477101c042e831e44dab855b66eb6c4",
+            "md5": "0009c7f795b10a4e060139828b1384fb",
+            "zenodo_checksum": "md5:0009c7f795b10a4e060139828b1384fb"
+          },
+          "hagio19__force.parquet": {
+            "size": 30869496,
+            "sha256": "0c4b87fbd201bd7ee8204f710ff56d381bad34ad5cd7d21cdca03115ed9936c6",
+            "md5": "b1b1472d0650a34b64c000c46ff6f52f",
+            "zenodo_checksum": "md5:b1b1472d0650a34b64c000c46ff6f52f"
+          },
+          "hagio19__sources.parquet": {
+            "size": 1596,
+            "sha256": "e9387468e1f4e678ac4d50938c112bf61024e40e6325c6ec3d5ed7ed66d8204b",
+            "md5": "d704958b8a1c7002edacb76dd9ad05df",
+            "zenodo_checksum": "md5:d704958b8a1c7002edacb76dd9ad05df"
+          },
+          "hagio19__subjects.parquet": {
+            "size": 1039,
+            "sha256": "974db9a16a9676aefff3cdfaa6df1506dfe5c0cf68cbcf5a85e2d5f810f074ec",
+            "md5": "72a94d04817862e3c076f911838f3b5e",
+            "zenodo_checksum": "md5:72a94d04817862e3c076f911838f3b5e"
+          },
+          "hagio19__trials.parquet": {
+            "size": 5532,
+            "sha256": "76ca8cbc18f7a00e787aefbcd6ad503cc724bb507c10dc4f87126700fe3327cc",
+            "md5": "dfccf1185f6e3bf8815e8b672d9c4e39",
+            "zenodo_checksum": "md5:dfccf1185f6e3bf8815e8b672d9c4e39"
+          },
+          "metadata.json": {
+            "size": 20239,
+            "sha256": "e18c99f462efad1e8e2901119e2d56ee5b8d0978746b01c99505219f4bd6c59d",
+            "md5": "8a1e7c07e9579a5da37d941e7b0167f1",
+            "zenodo_checksum": "md5:8a1e7c07e9579a5da37d941e7b0167f1"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:39+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "wang20": {
+        "kind": "dataset",
+        "id": "wang20",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24955783",
+        "record_id": "25021484",
+        "draft_id": null,
+        "parent_id": "24955782",
+        "concept_doi": "10.5281/zenodo.24955782",
+        "version_doi": "10.5281/zenodo.25021484",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021484",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "9019a375437a68f9b5a46a52cd8751093150b10c3461a13788f345582d9081d2",
+        "metadata_fingerprint": "1f498f6d5389d6c73b706cb7ba1e6a2f35ada2989ccc24e41cdfa1ecfdeb1e29",
+        "files": {
+          "README.md": {
+            "size": 3018,
+            "sha256": "e2d108eeed12f85ab91d522dbafed929f15ea982bb10af0971228f9d4df2e956",
+            "md5": "06a4867b8f03c412ccc939e17666a484",
+            "zenodo_checksum": "md5:06a4867b8f03c412ccc939e17666a484"
+          },
+          "metadata.json": {
+            "size": 77940,
+            "sha256": "e5ffc4f57d816e914cbd7dbd7bc2196aee82696040ee134d636f4ec442a16d1a",
+            "md5": "74eda53761a88a8223145f355d859a68",
+            "zenodo_checksum": "md5:74eda53761a88a8223145f355d859a68"
+          },
+          "wang20__grf.parquet": {
+            "size": 12454455,
+            "sha256": "5ff73ca923d6e34255b59073ff879e5ad75dd3446af2ffe8dcedd4dd98597b13",
+            "md5": "d44a16c553868f767840dadf878c0c83",
+            "zenodo_checksum": "md5:d44a16c553868f767840dadf878c0c83"
+          },
+          "wang20__marker_quality.parquet": {
+            "size": 2132,
+            "sha256": "d4cacbbfff267e84bbc56228bfcd299025f14ea52a37dc3e988e2ce3fe92e3cf",
+            "md5": "8f84df825a04df48823d3f5ae324ac81",
+            "zenodo_checksum": "md5:8f84df825a04df48823d3f5ae324ac81"
+          },
+          "wang20__markers.parquet": {
+            "size": 64065409,
+            "sha256": "d2495a1834bd681841798ccf773291e3d9b5c69b282876c1720a2522523ba542",
+            "md5": "4ddc0b2a20443a9246f8a87df012262c",
+            "zenodo_checksum": "md5:4ddc0b2a20443a9246f8a87df012262c"
+          },
+          "wang20__motion.parquet": {
+            "size": 36795057,
+            "sha256": "0158eb95e14282e427aee7bff5463d7dc12a2bec1beada07f6cac490e3d356ba",
+            "md5": "bcf5bc038bebc3ecf611e44e0d147bdf",
+            "zenodo_checksum": "md5:bcf5bc038bebc3ecf611e44e0d147bdf"
+          },
+          "wang20__sources.parquet": {
+            "size": 3145,
+            "sha256": "4754e7a0a6c01235cfdff0abf8ae62c57f86dcdfdc767e6ea596c8df539bd81f",
+            "md5": "7d349467d821773bbfb4059155f7d90c",
+            "zenodo_checksum": "md5:7d349467d821773bbfb4059155f7d90c"
+          },
+          "wang20__subjects.parquet": {
+            "size": 2001,
+            "sha256": "423873eb606c15c07de33ef190c4b765a080f95ae953688f393e22a8730aeee8",
+            "md5": "323fe19c89d4b334c7fa293e618f754e",
+            "zenodo_checksum": "md5:323fe19c89d4b334c7fa293e618f754e"
+          },
+          "wang20__trials.parquet": {
+            "size": 3057,
+            "sha256": "1495ae03b80b43263481de450b1fc9f1dc4e380576188358958d3ec48c22f6ef",
+            "md5": "bd5e8a555c804b3c8f675730b582ea49",
+            "zenodo_checksum": "md5:bd5e8a555c804b3c8f675730b582ea49"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:32+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "aprigio21": {
+        "kind": "dataset",
+        "id": "aprigio21",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955796",
+        "draft_id": null,
+        "parent_id": "24955795",
+        "concept_doi": "10.5281/zenodo.24955795",
+        "version_doi": "10.5281/zenodo.24955796",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955796",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "146829a8a1a8da7105c14cbc66bd5d4084eb53462cc2b51f5083e1914a708bf6",
+        "metadata_fingerprint": "c6f4b402ee14ec4e6e45ddfced0455f5f9fb725dd38822e9c8ea59f72794c9c7",
+        "files": {
+          "README.md": {
+            "size": 2841,
+            "sha256": "1b928ea450825ab1e6d2d9a23eb566440cb13787931a6ccd3a19839e09443d57",
+            "md5": "4d73aacd8caeea69994dc49bf4307145",
+            "zenodo_checksum": "md5:4d73aacd8caeea69994dc49bf4307145"
+          },
+          "aprigio21__cop.parquet": {
+            "size": 138703138,
+            "sha256": "964b8e1cfb0822125b9b6ab62dc8e88aff2dcb4a2c85a62e98a5d5ed2653eec6",
+            "md5": "be807d7b2390fb1070378be465f8b5dd",
+            "zenodo_checksum": "md5:be807d7b2390fb1070378be465f8b5dd"
+          },
+          "aprigio21__emg.parquet": {
+            "size": 57157468,
+            "sha256": "98348eed2dfc546f3726ba0894006c74381d6349ecfd71ba492e7f9e6dc8f0fd",
+            "md5": "323a5e2848f07591aebfa229431d842e",
+            "zenodo_checksum": "md5:323a5e2848f07591aebfa229431d842e"
+          },
+          "aprigio21__sources.parquet": {
+            "size": 1299,
+            "sha256": "4c37c809da5a95d67a4ae019a14404c50d357a52b07e01d11029cf8ae25b40d7",
+            "md5": "a7e0c9e085149416dfe074df69ce01d9",
+            "zenodo_checksum": "md5:a7e0c9e085149416dfe074df69ce01d9"
+          },
+          "aprigio21__subjects.parquet": {
+            "size": 2445,
+            "sha256": "a753d2f3f3b6a9053c6a7473891d99923e8b4d44160ba489682f83c2d6a862a6",
+            "md5": "26aea232aacd8c9fd5d76934a95a2b14",
+            "zenodo_checksum": "md5:26aea232aacd8c9fd5d76934a95a2b14"
+          },
+          "aprigio21__trials.parquet": {
+            "size": 5969,
+            "sha256": "99e2001c07dc43ce69888904e524c49c2e096157ad953c3f5517c0aab75dcc57",
+            "md5": "61f4eb7c18093e128dd11745512911b1",
+            "zenodo_checksum": "md5:61f4eb7c18093e128dd11745512911b1"
+          },
+          "metadata.json": {
+            "size": 16632,
+            "sha256": "870050c98f639ec248da0f93c58f7f9de646ed1ed7f07aa5c086a8987c72636b",
+            "md5": "bcb00b05b8e1985e8b7db76620221bbe",
+            "zenodo_checksum": "md5:bcb00b05b8e1985e8b7db76620221bbe"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:00+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "bargiotas21": {
+        "kind": "dataset",
+        "id": "bargiotas21",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955824",
+        "draft_id": null,
+        "parent_id": "24955823",
+        "concept_doi": "10.5281/zenodo.24955823",
+        "version_doi": "10.5281/zenodo.24955824",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955824",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "e28a4f615192cc295447cdcaef1dc784a93d61be408ff02786dae767aaaff8cf",
+        "metadata_fingerprint": "5ee3e743ba407d3fc4447cd2e220514869e989d539e92117dd46c4b3b06a562d",
+        "files": {
+          "README.md": {
+            "size": 1849,
+            "sha256": "b72f066a19918a91f0e13092310ffdba3bca85ef0aff06e512fce8ff1e18395f",
+            "md5": "6199c4290c2bd96ab5d949b143301f15",
+            "zenodo_checksum": "md5:6199c4290c2bd96ab5d949b143301f15"
+          },
+          "bargiotas21__signals.parquet": {
+            "size": 2230860,
+            "sha256": "d936b2e5c50a6390dbb483c482b1ef6af41d7d253faf7000ac6f90febbf00fd0",
+            "md5": "2443edd3bc7e376177560b46c487a74f",
+            "zenodo_checksum": "md5:2443edd3bc7e376177560b46c487a74f"
+          },
+          "bargiotas21__sources.parquet": {
+            "size": 1252,
+            "sha256": "d472ef02169204d9f760068d7b863d1d0a1ee62ca3bd3e399dc67202629a6f6c",
+            "md5": "0c2536dfacc7714b276090d192903085",
+            "zenodo_checksum": "md5:0c2536dfacc7714b276090d192903085"
+          },
+          "bargiotas21__subjects.parquet": {
+            "size": 1606,
+            "sha256": "ff39786e5914ca0fd2c8bd2f5b17c3a03fd1bed43503cb24fe88637654073764",
+            "md5": "d6895ee38cb4d8b66688ca3b382a8bce",
+            "zenodo_checksum": "md5:d6895ee38cb4d8b66688ca3b382a8bce"
+          },
+          "bargiotas21__trials.parquet": {
+            "size": 12868,
+            "sha256": "717380a525124cf821c8322490796c61e821e32d64a5697ac7330aa696e0b38a",
+            "md5": "734bcc75b33ad2cde62fdb372ec520b1",
+            "zenodo_checksum": "md5:734bcc75b33ad2cde62fdb372ec520b1"
+          },
+          "metadata.json": {
+            "size": 11901,
+            "sha256": "c582c81f008959dc679354821f33d4ed6f3c8fde44d4269d79225e514ee03bed",
+            "md5": "20280293f61133866539d763ad35be9b",
+            "zenodo_checksum": "md5:20280293f61133866539d763ad35be9b"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:06+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "boari21": {
+        "kind": "dataset",
+        "id": "boari21",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24955834",
+        "record_id": "25021494",
+        "draft_id": null,
+        "parent_id": "24955833",
+        "concept_doi": "10.5281/zenodo.24955833",
+        "version_doi": "10.5281/zenodo.25021494",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021494",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "fd9c050205a8dbd87ef3cbce380392bd3cdd9c042195e6ded5b08480e932d40a",
+        "metadata_fingerprint": "5b57f42d50faee2d2e1a17be5734c02292b3fa58efed5d8470c2639d5c90c63e",
+        "files": {
+          "README.md": {
+            "size": 3321,
+            "sha256": "84386191691dfbbd1ec3f61bb66c91c36e78ae449491d2f678bbad9800ed2729",
+            "md5": "f2f93c40f9e02fbaef4ea96db0b75d1b",
+            "zenodo_checksum": "md5:f2f93c40f9e02fbaef4ea96db0b75d1b"
+          },
+          "boari21__signals.parquet": {
+            "size": 155557833,
+            "sha256": "031906d4be40707998ab347c540922416a869b4926359027a1b90523948efbf0",
+            "md5": "23a35c01a930f977cefaf26aca16eddd",
+            "zenodo_checksum": "md5:23a35c01a930f977cefaf26aca16eddd"
+          },
+          "boari21__sources.parquet": {
+            "size": 30497,
+            "sha256": "a77808cd3ff6c8c7d06c2c364e2c1d9e0e4a87b0399d5625f35c199c7c55344c",
+            "md5": "5bcc88d55b77f3e6cbca41b8b5258bde",
+            "zenodo_checksum": "md5:5bcc88d55b77f3e6cbca41b8b5258bde"
+          },
+          "boari21__subjects.parquet": {
+            "size": 8723,
+            "sha256": "fe994b2a3357ca7291bd0de8874bf5664e5ae4ab5b884ee94e2c31d0d2a4ef07",
+            "md5": "bc0a2311639d61dd127d33f5e7b32de9",
+            "zenodo_checksum": "md5:bc0a2311639d61dd127d33f5e7b32de9"
+          },
+          "boari21__trials.parquet": {
+            "size": 4221,
+            "sha256": "5ef945e49415c37e5fd250678d3ecabb1e2cfaad60ecca7fd716f011dd886236",
+            "md5": "69ef50b25f2a202d5d2bdb7ea34f4caa",
+            "zenodo_checksum": "md5:69ef50b25f2a202d5d2bdb7ea34f4caa"
+          },
+          "metadata.json": {
+            "size": 25611,
+            "sha256": "479d8bb5a4947c29be7a7f75d1059d06dc19be0c3487a5171364dafe2a1f741e",
+            "md5": "ae56174ae8d3e5750679faf73d243f27",
+            "zenodo_checksum": "md5:ae56174ae8d3e5750679faf73d243f27"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:35+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "streepey21": {
+        "kind": "dataset",
+        "id": "streepey21",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955845",
+        "draft_id": null,
+        "parent_id": "24955844",
+        "concept_doi": "10.5281/zenodo.24955844",
+        "version_doi": "10.5281/zenodo.24955845",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955845",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "553e189b3ab93f1e6d4fab2f8a6a0b3a8d41ae6e9712feb89190e5ab0646b551",
+        "metadata_fingerprint": "858a594d62df0f15d3761ff116cdb4871cde534233481cf162f3c11618281d53",
+        "files": {
+          "README.md": {
+            "size": 2051,
+            "sha256": "77e0ed148914d8fbfb224611f2b0b4b2029ea062676f6efb22d5a27e4e53d499",
+            "md5": "8c1951083c9ebee0d90828cae88cfec0",
+            "zenodo_checksum": "md5:8c1951083c9ebee0d90828cae88cfec0"
+          },
+          "metadata.json": {
+            "size": 12824,
+            "sha256": "a1e50f8d8bde15e76d67270e2ca870265b65df38736397ab2ccb9768ba8d4261",
+            "md5": "ce723242e1f9ec2157f540d97e748597",
+            "zenodo_checksum": "md5:ce723242e1f9ec2157f540d97e748597"
+          },
+          "streepey21__signals.parquet": {
+            "size": 366945645,
+            "sha256": "3dfb06bf2597d7a22aad05ba07fed68377c92522f46960c464e7d864293409e6",
+            "md5": "f7de1e291576f6accced2e0d1cdaa742",
+            "zenodo_checksum": "md5:f7de1e291576f6accced2e0d1cdaa742"
+          },
+          "streepey21__sources.parquet": {
+            "size": 14279,
+            "sha256": "c4d3e72b47618abb72945efe4cc6ef793b1b870780b9b56af8269b822b9153c0",
+            "md5": "2804bd6d72b2f319822ef1faa5736e24",
+            "zenodo_checksum": "md5:2804bd6d72b2f319822ef1faa5736e24"
+          },
+          "streepey21__subjects.parquet": {
+            "size": 1063,
+            "sha256": "4095fade94463ae37f05f4f3e83fd38d4775100dd169c9dcf61b88a79710cd2d",
+            "md5": "60e6352e64bdfd3d47aef8b2ebf88442",
+            "zenodo_checksum": "md5:60e6352e64bdfd3d47aef8b2ebf88442"
+          },
+          "streepey21__trials.parquet": {
+            "size": 4467,
+            "sha256": "ab3f98aa3cfd740dc18964c0d25bd58c35b9ee606e4d9fb09d96732cbac398fe",
+            "md5": "e784881913db7e27d89454e54c912240",
+            "zenodo_checksum": "md5:e784881913db7e27d89454e54c912240"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:46+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "maudsleybarton23": {
+        "kind": "dataset",
+        "id": "maudsleybarton23",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955874",
+        "draft_id": null,
+        "parent_id": "24955873",
+        "concept_doi": "10.5281/zenodo.24955873",
+        "version_doi": "10.5281/zenodo.24955874",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955874",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "29e2a4e000741501d4ce3ef9fe64622ac5d20499a85d415ac40c3a8766df2a32",
+        "metadata_fingerprint": "34b72f5736e3b0d243e888fd77cb0e31f9b39192ca37738205a029747d0764f8",
+        "files": {
+          "README.md": {
+            "size": 2533,
+            "sha256": "aafe0770e6980aee91cedd24d2f4be3456e2e95a6a1920afc51e25622df56bf6",
+            "md5": "5b5e79d53dd0c785b6ca7e62b9c5d3fb",
+            "zenodo_checksum": "md5:5b5e79d53dd0c785b6ca7e62b9c5d3fb"
+          },
+          "maudsleybarton23__com.parquet": {
+            "size": 5757737,
+            "sha256": "83a59695470eac0dc79f824ddb962030b90acb622fbc0b3bca516ddd9b93ea3c",
+            "md5": "368cf43ab51790d4e7dfa28631050d09",
+            "zenodo_checksum": "md5:368cf43ab51790d4e7dfa28631050d09"
+          },
+          "maudsleybarton23__kinect.parquet": {
+            "size": 132453725,
+            "sha256": "939b186fc9985fad224f290907a02dc3af25193bc63e7a99dbfdd2ce2f3749db",
+            "md5": "e0cf4a64bb1e8f90b9b30db6f95b5eb1",
+            "zenodo_checksum": "md5:e0cf4a64bb1e8f90b9b30db6f95b5eb1"
+          },
+          "maudsleybarton23__sources.parquet": {
+            "size": 22472,
+            "sha256": "1071541b4f3f49756ca214aff56389b6d610b25f100172d9f0d3e8c2e30c279e",
+            "md5": "778c00c4666d287f51dc766807f20817",
+            "zenodo_checksum": "md5:778c00c4666d287f51dc766807f20817"
+          },
+          "maudsleybarton23__subjects.parquet": {
+            "size": 3930,
+            "sha256": "fa90032ebc3233518e7df728be5c7014ac1f4f1a03b1e057808975e096af8be1",
+            "md5": "551334fb252ab624156ee32a9828f42b",
+            "zenodo_checksum": "md5:551334fb252ab624156ee32a9828f42b"
+          },
+          "maudsleybarton23__trials.parquet": {
+            "size": 16234,
+            "sha256": "521ab99962b9ff53aed129065838ef6fd6fcb5ab6a9a7eef2ea3a10e312eda56",
+            "md5": "4f8ae82a966376a4d6d6d8bf0aacd07e",
+            "zenodo_checksum": "md5:4f8ae82a966376a4d6d6d8bf0aacd07e"
+          },
+          "metadata.json": {
+            "size": 52069,
+            "sha256": "a1cc50365c7632e99267a12d633211d2f1dd06ef1c77e131672078d264c05f4d",
+            "md5": "3bc559c31417db1e3cd70e03383bb047",
+            "zenodo_checksum": "md5:3bc559c31417db1e3cd70e03383bb047"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:17+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "engel25": {
+        "kind": "dataset",
+        "id": "engel25",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24955891",
+        "draft_id": null,
+        "parent_id": "24955890",
+        "concept_doi": "10.5281/zenodo.24955890",
+        "version_doi": "10.5281/zenodo.24955891",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24955891",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "3324bd9c1ef3803418b4177e25f045699d81f05c21077b91e1f9902357d4a2d4",
+        "metadata_fingerprint": "66d5f23f96e80cd074826d28fdb86368fab00587d65305f7b8c5c5e70856cc32",
+        "files": {
+          "README.md": {
+            "size": 2158,
+            "sha256": "b4f826151c0e1364ac307532abff12c5894d6346c779da10feafc3fa3d303e82",
+            "md5": "e8c3d43cb66a17295bfe9fd77cc182b2",
+            "zenodo_checksum": "md5:e8c3d43cb66a17295bfe9fd77cc182b2"
+          },
+          "engel25__com.parquet": {
+            "size": 10112813,
+            "sha256": "97b19130671ec722e7757789338ff272cf4f0146a427b2183bf60a258e046ee9",
+            "md5": "5aaba859319f8daefbb47586c33dc1e7",
+            "zenodo_checksum": "md5:5aaba859319f8daefbb47586c33dc1e7"
+          },
+          "engel25__cop.parquet": {
+            "size": 7619401,
+            "sha256": "13de3e9ee2da7c58fae7e89f3bf9f3004ca5396f78f505d30553b6c24d0aae04",
+            "md5": "4d5ade69c8b2686157be71d9b5372273",
+            "zenodo_checksum": "md5:4d5ade69c8b2686157be71d9b5372273"
+          },
+          "engel25__kinect.parquet": {
+            "size": 266476548,
+            "sha256": "45b3f6697377aefc79b51b15093d4011443d0c0f20a402caf82a175cbefa5760",
+            "md5": "f8fd3d0afc57bdb1a1af3bb983e638b8",
+            "zenodo_checksum": "md5:f8fd3d0afc57bdb1a1af3bb983e638b8"
+          },
+          "engel25__sources.parquet": {
+            "size": 1387,
+            "sha256": "1a3aeed2157a7c720fdc8965660255a01c3765e1ea37f98a4b4dacf1d57a4333",
+            "md5": "4b6cb8358688dad309f77c37e101cfff",
+            "zenodo_checksum": "md5:4b6cb8358688dad309f77c37e101cfff"
+          },
+          "engel25__subjects.parquet": {
+            "size": 1632,
+            "sha256": "ffaac7479f9e8d21b9af1ee948cbdcfa219a4bddb674316a42412906a431073e",
+            "md5": "8eaf84775a5bf7b33d7c2d2dd814561f",
+            "zenodo_checksum": "md5:8eaf84775a5bf7b33d7c2d2dd814561f"
+          },
+          "engel25__trials.parquet": {
+            "size": 3863,
+            "sha256": "cf9692ed14603131cdcbe2e375ceae166392f3b0a5c6a119f820292fc8da8285",
+            "md5": "9c8428d3bfcf1d8e17c15b509adc9890",
+            "zenodo_checksum": "md5:9c8428d3bfcf1d8e17c15b509adc9890"
+          },
+          "metadata.json": {
+            "size": 55302,
+            "sha256": "70b38a69e0578d7aba1048cc356203e8eaee12850b23f095dce00a84195ab394",
+            "md5": "7556c4cf2de41cc856893f7daf483b1e",
+            "zenodo_checksum": "md5:7556c4cf2de41cc856893f7daf483b1e"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:25+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "mangalam25": {
+        "kind": "dataset",
+        "id": "mangalam25",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24956007",
+        "record_id": "25021507",
+        "draft_id": null,
+        "parent_id": "24956006",
+        "concept_doi": "10.5281/zenodo.24956006",
+        "version_doi": "10.5281/zenodo.25021507",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021507",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "6d84e98f6ee0a8cf8e46e032065c2f286af3cd0cfabcab8d1a99be04d92a7dbf",
+        "metadata_fingerprint": "be83af4c8631cb5ef5dc4696a4b2f04c8555c05f139fd1a73d29d22163858038",
+        "files": {
+          "README.md": {
+            "size": 3378,
+            "sha256": "f8c1bedc7e17bb284d707e8c6a2402cf3d3ab66aba72aba073c97ee338e064ec",
+            "md5": "18d9db9f2273c050a5791cb30c41e5fd",
+            "zenodo_checksum": "md5:18d9db9f2273c050a5791cb30c41e5fd"
+          },
+          "mangalam25__com.parquet": {
+            "size": 343977575,
+            "sha256": "4389af873ae275ab473235f0f86c2581928c1b04038422d57ba9f4248d085193",
+            "md5": "014237f71145f4d0746c23c41b732688",
+            "zenodo_checksum": "md5:014237f71145f4d0746c23c41b732688"
+          },
+          "mangalam25__cop.parquet": {
+            "size": 2281064850,
+            "sha256": "9bcbe793771ff9757139f7c42cdd05181ae505cc6413e6b640fc1e58fee19ef7",
+            "md5": "8c0f1325fa6f557ce492144aa27c9bef",
+            "zenodo_checksum": "md5:8c0f1325fa6f557ce492144aa27c9bef"
+          },
+          "mangalam25__grf.parquet": {
+            "size": 930659148,
+            "sha256": "d5d1b0a0717f2bf684e149ad2269c968319e9df8bc5b5e95e5c49f81c3b1fa7e",
+            "md5": "d948e6efa109c1c58e7e30f95ad04f7c",
+            "zenodo_checksum": "md5:d948e6efa109c1c58e7e30f95ad04f7c"
+          },
+          "mangalam25__joint_angles.parquet": {
+            "size": 1850126215,
+            "sha256": "dba5ef3c3b3f4e6a6bbae1028d983bf9672a6738fce12f342845c036deace95b",
+            "md5": "3d5ee27eb38d82a328c44b6ec3ee0b0b",
+            "zenodo_checksum": "md5:3d5ee27eb38d82a328c44b6ec3ee0b0b"
+          },
+          "mangalam25__pointer_path.parquet": {
+            "size": 15135391,
+            "sha256": "84580afbbd685dc1b70127229bf6e961a8bd6921ab04676970067d7664c9fb25",
+            "md5": "00fcd2c12841b1f5aacd4ad18d832108",
+            "zenodo_checksum": "md5:00fcd2c12841b1f5aacd4ad18d832108"
+          },
+          "mangalam25__pointer_projection.parquet": {
+            "size": 125650262,
+            "sha256": "09843ad695501ed053b2870c0178c42d239d897b97e98fed2d3af0fdef5cf511",
+            "md5": "b8b33bf7c7f53cea9b1523d85a997469",
+            "zenodo_checksum": "md5:b8b33bf7c7f53cea9b1523d85a997469"
+          },
+          "mangalam25__sources.parquet": {
+            "size": 1937,
+            "sha256": "3d1625a77ab31b2d5fa1ca8c1f53699bf44da7a0749ac48d986d7b180ed40a78",
+            "md5": "2aff0bc5f25c7c1e786ec04dff7c7cb4",
+            "zenodo_checksum": "md5:2aff0bc5f25c7c1e786ec04dff7c7cb4"
+          },
+          "mangalam25__static_cop.parquet": {
+            "size": 7606927,
+            "sha256": "dbe1297bf3e1a413de43005b1e7602d696817968edfb55c8cefb3bfda122811e",
+            "md5": "b50fe226d819ea667638f043216fd4f4",
+            "zenodo_checksum": "md5:b50fe226d819ea667638f043216fd4f4"
+          },
+          "mangalam25__static_grf.parquet": {
+            "size": 2751739,
+            "sha256": "5cde3fb69b250c8bdf2190931cf347fd079cffa8e10d6496695c0b4b2c962534",
+            "md5": "cf0446cfb5c7ce34e385c34168b2bfd1",
+            "zenodo_checksum": "md5:cf0446cfb5c7ce34e385c34168b2bfd1"
+          },
+          "mangalam25__subjects.parquet": {
+            "size": 2776,
+            "sha256": "9bd4805695bce8a185820584a180f98a1a44962d0bc3b2c52475627255369039",
+            "md5": "583d89a49afe0513892cf143ceaf8ff9",
+            "zenodo_checksum": "md5:583d89a49afe0513892cf143ceaf8ff9"
+          },
+          "mangalam25__trials.parquet": {
+            "size": 8284,
+            "sha256": "95f9f456f3e90e0abebf3147caa138656953e09ea9f6a172ba6e927902b68e09",
+            "md5": "8ea8de8bcb243f71ab97cfa4852d920f",
+            "zenodo_checksum": "md5:8ea8de8bcb243f71ab97cfa4852d920f"
+          },
+          "metadata.json": {
+            "size": 43768,
+            "sha256": "4a2b8f6dccee863726ee14c604eb6c8a24215243105c6f206362525a3c1e6989",
+            "md5": "9f41a72a0407c4810556dbc47d295a5b",
+            "zenodo_checksum": "md5:9f41a72a0407c4810556dbc47d295a5b"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:39+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "oreilly25": {
+        "kind": "dataset",
+        "id": "oreilly25",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956527",
+        "draft_id": null,
+        "parent_id": "24956526",
+        "concept_doi": "10.5281/zenodo.24956526",
+        "version_doi": "10.5281/zenodo.24956527",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956527",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "48c79aeae1d0882b7e03f506795dd6f1504c978f9b32acd5fe62d25f3a180eac",
+        "metadata_fingerprint": "1448cf29473f960bb2bed616d2adb95555be348de89ec695c921876670b1c7eb",
+        "files": {
+          "README.md": {
+            "size": 2730,
+            "sha256": "b4c1fc8b9cbda2a2889215995061ea3af4c6a1b15108ea32633c9d39142a70bf",
+            "md5": "21369c90d937b239b2ab7924e460c8f6",
+            "zenodo_checksum": "md5:21369c90d937b239b2ab7924e460c8f6"
+          },
+          "metadata.json": {
+            "size": 19138,
+            "sha256": "29b564fb960c471dfae8a2bc4a64f3867c0903bebf64acbd2045f647ae4017bb",
+            "md5": "fea5705e325c82765208c83358665970",
+            "zenodo_checksum": "md5:fea5705e325c82765208c83358665970"
+          },
+          "oreilly25__emg.parquet": {
+            "size": 22995856,
+            "sha256": "b285bc4cd2f2498beaa14504a8b06aa46e7e0d59b140ae8f91a3a0a7f6363383",
+            "md5": "18223d303a30aaae7ac6323f705ced95",
+            "zenodo_checksum": "md5:18223d303a30aaae7ac6323f705ced95"
+          },
+          "oreilly25__signals.parquet": {
+            "size": 534148,
+            "sha256": "fe90f0d55af7fcc23dd385624bd3f685245843748a01e4ca49eeb2f60c0f4860",
+            "md5": "48cfb2c73d0ef594834c19febfe82196",
+            "zenodo_checksum": "md5:48cfb2c73d0ef594834c19febfe82196"
+          },
+          "oreilly25__sources.parquet": {
+            "size": 4327,
+            "sha256": "17b2c0b9b7d4719ecee7c9f4262bea00c4db9b5d9476c50ce95be9a619ded908",
+            "md5": "0371713b86decd38041d453df87f5a39",
+            "zenodo_checksum": "md5:0371713b86decd38041d453df87f5a39"
+          },
+          "oreilly25__subjects.parquet": {
+            "size": 808,
+            "sha256": "405a7e5bd193ed2efbfd58bf3b4aac723b832ced2b60037f60c31aa296216b9d",
+            "md5": "539cd5e19285730db012afaf611ad66a",
+            "zenodo_checksum": "md5:539cd5e19285730db012afaf611ad66a"
+          },
+          "oreilly25__trials.parquet": {
+            "size": 4560,
+            "sha256": "41307a827a706038e680aa0d6906103d3da740afaa3b49a7fb3e51b725d15afc",
+            "md5": "b8fc2e937652ae1b9534fe08ea5d6e81",
+            "zenodo_checksum": "md5:b8fc2e937652ae1b9534fe08ea5d6e81"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:22+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "cherian26": {
+        "kind": "dataset",
+        "id": "cherian26",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956572",
+        "draft_id": null,
+        "parent_id": "24956571",
+        "concept_doi": "10.5281/zenodo.24956571",
+        "version_doi": "10.5281/zenodo.24956572",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956572",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "d49d08f02ddeb926137718b50936ab5345aca867a753792e896bbe709a290821",
+        "metadata_fingerprint": "8cacfc5c20390ac8855ae072bdd1fac7674d3035b3fe46320e2c6637c9336922",
+        "files": {
+          "README.md": {
+            "size": 2104,
+            "sha256": "4c1c9647b74afeb8ff8531eed7dbed4163b8e112cf777405c78910e9437445a2",
+            "md5": "d42d2dd045cf934a15431c0cd98ede30",
+            "zenodo_checksum": "md5:d42d2dd045cf934a15431c0cd98ede30"
+          },
+          "cherian26__com.parquet": {
+            "size": 15214266,
+            "sha256": "121209e79c47641c078d18a1e8fe31583b62c52e6397c4313d24dfb6d8215158",
+            "md5": "db86e259a7425c9561df98670f1538af",
+            "zenodo_checksum": "md5:db86e259a7425c9561df98670f1538af"
+          },
+          "cherian26__epochs.parquet": {
+            "size": 3301,
+            "sha256": "588b74143e09bb240a7d159e45ee80f0d34519c1b45d4e4162e8ac7309ea4ee7",
+            "md5": "12f78b341ae2e0f6ae6e04c67e0a1488",
+            "zenodo_checksum": "md5:12f78b341ae2e0f6ae6e04c67e0a1488"
+          },
+          "cherian26__mediapipe.parquet": {
+            "size": 334293833,
+            "sha256": "968ae9df28617a7f94f433ae99bb9591d0eb4a7a7040327159c080855cda14d4",
+            "md5": "1de3e02eeb4edbd78e64b0ab87238967",
+            "zenodo_checksum": "md5:1de3e02eeb4edbd78e64b0ab87238967"
+          },
+          "cherian26__qualisys.parquet": {
+            "size": 131451642,
+            "sha256": "b88bde4c831eda005e984706de4b3e09b75d24697c644101ae70ae050f15b91e",
+            "md5": "72c078b2cbbe8d1329b4bf14df78f411",
+            "zenodo_checksum": "md5:72c078b2cbbe8d1329b4bf14df78f411"
+          },
+          "cherian26__rtmpose.parquet": {
+            "size": 251964615,
+            "sha256": "cb8ef191f040965471d706b9aa0494e87f9173ff5cd1a0d94394bdae66384011",
+            "md5": "579bd62559b220a4a24d5232c44fca27",
+            "zenodo_checksum": "md5:579bd62559b220a4a24d5232c44fca27"
+          },
+          "cherian26__sources.parquet": {
+            "size": 1787,
+            "sha256": "c8443eef7343bd737452ddbcfaf01a730adc5a53bb0a922281e1a712311a596a",
+            "md5": "d5bb81ebbe3fa6250855355a71831b8e",
+            "zenodo_checksum": "md5:d5bb81ebbe3fa6250855355a71831b8e"
+          },
+          "cherian26__subjects.parquet": {
+            "size": 1136,
+            "sha256": "e8c32ab97a7aa76645838c35b2c978a6da8c4253ec82172fb31608798c518921",
+            "md5": "18f4e6edc5f31ddff2409c6dfd62ffd0",
+            "zenodo_checksum": "md5:18f4e6edc5f31ddff2409c6dfd62ffd0"
+          },
+          "cherian26__trials.parquet": {
+            "size": 2209,
+            "sha256": "cd172390318f817b9e14141c2793b7a0a37f77ecb59536f63bbad4053e5ed453",
+            "md5": "fb5e6c78efa4bc9569eda4738eb0f56e",
+            "zenodo_checksum": "md5:fb5e6c78efa4bc9569eda4738eb0f56e"
+          },
+          "cherian26__vitpose.parquet": {
+            "size": 252035607,
+            "sha256": "20fb286bf18da937779461b96491a892d3a9d2aa3d19f054e62a7db827e93537",
+            "md5": "d61798d59023aed92f7fee147ee0ff67",
+            "zenodo_checksum": "md5:d61798d59023aed92f7fee147ee0ff67"
+          },
+          "metadata.json": {
+            "size": 25015,
+            "sha256": "39865f5721735711a54ad299c5cbbb94620e52621c167a420f6b971d8f07573c",
+            "md5": "68749b637d0a5a689ba6009061ff690e",
+            "zenodo_checksum": "md5:68749b637d0a5a689ba6009061ff690e"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:16+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "copeland26": {
+        "kind": "dataset",
+        "id": "copeland26",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24956677",
+        "record_id": "25021514",
+        "draft_id": null,
+        "parent_id": "24956676",
+        "concept_doi": "10.5281/zenodo.24956676",
+        "version_doi": "10.5281/zenodo.25021514",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021514",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "08e934f726838237ccccbf09852180ceb7fdd73845771179a9c65754593c5e27",
+        "metadata_fingerprint": "d967602331cd7a3c3f61ffe7e455f9bcf30417c9ac4d22a8b81040535526e5e5",
+        "files": {
+          "README.md": {
+            "size": 3729,
+            "sha256": "29c889b6058d9e0e39c9b65a3e5d2cae8f390db5eb7b2d7e67057afd26f1281b",
+            "md5": "c9597a6342f4711d281a8d41491a409e",
+            "zenodo_checksum": "md5:c9597a6342f4711d281a8d41491a409e"
+          },
+          "copeland26__attempts.parquet": {
+            "size": 40832,
+            "sha256": "aca68a727add05378b09d9fa1ffb206c19442bd1b4b8d054716027e9be4db8fd",
+            "md5": "6159ef75c075e43acf98eea3cdf4a1e5",
+            "zenodo_checksum": "md5:6159ef75c075e43acf98eea3cdf4a1e5"
+          },
+          "copeland26__grf.parquet": {
+            "size": 625897445,
+            "sha256": "ca0733eeafdea027ae143073f773036d82d6e30436c98bc50aeb71d3ffd8c6a9",
+            "md5": "9e541a28109e4d45b5569999358440ba",
+            "zenodo_checksum": "md5:9e541a28109e4d45b5569999358440ba"
+          },
+          "copeland26__markers.parquet": {
+            "size": 234536949,
+            "sha256": "cd1b1597ec7ec5dcdb7cc1a34b96a356ffde7f208a513b94155b6d0afae3d176",
+            "md5": "3ef72367356d039e29040c9c55c7ff8b",
+            "zenodo_checksum": "md5:3ef72367356d039e29040c9c55c7ff8b"
+          },
+          "copeland26__sources.parquet": {
+            "size": 41669,
+            "sha256": "31af23eb611746d5f0c97ab7adedf5ff226f9fdb07224f4fa32a15e1b658469a",
+            "md5": "0985c561b0fcface38df29ba0dbb477a",
+            "zenodo_checksum": "md5:0985c561b0fcface38df29ba0dbb477a"
+          },
+          "copeland26__subjects.parquet": {
+            "size": 2558,
+            "sha256": "045ed990f4571a240387cdbc978c88a91c7165f692f82ad733e570bc5cb3e5e7",
+            "md5": "4e74e2f0dbaa6856537c5bc1ae42b3f0",
+            "zenodo_checksum": "md5:4e74e2f0dbaa6856537c5bc1ae42b3f0"
+          },
+          "copeland26__trials.parquet": {
+            "size": 3934,
+            "sha256": "d8a7ddc1e0b4e9e04acfef5d002255f254f97f66d939623c1c216fb8fd3cc1b5",
+            "md5": "17cf82b8101939e9370301d95fdc027b",
+            "zenodo_checksum": "md5:17cf82b8101939e9370301d95fdc027b"
+          },
+          "metadata.json": {
+            "size": 47891,
+            "sha256": "621befb826b4c20edf959abee743b2154d77267672f694758e9cd8639acaa86b",
+            "md5": "29e9b6be167d374a1f5a02aecf8d14fa",
+            "zenodo_checksum": "md5:29e9b6be167d374a1f5a02aecf8d14fa"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:42+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "fukuchi26": {
+        "kind": "dataset",
+        "id": "fukuchi26",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956732",
+        "draft_id": null,
+        "parent_id": "24956731",
+        "concept_doi": "10.5281/zenodo.24956731",
+        "version_doi": "10.5281/zenodo.24956732",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956732",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "1de0fa1a3b10cfe1f53bd5775f20cacd2166bb3c85b8c66b9ba97ec434c36e50",
+        "metadata_fingerprint": "4717ed83cadf195c25c3caaff7bd7c74e24deddb22811e9c20cf40c3a6be6c3d",
+        "files": {
+          "README.md": {
+            "size": 1851,
+            "sha256": "a2515ab2176ee455a788d44ea39a2cf1e93fda9b9b5d38fa05702d0c631ae5e5",
+            "md5": "2919c8e15748b23c0a28dad4bb6ddf2f",
+            "zenodo_checksum": "md5:2919c8e15748b23c0a28dad4bb6ddf2f"
+          },
+          "fukuchi26__pressure.parquet": {
+            "size": 1393825,
+            "sha256": "4aa1a0ffd122ea9e8da48a98ea390b749356bdcda5c731466c358f3cbd96d69b",
+            "md5": "47ccba969c9f7f26829c5e6005205cb4",
+            "zenodo_checksum": "md5:47ccba969c9f7f26829c5e6005205cb4"
+          },
+          "fukuchi26__signals.parquet": {
+            "size": 534470,
+            "sha256": "5ccc2f879e0d83a3f21e41e29b7487d108708b5179b5c91af97100a3d6800a89",
+            "md5": "cdd2b0e3a3de9f490f26f1cfc3146f3b",
+            "zenodo_checksum": "md5:cdd2b0e3a3de9f490f26f1cfc3146f3b"
+          },
+          "fukuchi26__sources.parquet": {
+            "size": 1523,
+            "sha256": "52b103a3f077c7e2dbc19db57de95a6d7fdbc8f8c36d6fb7a55b05ebc8d0a521",
+            "md5": "a84be29df87e9e065d6f2147fadf1269",
+            "zenodo_checksum": "md5:a84be29df87e9e065d6f2147fadf1269"
+          },
+          "fukuchi26__standing_maps.parquet": {
+            "size": 82048,
+            "sha256": "0652ff7f29d6eebaa42c8301271baa3b5d6f414b51e1b92b823ade115976f277",
+            "md5": "d13d2a18f60dfdab0c18482c4434238d",
+            "zenodo_checksum": "md5:d13d2a18f60dfdab0c18482c4434238d"
+          },
+          "fukuchi26__subjects.parquet": {
+            "size": 8903,
+            "sha256": "f310f942e5c4c0b9814e6f569c685e2f638910e291e6ef1031f9deae99c815d2",
+            "md5": "0963028f01f9862e6db38e0b222a7cbe",
+            "zenodo_checksum": "md5:0963028f01f9862e6db38e0b222a7cbe"
+          },
+          "fukuchi26__trials.parquet": {
+            "size": 2957,
+            "sha256": "7ade7453fa30c5732dcd79d514c4fe7b2a7e936a5b175db0806241d519471c55",
+            "md5": "e71c6483f04cccfc4fc2652d34f77561",
+            "zenodo_checksum": "md5:e71c6483f04cccfc4fc2652d34f77561"
+          },
+          "metadata.json": {
+            "size": 28116,
+            "sha256": "1b0c416238799e40d70060ab58258a49f2e3388b184f3d8d0fd05b88c25dc595",
+            "md5": "367ccbe3b1943e7b8d9b3dc0adb7e0fc",
+            "zenodo_checksum": "md5:367ccbe3b1943e7b8d9b3dc0adb7e0fc"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:30+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "jensenius26": {
+        "kind": "dataset",
+        "id": "jensenius26",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24956751",
+        "record_id": "25021518",
+        "draft_id": null,
+        "parent_id": "24956750",
+        "concept_doi": "10.5281/zenodo.24956750",
+        "version_doi": "10.5281/zenodo.25021518",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021518",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "7b92553d7e78340fe1d9467f0c557ad6c82e55534780f0005de8aa3549f03229",
+        "metadata_fingerprint": "0d77605820901401197c1096364e8e73dbf4b8a163d862de73fc31b75566868b",
+        "files": {
+          "README.md": {
+            "size": 3914,
+            "sha256": "18ec5f687b737caa6ded19507557e97a67b758d4d184c4e00ad2d1f4e7a655b0",
+            "md5": "50a19540011db283c5d4de27af30a6ee",
+            "zenodo_checksum": "md5:50a19540011db283c5d4de27af30a6ee"
+          },
+          "jensenius26__accelerometer_provenance.parquet": {
+            "size": 12984,
+            "sha256": "c44398ac71dd0d5a7a240db30e0a9fa9d8bea5207c1d8634ffac3a160780ab57",
+            "md5": "bdf3cfe968aebc7b38f30fd05616e431",
+            "zenodo_checksum": "md5:bdf3cfe968aebc7b38f30fd05616e431"
+          },
+          "jensenius26__accelerometers.parquet": {
+            "size": 327557101,
+            "sha256": "b6152673ae28f615795ac796f1e4baa77391ea6a0a446f547eafd45b6d68ac11",
+            "md5": "f692d9f0b40f43127f1ebb300d7480f9",
+            "zenodo_checksum": "md5:f692d9f0b40f43127f1ebb300d7480f9"
+          },
+          "jensenius26__balance.parquet": {
+            "size": 17845433,
+            "sha256": "1a6186834aff546eb535fdd73b70fc6ea1f1de4eb64341ffb4b2ee333b96d598",
+            "md5": "1b6fd18e7609c5fd9ce5acec586fea36",
+            "zenodo_checksum": "md5:1b6fd18e7609c5fd9ce5acec586fea36"
+          },
+          "jensenius26__balance_files.parquet": {
+            "size": 5209,
+            "sha256": "fe2eb2b382926bf06647cddb5fd5729036b4b20563249151d712f36ccfb70437",
+            "md5": "9cfadecd2be500f55ee9a263c508fc72",
+            "zenodo_checksum": "md5:9cfadecd2be500f55ee9a263c508fc72"
+          },
+          "jensenius26__breathing.parquet": {
+            "size": 987603,
+            "sha256": "2f1c1faf821c13957ea869e207d3e8f751766827a9eae2b961789d6c6ad967bc",
+            "md5": "a87972c2a3670c69722d9c0e6825e05c",
+            "zenodo_checksum": "md5:a87972c2a3670c69722d9c0e6825e05c"
+          },
+          "jensenius26__marker_inventory.parquet": {
+            "size": 3512,
+            "sha256": "1f7b1dd2767ddc6294b66da84f38490ac688acdb1010e54dccb29f7daee992f5",
+            "md5": "0fa928d17ee7a9c8c6fde79acab9b5b6",
+            "zenodo_checksum": "md5:0fa928d17ee7a9c8c6fde79acab9b5b6"
+          },
+          "jensenius26__markers.parquet": {
+            "size": 1260185558,
+            "sha256": "055a9cfffa0dc0e3c0ed14d4fe884e1b834b01f9f0adc6e2c11ed0c540a0588c",
+            "md5": "0fe1fc422dc0b0bb726f3d4cdba2d6d1",
+            "zenodo_checksum": "md5:0fe1fc422dc0b0bb726f3d4cdba2d6d1"
+          },
+          "jensenius26__segments.parquet": {
+            "size": 8232,
+            "sha256": "5fae3283a1e31dabee89442bbf25d28764a09a7e3c1997ce849c24551e2a9d23",
+            "md5": "5ff2edc147dfbe7537b25591dee89b2c",
+            "zenodo_checksum": "md5:5ff2edc147dfbe7537b25591dee89b2c"
+          },
+          "jensenius26__sources.parquet": {
+            "size": 1477,
+            "sha256": "ace8d7e6f354fcdf6577f03c778fcd400e683ac72385b4ef72596e83221b751e",
+            "md5": "dc490e01ca36051d14b1472b286ce491",
+            "zenodo_checksum": "md5:dc490e01ca36051d14b1472b286ce491"
+          },
+          "jensenius26__subjects.parquet": {
+            "size": 2898,
+            "sha256": "bc35428bb2eeba5462d7482c2b63e3ec5d69551be4b2ae3aa44a7b9954d67833",
+            "md5": "7c852a6005e72752188e85a6df35901a",
+            "zenodo_checksum": "md5:7c852a6005e72752188e85a6df35901a"
+          },
+          "jensenius26__trials.parquet": {
+            "size": 10141,
+            "sha256": "4cfea4806a1862bb9d5b22da152f6a375aba25b38f572fb66ede1a0b668f0761",
+            "md5": "b68af00ed01b29a1e2d2ac12f3516b87",
+            "zenodo_checksum": "md5:b68af00ed01b29a1e2d2ac12f3516b87"
+          },
+          "metadata.json": {
+            "size": 71370,
+            "sha256": "3d2135ec7f4cc4ac06bcef29fa8fc138667319fba5d0a03e87ca365b80796837",
+            "md5": "081ee715bd630afa1af08fbe2d59b3ba",
+            "zenodo_checksum": "md5:081ee715bd630afa1af08fbe2d59b3ba"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:46+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "lau26": {
+        "kind": "dataset",
+        "id": "lau26",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956869",
+        "draft_id": null,
+        "parent_id": "24956868",
+        "concept_doi": "10.5281/zenodo.24956868",
+        "version_doi": "10.5281/zenodo.24956869",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956869",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "61acc7aa2d59f46b245b004abbc7793ade14985623d5f95f6603687e101fbd4c",
+        "metadata_fingerprint": "2886abf913140e4714dedf1bf57170b4ebbf76e3171008aed58b8cd233360729",
+        "files": {
+          "README.md": {
+            "size": 1886,
+            "sha256": "1ad0f873b3b2ab0e1b4823fed5d519b9d9ca706a582beae2ef322ab8be423009",
+            "md5": "45a510f40042810011a6c60c3f4269ef",
+            "zenodo_checksum": "md5:45a510f40042810011a6c60c3f4269ef"
+          },
+          "lau26__com.parquet": {
+            "size": 7112616,
+            "sha256": "f8b4742f78451af4512fce0712a66bdecde1c13a24afce45cbbbf52d0ac8b11e",
+            "md5": "af093582108c36e5d00046af6c7c3b5b",
+            "zenodo_checksum": "md5:af093582108c36e5d00046af6c7c3b5b"
+          },
+          "lau26__emg.parquet": {
+            "size": 108870632,
+            "sha256": "8690b2c22cfbf1c33daf94c0f089d3841dbb14bdc32bee20bf90e6918d4b835d",
+            "md5": "3da8dfa04f2deaff27a30c3bd2a654ee",
+            "zenodo_checksum": "md5:3da8dfa04f2deaff27a30c3bd2a654ee"
+          },
+          "lau26__force_plate.parquet": {
+            "size": 109927402,
+            "sha256": "b98cd3827a1ccbafbccde1d0e8a42862a66d32c627b6299772ded7cf98cd1e86",
+            "md5": "9d728d79b6d893de27379ef3a5a6ba82",
+            "zenodo_checksum": "md5:9d728d79b6d893de27379ef3a5a6ba82"
+          },
+          "lau26__sources.parquet": {
+            "size": 1830,
+            "sha256": "6af526ee53bcd171b7c783ebd5c403a97d002b4ab186c56b35ad5ea1c8f4637a",
+            "md5": "e2fb9ec80e5013b5b314ad41f411a7dd",
+            "zenodo_checksum": "md5:e2fb9ec80e5013b5b314ad41f411a7dd"
+          },
+          "lau26__subjects.parquet": {
+            "size": 1658,
+            "sha256": "aff56aeb854a2d295542f7d83e311950bd214498bc0f265002f10c2030fea91b",
+            "md5": "6469f0eac1cafc067b72b9e13f7897cc",
+            "zenodo_checksum": "md5:6469f0eac1cafc067b72b9e13f7897cc"
+          },
+          "lau26__trials.parquet": {
+            "size": 1989,
+            "sha256": "09c50e30571c46434683e3867e9acc9863848c8f5339b2faf3d62efc8b465c5e",
+            "md5": "b47ac79650ece8273484528dfdf9ce7d",
+            "zenodo_checksum": "md5:b47ac79650ece8273484528dfdf9ce7d"
+          },
+          "metadata.json": {
+            "size": 22262,
+            "sha256": "921f4868168cf0c914737408681db5cc7965795d3d6b6e9667e840e455983ba0",
+            "md5": "07339cba68fd4686397b9b63337ecd0f",
+            "zenodo_checksum": "md5:07339cba68fd4686397b9b63337ecd0f"
+          }
+        },
+        "updated_utc": "2026-12-08T18:38:57+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "leeuwis26": {
+        "kind": "dataset",
+        "id": "leeuwis26",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956896",
+        "draft_id": null,
+        "parent_id": "24956895",
+        "concept_doi": "10.5281/zenodo.24956895",
+        "version_doi": "10.5281/zenodo.24956896",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956896",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "6247d7f12bccc1cd0e4a8a84f7ffa4c700ffccf0879e585f0a47de27fad5d0db",
+        "metadata_fingerprint": "ea12d4cb47db28ed6930c2549d893774b64b54d3acb4dcca49238c01f7aa241f",
+        "files": {
+          "README.md": {
+            "size": 2353,
+            "sha256": "f8b3149fec20555e117ecb87e70e953b10eef771a7506b7e283da28d8f54a25b",
+            "md5": "1d066588d4a02e863a9c532ffff2ed73",
+            "zenodo_checksum": "md5:1d066588d4a02e863a9c532ffff2ed73"
+          },
+          "leeuwis26__emg.parquet": {
+            "size": 25588147,
+            "sha256": "327e51bc42dee734d19695f2cd42a0ed4ed1d2de5a62168796aff73c108e8c09",
+            "md5": "52d5fdb63c789dc1ac6bf319810215e3",
+            "zenodo_checksum": "md5:52d5fdb63c789dc1ac6bf319810215e3"
+          },
+          "leeuwis26__grf.parquet": {
+            "size": 253314123,
+            "sha256": "40f9f9b8d657cb7a134232b0c83b0287e83cca8e9245ee625aec02a54bcf864d",
+            "md5": "8d5e1e68976d2843987544267050b8e3",
+            "zenodo_checksum": "md5:8d5e1e68976d2843987544267050b8e3"
+          },
+          "leeuwis26__markers.parquet": {
+            "size": 129064583,
+            "sha256": "788d568aaf60683f7b014ceda459fd9be05f555b71ca2a06d48adf63969ab13c",
+            "md5": "94939dc36a0acab508deaf4f573804cf",
+            "zenodo_checksum": "md5:94939dc36a0acab508deaf4f573804cf"
+          },
+          "leeuwis26__sources.parquet": {
+            "size": 1535,
+            "sha256": "387c8a4feeb4f64bce3e4e5a31e87856cc08bbc63e47a583ab57a201f5084db9",
+            "md5": "b3d1a903de9436883d9f1b60d79097a3",
+            "zenodo_checksum": "md5:b3d1a903de9436883d9f1b60d79097a3"
+          },
+          "leeuwis26__subjects.parquet": {
+            "size": 2127,
+            "sha256": "8906321508696d774ddf4cccd75b04d3ea8c2200e2bd2464b958c3ad0966e78e",
+            "md5": "25d5d21e4a813e02a40e9a8ecf425a84",
+            "zenodo_checksum": "md5:25d5d21e4a813e02a40e9a8ecf425a84"
+          },
+          "leeuwis26__trials.parquet": {
+            "size": 4000,
+            "sha256": "b87e6a13d9865fbc25f62724d82e96b08e486da05da66fe488e80c1e3ffaa4a7",
+            "md5": "9e07e8fe16a23f65fed5cd64217cd278",
+            "zenodo_checksum": "md5:9e07e8fe16a23f65fed5cd64217cd278"
+          },
+          "metadata.json": {
+            "size": 40523,
+            "sha256": "0b26e56b74726f3fe218731d29d6bfce64b4481b4c678f1c4398aab0515d15c3",
+            "md5": "959f6f1878973297a64c5ef66b8c720b",
+            "zenodo_checksum": "md5:959f6f1878973297a64c5ef66b8c720b"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:02+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      },
+      "oslo_standstill26": {
+        "kind": "dataset",
+        "id": "oslo_standstill26",
+        "status": "published",
+        "edit_mode": null,
+        "previous_record_id": "24956945",
+        "record_id": "25021523",
+        "draft_id": null,
+        "parent_id": "24956944",
+        "concept_doi": "10.5281/zenodo.24956944",
+        "version_doi": "10.5281/zenodo.25021523",
+        "version": "1.1.0",
+        "record_url": "https://zenodo.org/records/25021523",
+        "community_attached": true,
+        "community_review_status": "included",
+        "content_fingerprint": "df09e2c7af10dfe6c1a5f8f89d778618e0dabeb66a3c917f75c2befc092117e7",
+        "metadata_fingerprint": "a01d075a71564c145e5571a8bcd369bdea8c157616c09223c2a6a235a80e8537",
+        "files": {
+          "README.md": {
+            "size": 3205,
+            "sha256": "60e1fd5cb53773094520ab0e013ecb9557274be899133519fa319702902a9ede",
+            "md5": "7d09ef185f1ff581a7f2ca95687d32e9",
+            "zenodo_checksum": "md5:7d09ef185f1ff581a7f2ca95687d32e9"
+          },
+          "metadata.json": {
+            "size": 24591,
+            "sha256": "6a5e4db7a465e93f3505abbdd6722696195804699af07d66d0090654884e4d38",
+            "md5": "12015d0d975f9a1a68eb2475b5a59d2d",
+            "zenodo_checksum": "md5:12015d0d975f9a1a68eb2475b5a59d2d"
+          },
+          "oslo_standstill26__accelerometers.parquet": {
+            "size": 11049464,
+            "sha256": "9ce65ca5e0e88130f0db99e0140c324527445869a3231de81f08f367c40f64cf",
+            "md5": "6289f026547ae96949316beaa033c517",
+            "zenodo_checksum": "md5:6289f026547ae96949316beaa033c517"
+          },
+          "oslo_standstill26__markers.parquet": {
+            "size": 411143569,
+            "sha256": "85ad9ec4883992ba19eb96fda5a18992d37af167ed45e8d7d22027b17caa9cd9",
+            "md5": "f8c6e7ff3c9ce5f0458673cfadff8063",
+            "zenodo_checksum": "md5:f8c6e7ff3c9ce5f0458673cfadff8063"
+          },
+          "oslo_standstill26__sources.parquet": {
+            "size": 3594,
+            "sha256": "fcde87f427e73f93478c152117a12569943f30b19182cabe184cccf10cc87384",
+            "md5": "a2e5cb090aab1384e5a95aaf056c0aaf",
+            "zenodo_checksum": "md5:a2e5cb090aab1384e5a95aaf056c0aaf"
+          },
+          "oslo_standstill26__trials.parquet": {
+            "size": 25123,
+            "sha256": "ad8ee5416cc174977a9182e70a852aa1905218282258ca4e00df12346403360f",
+            "md5": "06019f008e4e49149e8d368b2c68e2fb",
+            "zenodo_checksum": "md5:06019f008e4e49149e8d368b2c68e2fb"
+          }
+        },
+        "updated_utc": "2026-12-09T18:46:50+00:00",
+        "fingerprint_version": 2,
+        "publication_date": "2026-12-09"
+      },
+      "wang26": {
+        "kind": "dataset",
+        "id": "wang26",
+        "status": "published",
+        "edit_mode": null,
+        "record_id": "24956973",
+        "draft_id": null,
+        "parent_id": "24956972",
+        "concept_doi": "10.5281/zenodo.24956972",
+        "version_doi": "10.5281/zenodo.24956973",
+        "version": "1.0.0",
+        "record_url": "https://zenodo.org/records/24956973",
+        "community_attached": true,
+        "community_review_status": "accepted",
+        "content_fingerprint": "70fa815e967a8268358791d74b3a0ca2daa434329df1847210649ffd79365844",
+        "metadata_fingerprint": "d4a9814fbca740e2db40d79e074dc0a932e9ae8aa89bfbaca6966bac355c420f",
+        "files": {
+          "README.md": {
+            "size": 2549,
+            "sha256": "5aa89c78411fd5bdb6a21c07649d4bb564ca96ce544c51e04b0b8de08f07a50a",
+            "md5": "6196e87a9e4447d484f3e1335e33182d",
+            "zenodo_checksum": "md5:6196e87a9e4447d484f3e1335e33182d"
+          },
+          "metadata.json": {
+            "size": 18018,
+            "sha256": "2554ad3c517ba79389bdb5a3bd35b1f1cc7afc0ec953f3d5055d7ee4afd53293",
+            "md5": "cd8767a54cea327c7152f91b49c89904",
+            "zenodo_checksum": "md5:cd8767a54cea327c7152f91b49c89904"
+          },
+          "wang26__pressure.parquet": {
+            "size": 53629600,
+            "sha256": "afc8b9444e39fbd25723278ee0bca9e5fd5c96e2cf25ba023d7a2ddb00a5a13a",
+            "md5": "6b5d3f66a053134fd15885932961fcd5",
+            "zenodo_checksum": "md5:6b5d3f66a053134fd15885932961fcd5"
+          },
+          "wang26__signals.parquet": {
+            "size": 3694703,
+            "sha256": "88c0badb1a1cf1f1ed8f4565611666e1026e87aba53c2b35496b22b0a2c7da12",
+            "md5": "4d56dcff798123296e759d97f25e39cd",
+            "zenodo_checksum": "md5:4d56dcff798123296e759d97f25e39cd"
+          },
+          "wang26__sources.parquet": {
+            "size": 13223,
+            "sha256": "f1729f01c6738397466cf8a6945a0d89e5ae5794ef756ee016408a906e507d65",
+            "md5": "df011405c0ef03c81ccf3fd1208b639d",
+            "zenodo_checksum": "md5:df011405c0ef03c81ccf3fd1208b639d"
+          },
+          "wang26__subjects.parquet": {
+            "size": 2823,
+            "sha256": "7b846edf1ed31cc9636b23411802b61cd187939790b97a479cb2e9f3ed727d13",
+            "md5": "747ac1bd9d05618b494dc63f5038905f",
+            "zenodo_checksum": "md5:747ac1bd9d05618b494dc63f5038905f"
+          },
+          "wang26__trials.parquet": {
+            "size": 11980,
+            "sha256": "ad7df039820ef1bffe1f1f9d60934721ed1b54adaec0816fd6a6dccb57903539",
+            "md5": "56a73eee427f4cdec858a5e30de9bdaf",
+            "zenodo_checksum": "md5:56a73eee427f4cdec858a5e30de9bdaf"
+          }
+        },
+        "updated_utc": "2026-12-08T18:39:56+00:00",
+        "publication_date": "2026-12-07",
+        "fingerprint_version": 2
+      }
+    }
+  }
+}

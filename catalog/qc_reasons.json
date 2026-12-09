@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-07",
+  "description": "Enumerated canonical registry of machine-readable qc_reasons tags across all 26 ihds_balance integrated releases (H-2'). Every tag emitted in any trials.qc_reasons or event-level qc_reasons column must be registered here.",
+  "tags": {
+    "amp_gt_90": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade amplitude > 90 deg (physically implausible vs ~21 deg stimulus; lions16 eye_tracking)."
+    },
+    "balance_unpaired": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "No paired balance-board recording for this session (jensenius26)."
+    },
+    "balance_unusable": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Paired balance-board recording failed clock/load usability checks (jensenius26)."
+    },
+    "com_clock_shifted_upstream": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Upstream deleted leading/interior CoM frames and renumbered com.time from 0.01 s, shifting CoM relative to COP by >= 0.10 s (mangalam25)."
+    },
+    "cop_ap_sign_inverted": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "AP COP axis polarity is inverted relative to cohort convention (aprigio21 S0037)."
+    },
+    "demographic_key_mismatch": {
+      "scope": "metadata",
+      "severity": "caution",
+      "description": "Upstream marker-to-questionnaire key mismatch verified by |head_height - 10*height| > 25 mm; sex/age/height nulled (oslo_standstill26 nm2012 groups B, C, D, E, G, H)."
+    },
+    "demographics_unmatched": {
+      "scope": "metadata",
+      "severity": "caution",
+      "description": "Recording not matched to upstream participant demographics table (oslo_standstill26)."
+    },
+    "duplicate_force_array": {
+      "scope": "modality",
+      "severity": "caution_or_exclude",
+      "description": "Upstream force-plate array is a duplicate across trials (hagio19 S01_QSt_T02/T03 and S02_QSt_T01/T02/T03; S02_QSt_T01 is the retained representative while redundant copies are excluded)."
+    },
+    "duplicate_kinematics": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Upstream kinematic marker/angle trajectory is duplicated across two trials (santos17 PDS41 pairs; GRF/COP intact)."
+    },
+    "duplicate_trial": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Upstream trial signal file is byte/value-identical to another trial (santos16 BDS00973/BDS00974)."
+    },
+    "emg_ch1_railed": {
+      "scope": "channel",
+      "severity": "exclude_channel",
+      "description": "EMG channel 1 railed/offset (|mean| > 10*SD; aprigio21)."
+    },
+    "emg_trailing_zero_fill": {
+      "scope": "channel",
+      "severity": "caution",
+      "description": "Trailing upstream zero-filled EMG samples decoded to NULL (leeuwis26)."
+    },
+    "excluded_filter_34": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Excluded by upstream paper filter_34_who_moves_to_music (jensenius26)."
+    },
+    "excluded_filter_35": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Excluded by upstream paper filter_35_headphones_or_speakers (jensenius26)."
+    },
+    "excluded_upstream_analysis": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Marked included_in_analysis=0 by upstream authors (oslo_standstill26)."
+    },
+    "faller_label_mismatch": {
+      "scope": "metadata",
+      "severity": "caution",
+      "description": "Folder Faller/NonFaller label disagrees with source header faller flag (audiffren16; COP intact)."
+    },
+    "filter_edge_transient": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Start-of-trial filter/step edge transient present; clip to qc_window_start_s..qc_window_end_s (aprigio21)."
+    },
+    "final_step_4ms_anomaly": {
+      "scope": "trial",
+      "severity": "caution",
+      "description": "Single 4 ms step on final sample at 1,000 Hz (streepey21 S18_ECL1)."
+    },
+    "foot_swap_step_off": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Mid-trial Kinect left/right ankle swap or step-off > 0.10 m 1s CoM shift (maudsleybarton23 SPPB703)."
+    },
+    "force_kinematics_mismatch": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "Anomalous subject/condition force-kinematics alignment cohort in hagio19 (HAG-1: all S01 trials plus S02_QSt_T02/T03)."
+    },
+    "grf_axis_permuted": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Vertical load appears on horizontal GRF axis (mangalam25 p10_WBNT_01)."
+    },
+    "grf_partial_unload": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Force plate unloaded for part of the trial (mangalam25)."
+    },
+    "loaded_tare_offset_and_single_frame_spike": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "Loaded-tare GRF offset and single-frame +797 N spike (wang20 Subj03_0001)."
+    },
+    "marker_labels_swapped": {
+      "scope": "modality",
+      "severity": "caution_or_exclude",
+      "description": "Left/right bilateral upper-limb or acromion optical marker labels are exchanged relative to body geometry (wang20 Subj06_0001/Subj07_0001; copeland26 13_MNTRL_V2)."
+    },
+    "marker_occlusion": {
+      "scope": "channel",
+      "severity": "caution",
+      "description": "One or more optical markers occluded during trial (leeuwis26)."
+    },
+    "marker_quality_leading_and_trailing_dropout": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Leading and trailing optical marker dropouts (oslo_standstill26)."
+    },
+    "marker_quality_leading_dropout": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Leading optical marker dropout (oslo_standstill26)."
+    },
+    "marker_quality_long_interior_dropout": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "Long interior optical marker dropout (oslo_standstill26)."
+    },
+    "marker_quality_trailing_dropout": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Trailing optical marker dropout (oslo_standstill26)."
+    },
+    "mean_vel_gt_1000": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade mean velocity > 1,000 deg/s (lions16 eye_tracking)."
+    },
+    "marker_sternum_below_xiphoid": {
+      "scope": "modality",
+      "severity": "caution",
+      "description": "Sternum marker sits below xiphoid process marker in vertical axis (wang20)."
+    },
+    "missing_accelerometer": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "No accelerometer recording for this session (jensenius26)."
+    },
+    "missing_angle_channels": {
+      "scope": "channel",
+      "severity": "caution",
+      "description": "One or more whole-trial joint-angle channels absent (santos17)."
+    },
+    "missing_cog": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Whole-body CoG channel absent in markers table (santos17; GRF/COP intact)."
+    },
+    "missing_com": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "CoM trajectory absent for this trial (engel25; WBB COP intact)."
+    },
+    "missing_forceplate": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Force-plate CSV absent for this capture (copeland26 35_MNTRL_V4)."
+    },
+    "missing_joint_angles": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Joint-angle file absent upstream (mangalam25 p44_WBWT_02)."
+    },
+    "missing_marker_channels": {
+      "scope": "channel",
+      "severity": "caution",
+      "description": "One or more whole-trial marker channels absent (santos17)."
+    },
+    "missing_pointer_path": {
+      "scope": "modality",
+      "severity": "exclude_modality",
+      "description": "Pointer-path file absent upstream (mangalam25 p02_NBWT_02)."
+    },
+    "negative_z3_all_samples": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "Kistler z3 transducer voltage negative across all samples (kerkman18 FP_S2C1T1)."
+    },
+    "nm2012_pilot_group_p": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Pilot group P from NM2012 competition (oslo_standstill26)."
+    },
+    "no_attempts": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Capture contains zero labeled one-legged-stand attempts (copeland26 45_TRLGL_V2)."
+    },
+    "no_eye_events": {
+      "scope": "modality",
+      "severity": "caution",
+      "description": "Zero linked eye-tracking saccade events for this trial (lions16; COP intact)."
+    },
+    "non_uniform_arrival_timestamps": {
+      "scope": "clock",
+      "severity": "caution",
+      "description": "Bursty serial arrival timestamps with zero-dt pairs; velocity/spectral metrics invalid (wang26)."
+    },
+    "non_zero_start_sec": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Upstream start_end.csv specifies non-zero window start (maudsleybarton23 SPPB60)."
+    },
+    "peak_below_mean": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade |max_velocity| < |mean_velocity| (lions16 eye_tracking)."
+    },
+    "peak_vel_gt_1000": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade peak velocity > 1,000 deg/s (lions16 eye_tracking)."
+    },
+    "peak_vel_gt_10000": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade peak velocity > 10,000 deg/s (lions16 eye_tracking)."
+    },
+    "peak_vel_gt_2000": {
+      "scope": "event",
+      "severity": "exclude_event",
+      "description": "Saccade peak velocity > 2,000 deg/s (lions16 eye_tracking)."
+    },
+    "phase_boundary_transition": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Upstream slicing cut near heel-rise transition; stationary within trimmed qc_window (aprigio21)."
+    },
+    "segment_label_conflict": {
+      "scope": "metadata",
+      "severity": "caution",
+      "description": "Conflicting upstream stimulus segment label (jensenius26)."
+    },
+    "short_com": {
+      "scope": "modality",
+      "severity": "caution",
+      "description": "CoM series shorter than nominal 30,000 frames (mangalam25)."
+    },
+    "short_cop": {
+      "scope": "modality",
+      "severity": "caution",
+      "description": "COP series shorter than nominal 300,000 samples (mangalam25)."
+    },
+    "short_duration_lt_20s": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Trial duration shorter than 20 s harmonization threshold (bargiotas21)."
+    },
+    "short_early_stop": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Trial stopped early before 30 s protocol duration (boari21 PDPDS11_on_us ec_1/2)."
+    },
+    "short_grf": {
+      "scope": "modality",
+      "severity": "caution",
+      "description": "GRF series shorter than nominal 300,000 samples (mangalam25)."
+    },
+    "short_truncated_1471": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Trial truncated at 1,471 samples / 1.47 s (streepey21 S07_WL1)."
+    },
+    "shorter_than_declared_window": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Recording shorter than upstream start_end.csv declared 20 s window (maudsleybarton23)."
+    },
+    "task_ended_early": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Visual search trial ended early when target was found (10 trials: 6 stable, 4 mobile excluded in Lions et al. 2016 Table 1)."
+    },
+    "undocumented_cohort_no_emg": {
+      "scope": "trial",
+      "severity": "exclude_primary",
+      "description": "Undocumented Pilot/Unlabeled stabilometer-only trial lacking paired EMG (oreilly25)."
+    },
+    "usable_span_offset_unknown": {
+      "scope": "window",
+      "severity": "caution",
+      "description": "Upstream usable-span window clock offset relative to file start is unknown (jensenius26, oslo_standstill26)."
+    },
+    "voltage_offset_anomaly": {
+      "scope": "modality",
+      "severity": "exclude_primary",
+      "description": "Vertical transducer voltage-sum drop > 5% below subject median (kerkman18 KER-2)."
+    }
+  }
+}

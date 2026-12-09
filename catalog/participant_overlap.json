@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "description": "Cross-dataset participant and trial overlap registry for ihds_balance. Pooled analyses and cross-validation splits MUST deduplicate confirmed overlaps and document unassessed same-lab cohort pairs.",
+  "updated": "2026-12-06",
+  "confirmed_overlaps": [
+    {
+      "pair_id": "audiffren16_bargiotas21",
+      "datasets": [
+        "audiffren16",
+        "bargiotas21"
+      ],
+      "verification_method": "Exact canonical signal_sha256 match over rounded/verbatim COP (x, y) trajectories in trials.parquet",
+      "n_subjects": 9,
+      "n_trials": 18,
+      "pooling_rule": "Do not pool both datasets without dropping one copy of these 9 overlapping subjects (18 trials). See individual dataset metadata for cohort details.",
+      "subject_pairs": [
+        {
+          "audiffren16_subject": "faller_00",
+          "bargiotas21_subject": "faller_09",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_00_closed",
+              "bargiotas21_trial": "faller_09_closed",
+              "signal_sha256": "e4d49ad8c016c504cd08b654032c2222a3a82a480e4c6344e271863cac8ba4d1"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_00_open",
+              "bargiotas21_trial": "faller_09_open",
+              "signal_sha256": "56711fde95b60acf9fb6c7a73db2213fa3500ad6d2429ca1731f84883d39bb9b"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_05",
+          "bargiotas21_subject": "faller_08",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_05_closed",
+              "bargiotas21_trial": "faller_08_closed",
+              "signal_sha256": "81d2a56c48d1deee46f259910d3956f98091e7ea4da1b000693884df4dd746bf"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_05_open",
+              "bargiotas21_trial": "faller_08_open",
+              "signal_sha256": "255d50136baaaed344f8475f802bb336a6c881062de0ac7415594a365fbd014f"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_07",
+          "bargiotas21_subject": "faller_07",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_07_closed",
+              "bargiotas21_trial": "faller_07_closed",
+              "signal_sha256": "371f023a19ca3492258fd65ef9c8e4fc407ddb9e0097234990e53cfbf7cf9cac"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_07_open",
+              "bargiotas21_trial": "faller_07_open",
+              "signal_sha256": "ec064b3ad6aad10ad76664b1f3702432b022f796e53e602f16550b519358b3fb"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_10",
+          "bargiotas21_subject": "faller_06",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_10_closed",
+              "bargiotas21_trial": "faller_06_closed",
+              "signal_sha256": "9cc86d4e715e8b94822d94f0c4824e667838e5d2359d8da29b3817eec1144ae0"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_10_open",
+              "bargiotas21_trial": "faller_06_open",
+              "signal_sha256": "e5e41653639f1df7e6ff55171f96208dcc487f1fedebe483c5f4c29e6ca3640b"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_11",
+          "bargiotas21_subject": "faller_05",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_11_closed",
+              "bargiotas21_trial": "faller_05_closed",
+              "signal_sha256": "5ca9963540f7409ac86558a864a0312928371f5f54c0447edb925f9d87651e75"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_11_open",
+              "bargiotas21_trial": "faller_05_open",
+              "signal_sha256": "37515c00fc2d1ee08c4ddb9b6483549431c435c83a9e349032e4c17884441e79"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_14",
+          "bargiotas21_subject": "faller_04",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_14_closed",
+              "bargiotas21_trial": "faller_04_closed",
+              "signal_sha256": "05784294a749073b154406c47bfc6825427b6461f95ce9e1b66d86eed7a18937"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_14_open",
+              "bargiotas21_trial": "faller_04_open",
+              "signal_sha256": "02e138fdebc5e65feb59dc1583a3b9dbc5f39cae1962d035b3f0a0a1b6bb96fc"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_15",
+          "bargiotas21_subject": "faller_03",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_15_closed",
+              "bargiotas21_trial": "faller_03_closed",
+              "signal_sha256": "3669f206242fd21bfea41dcd1d5150957596ea599c3902c6d72f709b2ec67802"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_15_open",
+              "bargiotas21_trial": "faller_03_open",
+              "signal_sha256": "ac4ed8d299b9fd816a898541bc07eb9add2cf3910205b3dc06e8c6567996dec6"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_16",
+          "bargiotas21_subject": "faller_02",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_16_closed",
+              "bargiotas21_trial": "faller_02_closed",
+              "signal_sha256": "b74463bc75f4b8b4da2f608e4d5c9bf9979ae14e4dbd291f1736202e92192959"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_16_open",
+              "bargiotas21_trial": "faller_02_open",
+              "signal_sha256": "dbbf806bd550ba4d32acd84e1bd2d2c20650e7c1957c9d37a3c5b8f6dca7592a"
+            }
+          ]
+        },
+        {
+          "audiffren16_subject": "faller_20",
+          "bargiotas21_subject": "faller_00",
+          "trials": [
+            {
+              "vision": "closed",
+              "audiffren16_trial": "faller_20_closed",
+              "bargiotas21_trial": "faller_00_closed",
+              "signal_sha256": "93d3c70d306536fa271a8b0a136d137f4610aa1e621b061c967ce90ef97feb8a"
+            },
+            {
+              "vision": "open",
+              "audiffren16_trial": "faller_20_open",
+              "bargiotas21_trial": "faller_00_open",
+              "signal_sha256": "d04d24f794dfa52dad265ce5293dabffaa4eb3a19904d23f41f6fa73e40878fc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unassessed_pairs": [
+    {
+      "pair_id": "jensenius26_oslo_standstill26",
+      "datasets": [
+        "jensenius26",
+        "oslo_standstill26"
+      ],
+      "status": "unassessed_no_linking_key",
+      "notes": "Same lab (fourMs/RITMO, University of Oslo). HpSp (jensenius26, recorded April-May 2018) explicitly excluded anyone with prior Championship of Standstill participation, so no overlap is expected with nm2012-nm2018; overlap with later editions (nm2019, ec2022, nm2024) is possible and unlinked due to anonymous per-edition IDs."
+    },
+    {
+      "pair_id": "oslo_standstill26_within_dataset_editions",
+      "datasets": [
+        "oslo_standstill26"
+      ],
+      "status": "unassessed_no_linking_key",
+      "notes": "Repeat competitors across the seven Championship editions (nm2012, nm2015, nm2017, nm2018, nm2019, ec2022, nm2024) cannot be linked because participant identifiers are assigned anonymously per edition. Also note nm2012 and nm2015 are updated versions of earlier PhysioNet deposits (10.13026/4h9d-gf10 and 10.13026/dfv0-sb95)."
+    },
+    {
+      "pair_id": "bmclab_cohorts",
+      "datasets": [
+        "santos16",
+        "santos17",
+        "fukuchi26",
+        "boari21"
+      ],
+      "status": "unassessed_no_linking_key",
+      "notes": "All four datasets originate from BMClab (UFABC, Sao Bernardo do Campo, Brazil). Public releases use independent anonymized subject IDs without cross-study linking keys; potential repeat volunteers across healthy-adult cohorts (santos16, santos17, fukuchi26) or PD cohort (boari21) cannot be ruled out from metadata alone."
+    }
+  ]
+}

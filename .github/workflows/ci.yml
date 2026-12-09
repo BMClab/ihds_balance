@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+      - name: Install dev dependencies and run ruff check
+        run: |
+          uv sync --python 3.12 --locked
+          uv run --python 3.12 ruff check src tests scripts notebooks examples benchmarks
+
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: ubuntu-latest
+            python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+      - name: Install base dependencies (without optional [plot])
+        run: uv sync --python ${{ matrix.python-version }} --locked
+      - name: Run base test suite (verifies optional matplotlib isolation & synthetic E2E fixtures)
+        run: uv run --python ${{ matrix.python-version }} pytest -q -rs
+      - name: Install optional [plot] extra and run plotting + full example smoke tests
+        shell: bash
+        run: |
+          uv sync --python ${{ matrix.python-version }} --extra plot --locked
+          MPLBACKEND=Agg uv run --python ${{ matrix.python-version }} pytest -q -rs tests/test_plotting.py tests/test_ci_fixture_e2e.py
+      - name: Validate all marimo notebooks (examples and integrations)
+        if: matrix.os == 'ubuntu-latest'
+        run: uv run --python ${{ matrix.python-version }} marimo check examples/*.py notebooks/*_integration.py
+      - name: Build wheel and smoke-test isolated install outside checkout
+        shell: bash
+        run: |
+          rm -rf "$RUNNER_TEMP/wheel-dist" "$RUNNER_TEMP/wheel-venv"
+          uv build --wheel --out-dir "$RUNNER_TEMP/wheel-dist"
+          uv venv --python ${{ matrix.python-version }} "$RUNNER_TEMP/wheel-venv"
+          if [ -x "$RUNNER_TEMP/wheel-venv/Scripts/python.exe" ]; then
+            VENV_PY="$RUNNER_TEMP/wheel-venv/Scripts/python.exe"
+            VENV_CLI="$RUNNER_TEMP/wheel-venv/Scripts/ihds-balance.exe"
+          else
+            VENV_PY="$RUNNER_TEMP/wheel-venv/bin/python"
+            VENV_CLI="$RUNNER_TEMP/wheel-venv/bin/ihds-balance"
+          fi
+          uv pip install --python "$VENV_PY" "$RUNNER_TEMP/wheel-dist"/*.whl
+          (
+            cd "$RUNNER_TEMP"
+            "$VENV_CLI" --help >/dev/null
+            "$VENV_PY" -I -c "
+          import sys, ihds_balance as i
+          assert 'matplotlib' not in sys.modules
+          assert i.list_datasets().height == 26
+          assert i.list_datasets(harmonized_only=True).height == 17
+          assert '10.5281/zenodo.25021565' in i.cite('santos16')
+          assert 'ihds_balance_harmonized' in i.export_bibtex(['santos16'])
+          assert i.dataset_confidence_table(data=None).height == 17
+          print('Isolated wheel smoke test PASSED')
+          "
+          )
+
+  lowest-direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+      - name: Verify declared minimum direct dependency floors (TK-10 / P-5 / Audit #13 / E-4)
+        run: |
+          uv sync --python 3.12 --resolution lowest-direct --no-group notebook
+          uv run --no-sync --python 3.12 python -c "
+          import re, tomllib, importlib.metadata as md
+          pyproj = tomllib.loads(open('pyproject.toml', 'rb').read().decode('utf-8'))
+          for dep in pyproj['project']['dependencies']:
+              m = re.match(r'^([A-Za-z0-9_-]+)(?:\[[^\]]+\])?>=([0-9.]+)', dep.strip())
+              assert m, f'Unparsed dependency spec: {dep}'
+              pkg, floor = m.group(1), m.group(2)
+              got = md.version(pkg)
+              print(f'  {pkg}: floor={floor} resolved={got}')
+              if pkg == 'numpy':
+                  assert got.startswith('.'.join(floor.split('.')[:2]) + '.'), f'Expected {pkg} {floor}x, got {got}'
+              else:
+                  assert got == floor, f'Expected {pkg} {floor}, got {got}'
+          "
+          uv run --no-sync --python 3.12 pytest -q -rs -m "not slow"

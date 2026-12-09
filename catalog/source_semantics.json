@@ -1,0 +1,1923 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-07",
+  "description": "Immutable source-fact coordinate frames, force polarity, time-base, upstream filter, and derivation parameters for all 26 ihds_balance integrated releases (H-1', H-3', H-6', H-7). Auto-merged into integrated metadata.json by write_manifest(). Interpretive harmonization mappings live separately in catalog/harmonization_map.json.",
+  "datasets": {
+    "priplata03": {
+      "frames": {
+        "vicon_shoulder": {
+          "description": "Vicon optical marker frame on right shoulder (paper states height-normalized displacement; empirical amplitudes ~10-20 suggest unnormalized mm-scale; origin and polarity undocumented upstream)",
+          "origin": "undocumented",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "unverified",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "vicon_shoulder"
+        }
+      },
+      "columns": {
+        "signals": {
+          "shoulder_ml": {
+            "frame": "vicon_shoulder",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified"
+          },
+          "shoulder_ap": {
+            "frame": "vicon_shoulder",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "audiffren16": {
+      "frames": {
+        "wbb_cop": {
+          "description": "Wii Balance Board 2D COP frame (source X=ML, Y=AP; positive directions undocumented upstream)",
+          "origin": "board_center",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "unverified",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "swarii_resampled",
+            "cutoff_hz": null,
+            "notes": "SWARII resampled to 25 Hz upstream"
+          },
+          "frame": "wbb_cop"
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_ml": {
+            "frame": "wbb_cop",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ap": {
+            "frame": "wbb_cop",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "funato16": {
+      "frames": {
+        "force_plate_1d": {
+          "description": "Tec Gihan TF-4060-A 1D sagittal AP COP axis (sign polarity and rotating-platform axis offset undocumented upstream)",
+          "origin": "plate_center",
+          "handedness": "not_applicable",
+          "axis_directions": {
+            "ap": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "force_plate_1d"
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_ap": {
+            "frame": "force_plate_1d",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "laboissiere16": {
+      "frames": {
+        "force_plate_2d": {
+          "description": "Force platform 2D COP frame (CoP.AP, CoP.ML; positive directions undocumented upstream)",
+          "origin": "plate_center",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "unverified",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 2,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "force_plate_2d"
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_ap": {
+            "frame": "force_plate_2d",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ml": {
+            "frame": "force_plate_2d",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "lions16": {
+      "frames": {
+        "framiral_plate": {
+          "description": "Framiral Multitest Equilibre force platform (X=ML, Y=AP; positive directions undocumented upstream)",
+          "origin": "plate_center",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "framiral_plate"
+        },
+        "inclination": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "framiral_plate"
+        },
+        "eye_tracking": {
+          "time_base": "event",
+          "upstream_filter": {
+            "applied": false
+          }
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_x": {
+            "frame": "framiral_plate",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "cop_y": {
+            "frame": "framiral_plate",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        },
+        "inclination": {
+          "inclination_x": {
+            "frame": "framiral_plate",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "inclination_y": {
+            "frame": "framiral_plate",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "santos16": {
+      "frames": {
+        "amti_plate": {
+          "description": "AMTI Optima force platform right-handed frame (+X anterior, +Y right, +Z down); forces/moments are action applied onto the plate",
+          "origin": "plate_center",
+          "handedness": "right_handed",
+          "force_polarity": "on_plate",
+          "axis_directions": {
+            "x": "anterior",
+            "y": "right",
+            "z": "down"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "amti_plate",
+          "force_polarity": "on_plate"
+        }
+      },
+      "columns": {
+        "signals": {
+          "fx": {
+            "frame": "amti_plate",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_plate"
+          },
+          "fy": {
+            "frame": "amti_plate",
+            "source_axis": "y",
+            "source_positive_direction": "right",
+            "force_polarity": "on_plate"
+          },
+          "fz": {
+            "frame": "amti_plate",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "mx": {
+            "frame": "amti_plate",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_plate"
+          },
+          "my": {
+            "frame": "amti_plate",
+            "source_axis": "y",
+            "source_positive_direction": "right",
+            "force_polarity": "on_plate"
+          },
+          "mz": {
+            "frame": "amti_plate",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "cop_x": {
+            "frame": "amti_plate",
+            "source_axis": "x",
+            "source_positive_direction": "anterior"
+          },
+          "cop_y": {
+            "frame": "amti_plate",
+            "source_axis": "y",
+            "source_positive_direction": "right"
+          }
+        }
+      }
+    },
+    "santos17": {
+      "frames": {
+        "isb_lab": {
+          "description": "ISB laboratory right-handed frame (Wu & Cavanagh 1995: +X anterior, +Y up, +Z right); GRF is reaction force applied to participant",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "force_polarity": "on_participant",
+          "axis_directions": {
+            "x": "anterior",
+            "y": "up",
+            "z": "right"
+          }
+        }
+      },
+      "resources": {
+        "grf": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "isb_lab",
+          "force_polarity": "on_participant"
+        },
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "isb_lab"
+        },
+        "static_markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "isb_lab"
+        },
+        "angles": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "isb_lab"
+        }
+      },
+      "columns": {
+        "grf": {
+          "r_grf_x": {
+            "frame": "isb_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_participant"
+          },
+          "r_grf_y": {
+            "frame": "isb_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "r_grf_z": {
+            "frame": "isb_lab",
+            "source_axis": "z",
+            "source_positive_direction": "right",
+            "force_polarity": "on_participant"
+          },
+          "l_grf_x": {
+            "frame": "isb_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_participant"
+          },
+          "l_grf_y": {
+            "frame": "isb_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "l_grf_z": {
+            "frame": "isb_lab",
+            "source_axis": "z",
+            "source_positive_direction": "right",
+            "force_polarity": "on_participant"
+          },
+          "cop_net_x": {
+            "frame": "isb_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior"
+          },
+          "cop_net_y": {
+            "frame": "isb_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up"
+          },
+          "cop_net_z": {
+            "frame": "isb_lab",
+            "source_axis": "z",
+            "source_positive_direction": "right"
+          }
+        },
+        "markers": {
+          "cog_x": {
+            "frame": "isb_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior"
+          },
+          "cog_y": {
+            "frame": "isb_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up"
+          },
+          "cog_z": {
+            "frame": "isb_lab",
+            "source_axis": "z",
+            "source_positive_direction": "right"
+          }
+        }
+      }
+    },
+    "kerkman18": {
+      "frames": {
+        "kistler_transducer": {
+          "description": "Uncalibrated Kistler 9281B 8-channel raw transducer voltages (V); horizontal polarity uncalibrated",
+          "origin": "plate_center",
+          "handedness": "undocumented",
+          "force_polarity": "uncalibrated",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "kistler_transducer"
+        }
+      },
+      "columns": {
+        "signals": {
+          "x1": {
+            "frame": "kistler_transducer",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "x2": {
+            "frame": "kistler_transducer",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "y1": {
+            "frame": "kistler_transducer",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          },
+          "y2": {
+            "frame": "kistler_transducer",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          },
+          "z1": {
+            "frame": "kistler_transducer",
+            "source_axis": "z",
+            "source_positive_direction": "unverified"
+          },
+          "z2": {
+            "frame": "kistler_transducer",
+            "source_axis": "z",
+            "source_positive_direction": "unverified"
+          },
+          "z3": {
+            "frame": "kistler_transducer",
+            "source_axis": "z",
+            "source_positive_direction": "unverified"
+          },
+          "z4": {
+            "frame": "kistler_transducer",
+            "source_axis": "z",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "hagio19": {
+      "frames": {
+        "kistler_9281b": {
+          "description": "Kistler Type 9281B 8-channel force plate right-handed local frame (+X AP, +Y ML right, +Z downward into plate; action forces applied onto the plate so sum(fz1..fz4) > 0 downward; empirically confirmed via 0.5-3 Hz bandpass corr(fx, cx)=+0.958 and corr(fy, cy)=+0.936)",
+          "origin": "plate_center",
+          "handedness": "right_handed",
+          "force_polarity": "on_plate",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "down"
+          }
+        },
+        "sagittal_2d": {
+          "description": "2D sagittal optical kinematics (clockwise-positive joint angles per Hagio et al. 2018 Fig 1B)",
+          "origin": "undocumented",
+          "handedness": "not_applicable"
+        }
+      },
+      "derivation_params": {
+        "cop_kistler_9281b_nominal": {
+          "a_mm": 120.0,
+          "b_mm": 200.0,
+          "az0_mm": -63.0,
+          "calibration_status": "nominal_manufacturer_manual_unverified_individually",
+          "reference": "Kistler Type 9281B installation manual section 7.1.2",
+          "formula_cx": "(a*(fz1 + fz4 - fz2 - fz3) + az0*(fx12 + fx34)) / (fz1 + fz2 + fz3 + fz4)",
+          "formula_cy": "(b*(fz1 + fz2 - fz3 - fz4) + az0*(fy14 + fy23)) / (fz1 + fz2 + fz3 + fz4)"
+        }
+      },
+      "resources": {
+        "force": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "kistler_9281b",
+          "force_polarity": "on_plate"
+        },
+        "angles": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "sagittal_2d"
+        },
+        "breathing": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "sagittal_2d"
+        }
+      },
+      "columns": {
+        "force": {
+          "fx12": {
+            "frame": "kistler_9281b",
+            "source_axis": "x",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_plate"
+          },
+          "fx34": {
+            "frame": "kistler_9281b",
+            "source_axis": "x",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_plate"
+          },
+          "fy14": {
+            "frame": "kistler_9281b",
+            "source_axis": "y",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_plate"
+          },
+          "fy23": {
+            "frame": "kistler_9281b",
+            "source_axis": "y",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_plate"
+          },
+          "fz1": {
+            "frame": "kistler_9281b",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "fz2": {
+            "frame": "kistler_9281b",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "fz3": {
+            "frame": "kistler_9281b",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "fz4": {
+            "frame": "kistler_9281b",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          }
+        }
+      }
+    },
+    "wang20": {
+      "frames": {
+        "motek_lab": {
+          "description": "Motek V-Gait / D-Flow right-handed laboratory frame (+X posterior, +Y up, +Z left; subject faces -X); forces are reaction forces applied to participant",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "force_polarity": "on_participant",
+          "axis_directions": {
+            "x": "posterior",
+            "y": "up",
+            "z": "left"
+          }
+        },
+        "sagittal_inverse_dynamics": {
+          "description": "2D sagittal-plane inverse-dynamics joint model (hip, knee, ankle)",
+          "origin": "joint_centers",
+          "handedness": "not_applicable",
+          "axis_directions": {
+            "x": "anterior",
+            "y": "up"
+          }
+        }
+      },
+      "derivation_params": {
+        "cop_from_grf_moments": {
+          "formula_cop_x_m": "fp1_mom_z / fp1_for_y",
+          "formula_cop_z_m": "-fp1_mom_x / fp1_for_y",
+          "reference_plane": "plate_surface_y_eq_0_assumed",
+          "unaffected_by_w20_1": true,
+          "w20_3_ml_shear_offset_note": "fp1_for_z carries a steady -12 to -18 N ML offset (median -15.8 N, ~2-3% BW) across all 11 valid trials; demean before horizontal GRF analysis."
+        }
+      },
+      "resources": {
+        "grf": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false,
+            "cutoff_hz": null,
+            "zero_phase": null,
+            "note": "Quiet-standing trials (Q1/Q2) pass Mocap force channels unchanged except fp1_mom_y reconstructed via RegainYm.m (W20-1)."
+          },
+          "frame": "motek_lab",
+          "force_polarity": "on_participant"
+        },
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "motek_lab"
+        },
+        "motion": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "cutoff_hz": 16.0,
+            "order": 2,
+            "zero_phase": true,
+            "filter_type": "butterworth_leg2d",
+            "note": "16 Hz low-pass filter applied inside leg2d.m (options.freq = 16)."
+          },
+          "frame": "sagittal_inverse_dynamics"
+        },
+        "marker_quality": {
+          "time_base": "summary"
+        }
+      },
+      "columns": {
+        "grf": {
+          "fp1_for_x": {
+            "frame": "motek_lab",
+            "source_axis": "x",
+            "source_positive_direction": "posterior",
+            "force_polarity": "on_participant"
+          },
+          "fp1_for_y": {
+            "frame": "motek_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "fp1_for_z": {
+            "frame": "motek_lab",
+            "source_axis": "z",
+            "source_positive_direction": "left",
+            "force_polarity": "on_participant"
+          },
+          "fp1_mom_x": {
+            "frame": "motek_lab",
+            "source_axis": "x",
+            "source_positive_direction": "posterior",
+            "force_polarity": "on_participant"
+          },
+          "fp1_mom_y": {
+            "frame": "motek_lab",
+            "source_axis": "y",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "fp1_mom_z": {
+            "frame": "motek_lab",
+            "source_axis": "z",
+            "source_positive_direction": "left",
+            "force_polarity": "on_participant"
+          }
+        }
+      }
+    },
+    "aprigio21": {
+      "frames": {
+        "force_plate_2d": {
+          "description": "Force-plate 2D COP frame (cop_ap +anterior verified by heel-rise shift on 40/41 subjects, inverted in S0037; cop_ml polarity unverified)",
+          "origin": "plate_center",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "anterior",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "cop": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "lowpass",
+            "cutoff_hz": null,
+            "notes": "Low-pass filtered upstream (cutoff undocumented; PSD falls to quantization floor >100 Hz)"
+          },
+          "frame": "force_plate_2d"
+        },
+        "emg": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          }
+        }
+      },
+      "columns": {
+        "cop": {
+          "cop_ml": {
+            "frame": "force_plate_2d",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ap": {
+            "frame": "force_plate_2d",
+            "source_axis": "ap",
+            "source_positive_direction": "anterior"
+          }
+        }
+      }
+    },
+    "bargiotas21": {
+      "frames": {
+        "wbb_cop": {
+          "description": "Wii Balance Board 2D COP frame (source X=ML, Y=AP; positive directions undocumented upstream)",
+          "origin": "board_center",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "unverified",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "swarii_resampled",
+            "cutoff_hz": null,
+            "notes": "SWARII resampled to 25 Hz upstream"
+          },
+          "frame": "wbb_cop"
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_ml": {
+            "frame": "wbb_cop",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ap": {
+            "frame": "wbb_cop",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "boari21": {
+      "frames": {
+        "cortex_lab": {
+          "description": "Motion-capture laboratory frame (AMTI OPT4006001000 via Cortex 7.0; grf_v +up reaction on participant; cop_ap/cop_ml mean-removed per trial upstream; horizontal polarity unverified)",
+          "origin": "mean_removed_cop_lab_grf",
+          "handedness": "right_handed",
+          "force_polarity": "on_participant",
+          "axis_directions": {
+            "ap": "unverified",
+            "ml": "unverified",
+            "v": "up"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth",
+            "order": 4,
+            "cutoff_hz": 10.0,
+            "zero_phase": true
+          },
+          "frame": "cortex_lab",
+          "force_polarity": "on_participant",
+          "horizontal_grf_caveat": "BOA-4: grf_ap/grf_ml swapped relative to cop_ap/cop_ml on S01..S19 (bp_corr ~ -0.95) vs S20..S32; grf_v and COP are consistent across all 32 subjects."
+        }
+      },
+      "columns": {
+        "signals": {
+          "grf_ml": {
+            "frame": "cortex_lab",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "grf_ap": {
+            "frame": "cortex_lab",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "grf_v": {
+            "frame": "cortex_lab",
+            "source_axis": "v",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "m_ml": {
+            "frame": "cortex_lab",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "m_ap": {
+            "frame": "cortex_lab",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "m_v": {
+            "frame": "cortex_lab",
+            "source_axis": "v",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "cop_ml": {
+            "frame": "cortex_lab",
+            "source_axis": "ml",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ap": {
+            "frame": "cortex_lab",
+            "source_axis": "ap",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "streepey21": {
+      "frames": {
+        "bertec_plate": {
+          "description": "Bertec balance plate frame (X=ML, Y=AP, +Z up; Fz positive upward reaction force on participant; horizontal signs undocumented upstream)",
+          "origin": "plate_center",
+          "handedness": "right_handed",
+          "force_polarity": "on_participant",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "up"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "bertec_plate",
+          "force_polarity": "on_participant"
+        }
+      },
+      "columns": {
+        "signals": {
+          "fz": {
+            "frame": "bertec_plate",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "mx": {
+            "frame": "bertec_plate",
+            "source_axis": "x",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "my": {
+            "frame": "bertec_plate",
+            "source_axis": "y",
+            "source_positive_direction": "unverified",
+            "force_polarity": "on_participant"
+          },
+          "cop_x": {
+            "frame": "bertec_plate",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "cop_y": {
+            "frame": "bertec_plate",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "maudsleybarton23": {
+      "frames": {
+        "kinect_v2_camera": {
+          "description": "Microsoft Kinect v2 camera right-handed frame translated relative to dropped reference SpineBase (+X right, +Y up, +Z posterior)",
+          "origin": "dropped_reference_spine_base",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "ap": "posterior",
+            "ml": "right",
+            "si": "up"
+          }
+        }
+      },
+      "resources": {
+        "com": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "kinect_v2_camera"
+        },
+        "kinect": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "kinect_v2_camera"
+        }
+      },
+      "columns": {
+        "com": {
+          "com_ml": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "com_si": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "y",
+            "source_positive_direction": "up"
+          },
+          "com_ap": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "z",
+            "source_positive_direction": "posterior"
+          }
+        }
+      }
+    },
+    "engel25": {
+      "frames": {
+        "wbb_cop": {
+          "description": "Wii Balance Board 2D COP frame (+X right, +Y anterior)",
+          "origin": "board_center",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "ap": "anterior",
+            "ml": "right"
+          }
+        },
+        "kinect_v2_camera": {
+          "description": "Microsoft Kinect v2 camera right-handed frame pitched ~7.5 deg downward from gravity (+X right, +Y camera-up, +Z posterior)",
+          "origin": "camera_at_1_40m",
+          "handedness": "right_handed",
+          "pitch_deg_approx": 7.5,
+          "axis_directions": {
+            "ap": "posterior",
+            "ml": "right",
+            "si": "up"
+          }
+        }
+      },
+      "resources": {
+        "cop": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "cutoff_hz": 7.94,
+            "sigma_s": 0.016667,
+            "zero_phase": true,
+            "filter_type": "symmetric_gaussian_moving_average",
+            "note": "Resampled upstream to 50 Hz using symmetric Gaussian moving average with sigma = 1/60 s (equivalent -3 dB cutoff ~7.94 Hz)."
+          },
+          "frame": "wbb_cop"
+        },
+        "com": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "cutoff_hz": 7.94,
+            "sigma_s": 0.016667,
+            "zero_phase": true,
+            "filter_type": "symmetric_gaussian_moving_average",
+            "note": "Resampled upstream to 50 Hz using symmetric Gaussian moving average with sigma = 1/60 s (equivalent -3 dB cutoff ~7.94 Hz)."
+          },
+          "frame": "kinect_v2_camera"
+        },
+        "kinect": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "cutoff_hz": 7.94,
+            "sigma_s": 0.016667,
+            "zero_phase": true,
+            "filter_type": "symmetric_gaussian_moving_average",
+            "note": "Resampled upstream to 50 Hz using symmetric Gaussian moving average with sigma = 1/60 s (equivalent -3 dB cutoff ~7.94 Hz)."
+          },
+          "frame": "kinect_v2_camera"
+        }
+      },
+      "columns": {
+        "cop": {
+          "cop_ml": {
+            "frame": "wbb_cop",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_ap": {
+            "frame": "wbb_cop",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          }
+        },
+        "com": {
+          "com_ml": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "com_si": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "y",
+            "source_positive_direction": "up"
+          },
+          "com_ap": {
+            "frame": "kinect_v2_camera",
+            "source_axis": "z",
+            "source_positive_direction": "posterior"
+          }
+        }
+      }
+    },
+    "mangalam25": {
+      "frames": {
+        "qualisys_lab": {
+          "description": "Qualisys right-handed laboratory frame (+X right, +Y anterior, +Z up); GRF gain is uncalibrated (MAN-2) and moments equal forces",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "force_polarity": "uncalibrated",
+          "axis_directions": {
+            "x": "right",
+            "y": "anterior",
+            "z": "up"
+          }
+        },
+        "video_screen": {
+          "description": "2D Trail Making Test scene video pixel coordinates",
+          "origin": "screen_corner",
+          "handedness": "not_applicable",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "cop": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth_lowpass",
+            "cutoff_hz": 60.0,
+            "notes": "Mangalam et al. (2025, Scientific Data 12:1251) reports a 60 Hz low-pass Butterworth filter on distributed COP trajectories; filter order and phase characteristics are not explicitly stated."
+          },
+          "frame": "qualisys_lab"
+        },
+        "static_cop": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "grf": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab",
+          "force_polarity": "uncalibrated"
+        },
+        "static_grf": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab",
+          "force_polarity": "uncalibrated"
+        },
+        "com": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": true,
+            "type": "butterworth_lowpass",
+            "cutoff_hz": 6.0,
+            "notes": "Mangalam et al. (2025, Scientific Data 12:1251) reports a 6 Hz low-pass Butterworth filter on distributed kinematic CoM trajectories; filter order and phase characteristics are not explicitly stated."
+          },
+          "frame": "qualisys_lab"
+        },
+        "joint_angles": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "pointer_projection": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "pointer_path": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "video_screen"
+        }
+      },
+      "columns": {
+        "cop": {
+          "cop_x": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "cop_z": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        },
+        "static_cop": {
+          "cop_x": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "cop_z": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        },
+        "com": {
+          "com_x": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "com_y": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "com_z": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        }
+      }
+    },
+    "oreilly25": {
+      "frames": {
+        "stabilometer_1d": {
+          "description": "Single-axis balance board angular tilt relative to horizontal (0 deg level)",
+          "origin": "level_horizontal",
+          "handedness": "not_applicable"
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "stabilometer_1d"
+        },
+        "emg": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          }
+        }
+      },
+      "columns": {
+        "signals": {
+          "board_angle": {
+            "frame": "stabilometer_1d",
+            "source_axis": "tilt",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "cherian26": {
+      "frames": {
+        "qualisys_lab": {
+          "description": "Qualisys global right-handed laboratory frame (+X right, +Y anterior, +Z up; all markerless trackers aligned to Qualisys)",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "right",
+            "y": "anterior",
+            "z": "up"
+          }
+        }
+      },
+      "resources": {
+        "epochs": {
+          "time_base": "summary"
+        },
+        "com": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "qualisys": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "mediapipe": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "rtmpose": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "vitpose": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        }
+      },
+      "columns": {
+        "com": {
+          "x": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "y": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "z": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        }
+      }
+    },
+    "copeland26": {
+      "frames": {
+        "qualisys_lab": {
+          "description": "Qualisys global right-handed laboratory frame for markers (+X anterior, +Y left, +Z up)",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "anterior",
+            "y": "left",
+            "z": "up"
+          }
+        },
+        "bertec_plate_local": {
+          "description": "Local Bertec force-plate frame (+X lab -Y [right], +Y lab -X [posterior], +Z lab -Z [down]); raw forces are action applied onto the plate (verified against pelvis acceleration, fz > 0 downward load on plate); measured plate axes deviate up to ~0.24 deg from ideal alignment",
+          "origin": "plate_center",
+          "handedness": "right_handed",
+          "force_polarity": "on_plate",
+          "alignment_deviation_deg_max": 0.24,
+          "axis_directions": {
+            "x": "right",
+            "y": "posterior",
+            "z": "down"
+          }
+        }
+      },
+      "derivation_params": {
+        "plate_to_lab_transform": {
+          "cop_lab_approx": "COP_lab = (cx - cop_y, cy - cop_x)",
+          "grf_on_participant_lab": "GRF_lab = (fy, fx, fz) with +x anterior, +y left, +z up",
+          "alignment_precision_note": "Axis-aligned formula approximates ForcePlate_Settings.xlsx measured plate corners within ~0.24 deg; local COP-moment identity verified to <= 1.2e-5 mm."
+        },
+        "bertec_plate_corners_lab_mm": {
+          "source": "Metadata/ForcePlate_Settings.xlsx",
+          "plate_dimensions_mm": {
+            "length": 600.0,
+            "width": 400.0
+          },
+          "right_plate_1": {
+            "POSX_POSY": [
+              605.41898,
+              0.855638,
+              -0.595623
+            ],
+            "NEGX_POSY": [
+              604.817986,
+              398.747981,
+              1.04192
+            ],
+            "NEGX_NEGY": [
+              1203.909993,
+              399.411976,
+              0.898338
+            ],
+            "POSX_NEGY": [
+              1205.089927,
+              0.360315,
+              -0.305734
+            ]
+          },
+          "left_plate_2": {
+            "POSX_POSY": [
+              605.929017,
+              404.460996,
+              0.861518
+            ],
+            "NEGX_POSY": [
+              606.892049,
+              801.625967,
+              0.86
+            ],
+            "NEGX_NEGY": [
+              1204.939961,
+              801.895976,
+              0.58
+            ],
+            "POSX_NEGY": [
+              1203.879952,
+              403.428972,
+              0.583145
+            ]
+          }
+        }
+      },
+      "resources": {
+        "attempts": {
+          "time_base": "summary"
+        },
+        "grf": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "bertec_plate_local",
+          "force_polarity": "on_plate"
+        },
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        }
+      },
+      "columns": {
+        "grf": {
+          "fx": {
+            "frame": "bertec_plate_local",
+            "source_axis": "x",
+            "source_positive_direction": "right",
+            "force_polarity": "on_plate"
+          },
+          "fy": {
+            "frame": "bertec_plate_local",
+            "source_axis": "y",
+            "source_positive_direction": "posterior",
+            "force_polarity": "on_plate"
+          },
+          "fz": {
+            "frame": "bertec_plate_local",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "mx": {
+            "frame": "bertec_plate_local",
+            "source_axis": "x",
+            "source_positive_direction": "right",
+            "force_polarity": "on_plate"
+          },
+          "my": {
+            "frame": "bertec_plate_local",
+            "source_axis": "y",
+            "source_positive_direction": "posterior",
+            "force_polarity": "on_plate"
+          },
+          "mz": {
+            "frame": "bertec_plate_local",
+            "source_axis": "z",
+            "source_positive_direction": "down",
+            "force_polarity": "on_plate"
+          },
+          "cop_x": {
+            "frame": "bertec_plate_local",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y": {
+            "frame": "bertec_plate_local",
+            "source_axis": "y",
+            "source_positive_direction": "posterior"
+          },
+          "cop_z": {
+            "frame": "bertec_plate_local",
+            "source_axis": "z",
+            "source_positive_direction": "down"
+          }
+        }
+      }
+    },
+    "fukuchi26": {
+      "frames": {
+        "ppds_platform": {
+          "description": "PPDS plantar-pressure platform right-handed frame (+X right, +Y anterior, +Z up; sensor pitch 8.469 mm)",
+          "origin": "platform_corner",
+          "handedness": "right_handed",
+          "force_polarity": "on_participant",
+          "sensor_pitch_mm": 8.469,
+          "axis_directions": {
+            "x": "right",
+            "y": "anterior",
+            "z": "up"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "ppds_platform",
+          "force_polarity": "on_participant"
+        },
+        "standing_maps": {
+          "time_base": "summary",
+          "frame": "ppds_platform"
+        },
+        "pressure": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "ppds_platform"
+        }
+      },
+      "columns": {
+        "signals": {
+          "grf_z": {
+            "frame": "ppds_platform",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "cop_x": {
+            "frame": "ppds_platform",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y": {
+            "frame": "ppds_platform",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "grf_z_left": {
+            "frame": "ppds_platform",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "cop_x_left": {
+            "frame": "ppds_platform",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y_left": {
+            "frame": "ppds_platform",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          },
+          "grf_z_right": {
+            "frame": "ppds_platform",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_participant"
+          },
+          "cop_x_right": {
+            "frame": "ppds_platform",
+            "source_axis": "x",
+            "source_positive_direction": "right"
+          },
+          "cop_y_right": {
+            "frame": "ppds_platform",
+            "source_axis": "y",
+            "source_positive_direction": "anterior"
+          }
+        }
+      }
+    },
+    "jensenius26": {
+      "frames": {
+        "qualisys_lab": {
+          "description": "Qualisys Track Manager 3D laboratory frame (+Z up; horizontal facing orientation undocumented across sessions)",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "up"
+          }
+        },
+        "wbb_normalized": {
+          "description": "Wii Balance Board OSCulator normalized virtual coordinates (virtual_x ML, virtual_y AP; irregular arrival timestamps)",
+          "origin": "board_normalized_0_5",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified"
+          }
+        },
+        "delsys_trigno_local": {
+          "description": "Delsys Trigno body-mounted accelerometer local sensor axes",
+          "origin": "sensor_local",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "unverified"
+          }
+        }
+      },
+      "derivation_params": {
+        "wbb_cop_from_virtual": {
+          "formula_cop_x_mm": "433.0 * (virtual_x - 0.5) / total_load",
+          "formula_cop_y_mm": "228.0 * (virtual_y - 0.5) / total_load",
+          "ap_spacing_uncertainty_pct": 4.2,
+          "note": "Source spacing 433x228 mm vs Leach et al. 433x238 mm; irregular timestamps with 361,723 zero-load rows and 122,963 duplicate intervals."
+        }
+      },
+      "resources": {
+        "balance_files": {
+          "time_base": "summary"
+        },
+        "accelerometer_provenance": {
+          "time_base": "summary"
+        },
+        "segments": {
+          "time_base": "summary"
+        },
+        "marker_inventory": {
+          "time_base": "summary"
+        },
+        "balance": {
+          "time_base": "irregular",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "wbb_normalized"
+        },
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        },
+        "accelerometers": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": true,
+            "type": "resampled_filtered",
+            "cutoff_hz": null
+          },
+          "frame": "delsys_trigno_local"
+        },
+        "breathing": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          }
+        }
+      },
+      "columns": {
+        "balance": {
+          "virtual_x": {
+            "frame": "wbb_normalized",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "virtual_y": {
+            "frame": "wbb_normalized",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          }
+        }
+      }
+    },
+    "lau26": {
+      "frames": {
+        "motion_analysis_lab": {
+          "description": "Motion Analysis Raptor-E laboratory frame (+Z up; horizontal X=AP, Y=ML inferred from relative sway SD, signs unconfirmed upstream)",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "up",
+            "si": "up"
+          }
+        },
+        "amti_uncalibrated_adc": {
+          "description": "Uncalibrated 16-bit signed ADC counts from dual AMTI AccuSway ACS-DUAL force platform",
+          "origin": "adc_raw",
+          "handedness": "not_applicable",
+          "force_polarity": "uncalibrated"
+        }
+      },
+      "resources": {
+        "com": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "motion_analysis_lab"
+        },
+        "force_plate": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "amti_uncalibrated_adc"
+        },
+        "emg": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          }
+        }
+      },
+      "columns": {
+        "com": {
+          "com_x": {
+            "frame": "motion_analysis_lab",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "com_y": {
+            "frame": "motion_analysis_lab",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          },
+          "com_z": {
+            "frame": "motion_analysis_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        }
+      }
+    },
+    "leeuwis26": {
+      "frames": {
+        "qualisys_lab": {
+          "description": "Right-handed Qualisys laboratory frame (+X anterior, +Y left, +Z up); GRF records action force applied onto the force plate (fz < 0 under downward load)",
+          "origin": "lab_floor",
+          "handedness": "right_handed",
+          "force_polarity": "on_plate",
+          "axis_directions": {
+            "ap": "anterior",
+            "ml": "left",
+            "si": "up",
+            "x": "anterior",
+            "y": "left",
+            "z": "up"
+          }
+        }
+      },
+      "resources": {
+        "grf": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab",
+          "force_polarity": "on_plate"
+        },
+        "emg": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          }
+        },
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "qualisys_lab"
+        }
+      },
+      "columns": {
+        "grf": {
+          "fx": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_plate"
+          },
+          "fy": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "left",
+            "force_polarity": "on_plate"
+          },
+          "fz": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_plate"
+          },
+          "mx": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior",
+            "force_polarity": "on_plate"
+          },
+          "my": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "left",
+            "force_polarity": "on_plate"
+          },
+          "mz": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up",
+            "force_polarity": "on_plate"
+          },
+          "cop_x": {
+            "frame": "qualisys_lab",
+            "source_axis": "x",
+            "source_positive_direction": "anterior"
+          },
+          "cop_y": {
+            "frame": "qualisys_lab",
+            "source_axis": "y",
+            "source_positive_direction": "left"
+          },
+          "cop_z": {
+            "frame": "qualisys_lab",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        }
+      }
+    },
+    "oslo_standstill26": {
+      "frames": {
+        "optical_venue": {
+          "description": "Qualisys/OptiTrack venue frame (+Z up; principal horizontal sway axis rotated 90 deg to head_x in nm2017 vs head_y in 5 other optical editions)",
+          "origin": "venue_floor",
+          "handedness": "right_handed",
+          "axis_directions": {
+            "x": "unverified",
+            "y": "unverified",
+            "z": "up",
+            "si": "up"
+          }
+        },
+        "ax3_local": {
+          "description": "Head-mounted Axivity AX3 local sensor axes (nm2024)",
+          "origin": "sensor_local",
+          "handedness": "right_handed"
+        }
+      },
+      "resources": {
+        "markers": {
+          "time_base": "uniform",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "optical_venue"
+        },
+        "accelerometers": {
+          "time_base": "nominal",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "ax3_local"
+        }
+      },
+      "columns": {
+        "markers": {
+          "head_x": {
+            "frame": "optical_venue",
+            "source_axis": "x",
+            "source_positive_direction": "unverified"
+          },
+          "head_y": {
+            "frame": "optical_venue",
+            "source_axis": "y",
+            "source_positive_direction": "unverified"
+          },
+          "head_z": {
+            "frame": "optical_venue",
+            "source_axis": "z",
+            "source_positive_direction": "up"
+          }
+        }
+      }
+    },
+    "wang26": {
+      "frames": {
+        "pressure_lattice": {
+          "description": "MATRIX INNOVATION 32x64 flexible plantar-pressure sensor lattice (448.7 mm ML x 319.3 mm AP; +row_idx anterior, ML sign unverified; bursty arrival timestamps)",
+          "origin": "lattice_corner",
+          "handedness": "undocumented",
+          "axis_directions": {
+            "ap": "anterior",
+            "ml": "unverified"
+          }
+        }
+      },
+      "resources": {
+        "signals": {
+          "time_base": "irregular",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "pressure_lattice"
+        },
+        "pressure": {
+          "time_base": "irregular",
+          "upstream_filter": {
+            "applied": false
+          },
+          "frame": "pressure_lattice"
+        }
+      },
+      "columns": {
+        "signals": {
+          "cop_ml": {
+            "frame": "pressure_lattice",
+            "source_axis": "col",
+            "source_positive_direction": "unverified"
+          },
+          "cop_ap": {
+            "frame": "pressure_lattice",
+            "source_axis": "row",
+            "source_positive_direction": "anterior"
+          }
+        }
+      }
+    }
+  }
+}
