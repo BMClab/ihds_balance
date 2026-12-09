@@ -5,8 +5,7 @@
 [![Zenodo Community](https://img.shields.io/badge/Zenodo-ihds--balance-blue?logo=zenodo)](https://zenodo.org/communities/ihds-balance)
 [![Harmonized Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021565.svg)](https://doi.org/10.5281/zenodo.25021565)
 [![Catalog Index DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021970.svg)](https://doi.org/10.5281/zenodo.25021970)
-<!-- Replace the badge below with the Zenodo software DOI badge once this repository is archived on Zenodo -->
-[![Software Zenodo](https://img.shields.io/badge/Software%20DOI-pending%20Zenodo%20release-lightgrey?logo=zenodo)](#how-to-cite)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25022884.svg)](https://doi.org/10.5281/zenodo.25022884)
 [![CI](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml/badge.svg)](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white)](pyproject.toml)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
@@ -45,7 +44,7 @@ All data releases (`v1.0.0` / `v1.1.0`) are publicly archived under the **[`ihds
 | **Harmonized Standing Balance Dataset** (`v1.1.0`) | 17 datasets, 747 subject rows (`745` with retained records, `736` known unique canonical participants), 5,313 records (`5,295` `pool_include`), `features.parquet` + `features.csv` (101 columns) + `100 Hz` COP/GRF/CoM signals (`0.67 GB`) | `CC-BY-4.0` (compilation; original licenses retained) | [10.5281/zenodo.25021565](https://doi.org/10.5281/zenodo.25021565) | [10.5281/zenodo.24983198](https://doi.org/10.5281/zenodo.24983198) |
 | **Catalog & Release Index** (`v1.1.0`) | `catalog.json` (all 27 child DOIs & SHA-256s), `datasets.json`, `references.bib`, `participant_overlap.json`, `public_privacy_policy.json` | `CC-BY-4.0` | [10.5281/zenodo.25021970](https://doi.org/10.5281/zenodo.25021970) | [10.5281/zenodo.24983930](https://doi.org/10.5281/zenodo.24983930) |
 | **26 Integrated Public Datasets** (`v1.0.0` / `v1.1.0`) | One flat Zenodo record per dataset (`15.65 GB`, `197` files), preserving native sampling rates and auxiliary modalities | Original (`17 CC-BY-4.0`, `7 CC0-1.0`, `2 ODC-BY-1.0`) | See [Included datasets](#included-datasets) | See [zenodo_releases.json](catalog/zenodo_releases.json) |
-| **Software & Pipeline Repository** (`v0.2.0`) | `ihds_balance` Python package, 26 integration notebooks, harmonization pipeline, benchmarks, tests, and tutorial notebooks | `MIT` | *Pending Zenodo archive* | *Pending Zenodo archive* |
+| **Software & Pipeline Repository** (`v0.2.0`) | `ihds_balance` Python package, 26 integration notebooks, harmonization pipeline, benchmarks, tests, and tutorial notebooks | `MIT` | [10.5281/zenodo.25022884](https://doi.org/10.5281/zenodo.25022884) | [10.5281/zenodo.25022883](https://doi.org/10.5281/zenodo.25022883) |
 
 ---
 
@@ -232,8 +231,7 @@ IHDS Balance follows a **"Cite Both"** attribution policy: if you use the datase
 
 ### 2. Software Repository (Zenodo archive)
 
-<!-- Update the version, year, and Zenodo DOI below once the GitHub-Zenodo software release is minted -->
-> Duarte, M., & Watanabe, R. (2026). *IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit* (Version 0.2.0) [Computer software]. Zenodo. `DOI: pending Zenodo release` · <https://github.com/BMClab/ihds_balance>
+> Duarte, M., & Watanabe, R. (2026). *IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit* (Version 0.2.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25022884> (Concept DOI: <https://doi.org/10.5281/zenodo.25022883>) · <https://github.com/BMClab/ihds_balance>
 
 *(BibLaTeX `@software` / `@dataset` entries are shown below; for classic BibTeX, replace the entry type with `@misc`.)*
 
@@ -244,8 +242,8 @@ IHDS Balance follows a **"Cite Both"** attribution policy: if you use the datase
   version   = {0.2.0},
   year      = {2026},
   publisher = {Zenodo},
-  note      = {Zenodo software DOI pending public repository archive},
-  url       = {https://github.com/BMClab/ihds_balance}
+  doi       = {10.5281/zenodo.25022884},
+  url       = {https://doi.org/10.5281/zenodo.25022884}
 }
 ```
 
