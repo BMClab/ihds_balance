@@ -252,6 +252,35 @@ def plot_sda(
     return fig, ax
 
 
+def _apply_plain_log_ticks(axis: Any) -> None:
+    """Format narrow-to-moderate log axes with plain decimal ticks instead of scientific notation."""
+    from matplotlib import ticker
+
+    lo, hi = axis.get_view_interval()
+    if lo > 0.0 and hi > lo:
+        decades = math.log10(hi / lo)
+        if decades <= 1.5:
+            subs = (1.0, 2.0, 3.0, 5.0)
+        elif decades <= 2.5:
+            subs = (1.0, 2.0, 5.0)
+        else:
+            subs = (1.0,)
+        axis.set_major_locator(ticker.LogLocator(base=10.0, subs=subs, numticks=12))
+        axis.set_minor_locator(ticker.LogLocator(base=10.0, subs=tuple(range(2, 10)), numticks=12))
+
+    def _fmt(val: float, _pos: int) -> str:
+        if not math.isfinite(val) or val <= 0.0:
+            return ""
+        if 0.01 <= val < 10000.0:
+            if abs(val - round(val)) <= 1e-9 * max(1.0, abs(val)):
+                return f"{int(round(val))}"
+            return f"{val:.4g}"
+        return f"{val:.1e}"
+
+    axis.set_major_formatter(ticker.FuncFormatter(_fmt))
+    axis.set_minor_formatter(ticker.NullFormatter())
+
+
 def plot_cohort_forest(
     report: confidence.CohortConfidenceReport,
     *,
@@ -307,6 +336,7 @@ def plot_cohort_forest(
 
     if report.log_scale:
         ax.set_xscale("log")
+        _apply_plain_log_ticks(ax.xaxis)
     ax.set_yticks(list(y_pos) + [y_pool])
     ax.set_yticklabels(labels + [f"Pooled ({report.estimate_kind})"])
     ax.set_xlabel(f"{report.feature_col} ({report.estimate_kind}, log scale)" if report.log_scale else report.feature_col)
@@ -525,6 +555,7 @@ def plot_normative_by_age(
 
     if log_scale:
         ax.set_yscale("log")
+        _apply_plain_log_ticks(ax.yaxis)
     ax.set_xlabel("Age (years)")
     ax.set_ylabel(feature_col)
     ax.set_title(

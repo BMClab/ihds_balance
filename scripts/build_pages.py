@@ -44,6 +44,9 @@ GUIDES = (
     Path("README.md"),
     CATALOG,
 )
+HIDE_CODE_NOTEBOOKS = {
+    Path("examples/05_interactive_balance_explorer.py"),
+}
 STYLE = """
 :root { color-scheme: light dark; font: 1rem/1.6 Inter, system-ui, sans-serif; }
 body { max-width: 65rem; margin: auto; padding: 1.5rem; }
@@ -80,7 +83,8 @@ NAV_STYLE = (
 )
 STATIC_LAYOUT = (
     "<style>body{display:flex;flex-direction:column;height:100dvh;margin:0}"
-    "#root{position:relative;flex:1;min-height:0;overflow:auto;transform:translateZ(0)}</style>"
+    "#root{position:relative;flex:1;min-height:0;overflow:auto;transform:translateZ(0)}"
+    '[data-testid="static-notebook-banner"]{display:none!important}</style>'
 )
 EDITOR_LAYOUT = (
     "<style>body{display:flex;flex-direction:column;height:100dvh;margin:0}"
@@ -348,7 +352,8 @@ def build(site: Path) -> None:
     for source in sorted(notebooks):
         page = site / pages[source]
         editor = site / "edit" / page.name
-        print(f"Exporting {source.as_posix()} (static HTML with cell outputs + editable WASM)...", flush=True)
+        code_flag = "--no-include-code" if source in HIDE_CODE_NOTEBOOKS else "--include-code"
+        print(f"Exporting {source.as_posix()} (static HTML [{code_flag}] + editable WASM)...", flush=True)
         subprocess.run(
             [
                 sys.executable,
@@ -357,7 +362,7 @@ def build(site: Path) -> None:
                 "export",
                 "html",
                 str(ROOT / source),
-                "--include-code",
+                code_flag,
                 "--no-sandbox",
                 "--force",
                 "-o",

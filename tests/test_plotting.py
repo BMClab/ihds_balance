@@ -183,3 +183,10 @@ def test_all_signal_and_cohort_plotters_and_safeguards() -> None:
     )
     with pytest.raises(ValueError, match="mixes multiple 'vision' levels"):
         plotting.plot_normative_by_age(bad_stratum, "cop_mean_vel_2d", deduplicate="raise")
+
+    # Plain decimal tick formatting on narrow-to-moderate log axes (no scientific 10^x notation)
+    fig_f, ax_f = plotting.plot_cohort_forest(rep_dl)
+    fig_f.canvas.draw()
+    x_labels = [t.get_text() for t in ax_f.get_xticklabels() if t.get_text()]
+    assert x_labels and all("10^" not in lbl and "e+" not in lbl.lower() for lbl in x_labels)
+    plt.close(fig_f)
