@@ -11,9 +11,12 @@ streaming small metadata tables through ``readdata.Release.open_resource()``.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
+import socket
 import sys
+import time
 import urllib.parse
 import urllib.request
 import uuid
@@ -34,6 +37,12 @@ ZENODO_BASE = "https://zenodo.org"
 DEFAULT_HARMONIZED_RECORD_ID = "25021565"
 SMALL_FILE_THRESHOLD_BYTES = 262_144
 _DOWNLOAD_CHUNK_BYTES = 1 << 20  # 1 MiB
+# Per-address TCP connect limit: an unreachable IPv6 (or IPv4) route costs seconds instead of the
+# OS default (~75 s per address on macOS), and the other address family is tried next (RFC 8305).
+_CONNECT_TIMEOUT_S = 10.0
+_READ_TIMEOUT_S = 180.0
+# Minimum interval between progress lines printed to stderr while a download runs
+_PROGRESS_INTERVAL_S = 10.0
 # Only cache mtime+size hashes for large files (>= 16 MiB); smaller files are always hashed directly
 # so same-size edits within the same filesystem timestamp tick are never missed (TK-07 + C-8).
 _HASH_CACHE_MIN_BYTES = 16 << 20
@@ -149,6 +158,89 @@ def _verify_file_against_entry(
     return True
 
 
+def _interleave_address_families(infos: Sequence[tuple[Any, ...]]) -> list[tuple[Any, ...]]:
+    """Alternate address families (RFC 8305 §4), keeping the resolver's preferred family first."""
+    queues: dict[Any, list[tuple[Any, ...]]] = {}
+    for info in infos:
+        queues.setdefault(info[0], []).append(info)
+    ordered: list[tuple[Any, ...]] = []
+    while any(queues.values()):
+        for queue in queues.values():
+            if queue:
+                ordered.append(queue.pop(0))
+    return ordered
+
+
+def _create_connection_with_fallback(
+    address: tuple[str, int],
+    timeout: Any = None,
+    source_address: tuple[str, int] | None = None,
+    *,
+    connect_timeout: float | None = None,
+) -> socket.socket:
+    """Drop-in for ``socket.create_connection`` that fails over quickly between addresses.
+
+    ``socket.create_connection`` tries addresses in resolver order and waits out the full timeout on
+    each one, so a host with a broken IPv6 route stalls for minutes before IPv4 is tried. Here each
+    address gets at most ``connect_timeout`` seconds and IPv6/IPv4 candidates alternate; ``timeout``
+    applies to the established connection.
+    """
+    host, port = address
+    read_timeout = timeout if isinstance(timeout, (int, float)) else socket.getdefaulttimeout()
+    per_address = _CONNECT_TIMEOUT_S if connect_timeout is None else connect_timeout
+    if read_timeout is not None:
+        per_address = min(per_address, read_timeout)
+    last_exc: OSError | None = None
+    for family, socktype, proto, _canonname, sockaddr in _interleave_address_families(
+        socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    ):
+        sock = socket.socket(family, socktype, proto)
+        try:
+            sock.settimeout(per_address)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sockaddr)
+        except OSError as exc:
+            sock.close()
+            last_exc = exc
+            continue
+        sock.settimeout(read_timeout)
+        return sock
+    if last_exc is not None:
+        raise last_exc
+    raise OSError(f"getaddrinfo returned no addresses for {host!r}")
+
+
+class _FallbackHTTPSConnection(http.client.HTTPSConnection):
+    """HTTPS connection whose TCP connect uses :func:`_create_connection_with_fallback`."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._create_connection = _create_connection_with_fallback
+
+
+class _FallbackHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+        return self.do_open(_FallbackHTTPSConnection, req, context=self._context)
+
+
+def _urlopen(req: urllib.request.Request, *, timeout: float) -> Any:
+    """Open ``req`` like ``urllib.request.urlopen`` (proxies, redirects) with fast address failover."""
+    return urllib.request.build_opener(_FallbackHTTPSHandler).open(req, timeout=timeout)
+
+
+def _format_bytes(n: int | float) -> str:
+    for unit, scale in (("GB", 1e9), ("MB", 1e6), ("kB", 1e3)):
+        if n >= scale:
+            return f"{n / scale:.1f} {unit}"
+    return f"{int(n)} B"
+
+
+def _report(message: str) -> None:
+    """Print a download status line to stderr (shown by scripts, notebooks, and ``make``)."""
+    print(f"[ihds_balance] {message}", file=sys.stderr, flush=True)
+
+
 def _download_zenodo_file(
     record_id: str,
     filename: str,
@@ -156,25 +248,47 @@ def _download_zenodo_file(
     *,
     expected_meta: Mapping[str, Any] | None = None,
     user_agent: str = "ihds_balance/0.2.0",
+    progress: bool = True,
 ) -> Path:
-    """Atomically download one file from production Zenodo and verify MD5 + SHA-256."""
+    """Atomically download one file from production Zenodo and verify MD5 + SHA-256.
+
+    With ``progress=True`` a line is printed to stderr when the download starts, then every
+    ``_PROGRESS_INTERVAL_S`` seconds while it runs, so long downloads never look like a hang.
+    """
     dest.parent.mkdir(parents=True, exist_ok=True)
     if expected_meta is not None and _verify_file_against_entry(dest, expected_meta):
         return dest
 
+    expected_size = int(expected_meta["size"]) if expected_meta and expected_meta.get("size") is not None else None
     quoted_name = urllib.parse.quote(filename, safe="")
     url = f"{ZENODO_BASE}/api/records/{record_id}/files/{quoted_name}/content"
     req = urllib.request.Request(url, headers={"User-Agent": user_agent})
     tmp = dest.with_name(f".{dest.name}.part.{os.getpid()}.{uuid.uuid4().hex[:8]}")
+    if progress:
+        size_txt = f" ({_format_bytes(expected_size)})" if expected_size is not None else ""
+        _report(f"Downloading {filename}{size_txt} from Zenodo record {record_id}")
+    received = 0
     try:
-        with urllib.request.urlopen(req, timeout=180) as resp, tmp.open("wb") as fh:
+        with _urlopen(req, timeout=_READ_TIMEOUT_S) as resp, tmp.open("wb") as fh:
+            start = last_report = time.monotonic()
             while chunk := resp.read(_DOWNLOAD_CHUNK_BYTES):
                 fh.write(chunk)
+                received += len(chunk)
+                now = time.monotonic()
+                if progress and now - last_report >= _PROGRESS_INTERVAL_S:
+                    last_report = now
+                    done_txt = _format_bytes(received)
+                    if expected_size:
+                        done_txt += f" of {_format_bytes(expected_size)} ({100 * received / expected_size:.0f}%)"
+                    _report(f"  {filename}: {done_txt}, {_format_bytes(received / max(now - start, 1e-6))}/s")
         if expected_meta is not None and not _verify_file_against_entry(tmp, expected_meta, use_hash_cache=False):
             raise RuntimeError(
                 f"Checksum/size verification failed after downloading {filename} from Zenodo record {record_id}"
             )
         os.replace(tmp, dest)
+        elapsed = time.monotonic() - start
+        if progress and elapsed >= _PROGRESS_INTERVAL_S:
+            _report(f"  {filename}: done, {_format_bytes(received)} in {elapsed:.0f} s")
         return dest
     finally:
         if tmp.exists():
@@ -198,7 +312,18 @@ def _download_release_files(
         wanted = set(files_meta.keys())
     if "metadata.json" in files_meta:
         wanted.add("metadata.json")
-    for fname in sorted(wanted):
+    pending = [
+        fname
+        for fname in sorted(wanted)
+        if not (files_meta.get(fname) and _verify_file_against_entry(cache_path / fname, files_meta[fname]))
+    ]
+    if pending:
+        total = sum(int((files_meta.get(fname) or {}).get("size") or 0) for fname in pending)
+        _report(
+            f"{len(pending)} of {len(wanted)} file(s) of Zenodo record {record_id} are not in the local cache; "
+            f"downloading {_format_bytes(total)} into {cache_path}"
+        )
+    for fname in pending:
         _download_zenodo_file(record_id, fname, cache_path / fname, expected_meta=files_meta.get(fname))
     return cache_path
 
