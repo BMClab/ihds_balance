@@ -956,11 +956,13 @@ def load_dataset(
 
 
 def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = None) -> pl.DataFrame:
-    """Return a Polars DataFrame summarizing all 26 published IHDS Balance datasets."""
+    """Return a Polars DataFrame summarizing all 26 published IHDS Balance datasets and protocol metadata."""
     cat = _load_catalog(repo_root)
     prod = _load_prod_releases(repo_root)
     hmap = _resources.read_registry_json("harmonization_map.json", repo_root=repo_root)
     harm_ids = set((hmap.get("harmonized_datasets") or {}).keys())
+    pmeta_doc = _resources.read_registry_json("protocol_metadata.json", repo_root=repo_root)
+    pmeta_by_id = {str(r["dataset"]): r for r in (pmeta_doc.get("datasets") or [])}
 
     rows: list[dict[str, Any]] = []
     for d in cat["datasets"]:
@@ -973,6 +975,7 @@ def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = Non
         z = (prod.get("datasets") or {}).get(ds_id) or {}
         files = z.get("files") or {}
         total_mb = round(sum(int(fm.get("size", 0)) for fm in files.values()) / 1e6, 2)
+        pm = pmeta_by_id.get(ds_id) or {}
         rows.append(
             {
                 "dataset": ds_id,
@@ -985,6 +988,16 @@ def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = Non
                 "upstream_doi_article": d.get("doi_article"),
                 "n_files": len(files),
                 "size_mb": total_mb,
+                "instruction_class": pm.get("instruction_class"),
+                "foot_placement_class": pm.get("foot_placement_class"),
+                "stance_width_category": pm.get("stance_width_category"),
+                "arms_position": pm.get("arms_position"),
+                "footwear": pm.get("footwear"),
+                "foot_heel_distance_cm": pm.get("foot_heel_distance_cm"),
+                "foot_angle_deg": pm.get("foot_angle_deg"),
+                "visual_target": pm.get("visual_target"),
+                "instruction_summary": pm.get("instruction_summary"),
+                "foot_placement_summary": pm.get("foot_placement_summary"),
             }
         )
     if not rows:

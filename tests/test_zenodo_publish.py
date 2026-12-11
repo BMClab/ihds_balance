@@ -972,7 +972,8 @@ def test_audit_2_3_16_prod_admission_sync_integrity_and_index_allowlist(tmp_path
     _, _, idx_files_1 = zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=REPO)
     assert (idx_out / ".ihds_index_stage").is_file()
     assert {f.name for f in idx_files_1} == zp.PUBLIC_INDEX_ALLOWLIST
-    assert len(idx_files_1) == 6
+    assert len(idx_files_1) == 7
+    assert (idx_out / "protocol_metadata.json").is_file()
     _, _, idx_files_2 = zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=REPO)
     assert [(f.name, f.sha256) for f in idx_files_1] == [(f.name, f.sha256) for f in idx_files_2]
 
@@ -1280,7 +1281,7 @@ def test_codex_4_14_15_16_17_18_publish_and_validation_guards(tmp_path: Path) ->
     sbx_state = zp.load_zenodo_state(tmp_path / "s16.json")
     zp.build_index_bundle("sandbox", sbx_state, out_dir=idx_dir, repo_root=REPO)
     before_bytes = {p.name: p.read_bytes() for p in idx_dir.iterdir() if p.is_file()}
-    assert len(before_bytes) == 7  # 6 public files + .ihds_index_stage
+    assert len(before_bytes) == 8  # 7 public files + .ihds_index_stage
     with pytest.raises(zp.ZenodoSafetyError, match="Cannot build complete"):
         zp.build_index_bundle("prod", sbx_state, out_dir=idx_dir, repo_root=REPO, require_complete=True)
     after_bytes = {p.name: p.read_bytes() for p in idx_dir.iterdir() if p.is_file()}

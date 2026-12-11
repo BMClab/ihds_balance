@@ -8,7 +8,7 @@ Each published page includes the executed cell outputs alongside the source code
 - **Open in marimo** launches the notebook in the hosted [marimo.app](https://marimo.app) WebAssembly editor.
 - **Open in molab** opens the notebook in [molab](https://molab.marimo.io), where you can run it with cloud compute against the full Zenodo release.
 
-To run locally from the repository root (`notebooks 03–05` require `uv sync --extra plot`):
+To run locally from the repository root (`notebooks 03–06` require `uv sync --extra plot`):
 
 ```sh
 # Open interactively in the marimo editor
@@ -31,3 +31,4 @@ Local runs automatically use `data/harmonized/` or `./ihds_harmonized/` when pre
 | [03_quijoux_yamamoto_and_nonlinear.py](03_quijoux_yamamoto_and_nonlinear.py) ([HTML](https://bmclab.github.io/ihds_balance/notebooks/03_quijoux_yamamoto_and_nonlinear.html)) | Literature presets (`prieto96`, `quijoux21`, `yamamoto15`, `nonlinear`), `FEATURE_METADATA`, unit conversion, and diagnostic plots |
 | [04_pooling_and_lodo_benchmark.py](04_pooling_and_lodo_benchmark.py) ([HTML](https://bmclab.github.io/ihds_balance/notebooks/04_pooling_and_lodo_benchmark.html)) | Overlap-purged LODO CV, REML + HKSJ CINeMA-inspired confidence assessment, matched-duration heterogeneity, forest plots, and exploratory age-decade bands *(for interactive re-execution of the 482-trial signal windowing cell, **molab** or local Python is recommended over browser WASM)* |
 | [05_interactive_balance_explorer.py](05_interactive_balance_explorer.py) ([HTML](https://bmclab.github.io/ihds_balance/notebooks/05_interactive_balance_explorer.html)) | Interactive multi-dataset & subject/metadata explorer with single-trial COP stabilogram/time-series plots, cohort descriptive statistics, numbered `[n]` feature citations, and a detailed bottom-of-page glossary & reference list |
+| [06_protocol_instruction_and_foot_placement.py](06_protocol_instruction_and_foot_placement.py) ([HTML](https://bmclab.github.io/ihds_balance/notebooks/06_protocol_instruction_and_foot_placement.html)) | Structured 26-dataset quiet-standing protocol metadata table (verbal instruction & foot placement), equal-duration (`30 s` / `20 s`) meta-regression, and LODO vs. naive 5-fold CV logistic regression & CART decision tree analysis with figures |

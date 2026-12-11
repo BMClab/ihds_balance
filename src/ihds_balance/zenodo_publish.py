@@ -623,13 +623,14 @@ REQUIRED_PROD_HARMONIZED_FILES: frozenset[str] = frozenset(
     }
 )
 
-#: Exact 6 public deliverable filenames allowed in a published Zenodo Index bundle (Audit #16).
+#: Exact 7 public deliverable filenames allowed in a published Zenodo Index bundle (Audit #16).
 PUBLIC_INDEX_ALLOWLIST: frozenset[str] = frozenset(
     {
         "catalog.json",
         "datasets.json",
         "references.bib",
         "participant_overlap.json",
+        "protocol_metadata.json",
         "public_privacy_policy.json",
         "README.md",
     }
@@ -1164,14 +1165,19 @@ def build_index_bundle(
         if ov_p.is_file():
             ov_clean = _sanitize_participant_overlap_for_index(json.loads(ov_p.read_text(encoding="utf-8")))
             (stage_dir / "participant_overlap.json").write_text(json.dumps(ov_clean, indent=2) + "\n", encoding="utf-8")
+        pm_p = root / "catalog" / "protocol_metadata.json"
+        if pm_p.is_file():
+            pm_doc = json.loads(pm_p.read_text(encoding="utf-8"))
+            (stage_dir / "protocol_metadata.json").write_text(json.dumps(pm_doc, indent=2) + "\n", encoding="utf-8")
 
         # 4. Generate collection README.md
         readme_lines = [
             "# IHDS Balance — Catalog & Release Index",
             "",
             "Lightweight versioned catalog snapshot pinning the exact Zenodo version DOIs, licenses, "
-            "file SHA-256 checksums, bibliography (`references.bib`), cross-study participant overlap "
-            "registry (`participant_overlap.json`), and Option-A public privacy policy (`public_privacy_policy.json`) "
+            "file SHA-256 checksums, bibliography (`references.bib`), quiet-standing protocol metadata "
+            "(`protocol_metadata.json`), cross-study participant overlap registry (`participant_overlap.json`), "
+            "and Option-A public privacy policy (`public_privacy_policy.json`) "
             "for the **Integrated and Harmonized Dataset of Standing Balance (`ihds_balance`)**.",
             "",
             f"- **Environment:** `{env}`",

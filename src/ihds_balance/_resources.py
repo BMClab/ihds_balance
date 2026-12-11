@@ -23,6 +23,7 @@ PACKAGED_REGISTRY_FILES: tuple[str, ...] = (
     "zenodo_releases.json",
     "harmonization_map.json",
     "participant_overlap.json",
+    "protocol_metadata.json",
     "references.bib",
 )
 

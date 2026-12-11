@@ -473,3 +473,49 @@ def test_h1_registries_qc_reasons_source_semantics_and_harmonization_map():
             )
 
 
+def test_protocol_metadata_catalog_valid_and_in_sync():
+    """Verify catalog/protocol_metadata.json schema, vocabularies, and exact 26-dataset / 17-harmonized sync."""
+    pm_path = REPO / "catalog" / "protocol_metadata.json"
+    assert pm_path.is_file(), f"Missing {pm_path}"
+    pm = json.loads(pm_path.read_text(encoding="utf-8"))
+    cat = _load_catalog()
+    hmap = json.loads((REPO / "catalog" / "harmonization_map.json").read_text(encoding="utf-8"))
+
+    assert pm.get("schema_version") == "1.0"
+    voc = pm.get("controlled_vocabularies")
+    assert isinstance(voc, dict)
+    req_voc = {
+        "instruction_class",
+        "foot_placement_class",
+        "stance_width_category",
+        "arms_position",
+        "footwear",
+    }
+    assert req_voc <= set(voc.keys())
+    for k in req_voc:
+        assert isinstance(voc[k], list) and len(voc[k]) >= 3
+
+    included_ids = [d["id"] for d in cat["datasets"] if d["status"] == "included"]  # type: ignore[index]
+    harmonized_ids = set(hmap["harmonized_datasets"].keys())
+    rows = pm.get("datasets")
+    assert isinstance(rows, list)
+    assert [r["dataset"] for r in rows] == included_ids, "protocol_metadata.json datasets must match catalog/datasets.json"
+
+    req_text_fields = ("instruction_summary", "visual_target", "foot_placement_summary", "primary_source")
+    for r in rows:
+        ds_id = r["dataset"]
+        expected_stage = "harmonized" if ds_id in harmonized_ids else "integrated_only"
+        assert r["stage"] == expected_stage, f"{ds_id}: stage={r['stage']!r}, expected {expected_stage!r}"
+        for k in req_voc:
+            assert r[k] in voc[k], f"{ds_id}.{k}={r[k]!r} not in controlled vocabulary {voc[k]}"
+        for tf in req_text_fields:
+            assert isinstance(r.get(tf), str) and len(r[tf].strip()) >= 5, f"{ds_id}.{tf} missing/empty"
+        hd = r.get("foot_heel_distance_cm")
+        if hd is not None:
+            assert isinstance(hd, (int, float)) and 0.0 <= float(hd) <= 60.0, f"{ds_id}: bad foot_heel_distance_cm={hd}"
+        ang = r.get("foot_angle_deg")
+        if ang is not None:
+            assert isinstance(ang, (int, float)) and 0.0 <= float(ang) <= 90.0, f"{ds_id}: bad foot_angle_deg={ang}"
+
+
+

@@ -79,6 +79,7 @@ def test_public_api_and_cli_help_work_without_repo_checkout() -> None:
     with mock.patch.object(_resources, "optional_repo_root", return_value=None):
         ds_all = data.list_datasets()
         assert ds_all.height == 26
+        assert {"instruction_class", "foot_placement_class", "stance_width_category"} <= set(ds_all.columns)
         ds_harm = data.list_datasets(harmonized_only=True)
         assert ds_harm.height == 17
 

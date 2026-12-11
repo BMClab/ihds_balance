@@ -28,8 +28,15 @@ def test_list_datasets_catalog_counts() -> None:
         "zenodo_version_doi",
         "zenodo_concept_doi",
         "size_mb",
+        "instruction_class",
+        "foot_placement_class",
+        "stance_width_category",
+        "arms_position",
+        "footwear",
     }
     assert df_all.filter(pl.col("zenodo_record_id").is_null()).height == 0
+    assert df_all.filter(pl.col("instruction_class").is_null()).height == 0
+    assert df_all.filter(pl.col("foot_placement_class").is_null()).height == 0
 
     df_harm = ihds_data.list_datasets(harmonized_only=True)
     assert df_harm.height == 17
