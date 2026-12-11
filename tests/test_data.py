@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import socket
+import time
 from pathlib import Path
 from unittest import mock
 
@@ -163,7 +165,7 @@ def test_download_zenodo_file_atomic_verified_and_unknown_table_rejected(tmp_pat
         def __exit__(self, *args: object) -> None:
             self.close()
 
-    with mock.patch("urllib.request.urlopen", return_value=_FakeResp(payload)) as m_open:
+    with mock.patch("ihds_balance.data._urlopen", return_value=_FakeResp(payload)) as m_open:
         out = ihds_data._download_zenodo_file("24983199", "metadata.json", dest, expected_meta=meta)
         assert out == dest
         assert dest.read_bytes() == payload
@@ -175,7 +177,7 @@ def test_download_zenodo_file_atomic_verified_and_unknown_table_rejected(tmp_pat
 
     # Corrupted download fails verification and cleans up .part file
     dest_bad = tmp_path / "bad.json"
-    with mock.patch("urllib.request.urlopen", return_value=_FakeResp(b"corrupted")):
+    with mock.patch("ihds_balance.data._urlopen", return_value=_FakeResp(b"corrupted")):
         with pytest.raises(RuntimeError, match="Checksum/size verification failed"):
             ihds_data._download_zenodo_file("24983199", "bad.json", dest_bad, expected_meta=meta)
     assert not dest_bad.exists()
@@ -184,6 +186,73 @@ def test_download_zenodo_file_atomic_verified_and_unknown_table_rejected(tmp_pat
     # Unknown requested file rejected cleanly
     with pytest.raises(ValueError, match="unknown release file"):
         ihds_data._download_release_files("24983199", {"metadata.json": meta}, tmp_path, only_files=["bogus.parquet"])
+
+
+def test_interleave_address_families_alternates_starting_with_resolver_choice() -> None:
+    v6 = [(socket.AF_INET6, socket.SOCK_STREAM, 6, "", (f"2001:db8::{i}", 443, 0, 0)) for i in (1, 2, 3)]
+    v4 = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (f"192.0.2.{i}", 443)) for i in (1, 2)]
+    ordered = ihds_data._interleave_address_families(v6 + v4)
+    assert [info[4][0] for info in ordered] == ["2001:db8::1", "192.0.2.1", "2001:db8::2", "192.0.2.2", "2001:db8::3"]
+    assert ihds_data._interleave_address_families([]) == []
+
+
+def test_create_connection_fails_over_past_dead_addresses_quickly() -> None:
+    """A black-holed or refusing first address must cost at most the per-address connect timeout."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as closed:
+        closed.bind(("127.0.0.1", 0))
+        refused = closed.getsockname()
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        live = server.getsockname()
+        infos = [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("192.0.2.1", 9)),  # RFC 5737 TEST-NET-1: never routed
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", refused),
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", live),
+        ]
+        with mock.patch("ihds_balance.data.socket.getaddrinfo", return_value=infos):
+            t0 = time.monotonic()
+            sock = ihds_data._create_connection_with_fallback(("zenodo.test", 443), 30.0, connect_timeout=0.5)
+            elapsed = time.monotonic() - t0
+        with sock:
+            assert sock.getpeername() == live
+            assert sock.gettimeout() == 30.0
+        assert elapsed < 5
+
+        with mock.patch("ihds_balance.data.socket.getaddrinfo", return_value=infos[1:2]):
+            with pytest.raises(OSError):
+                ihds_data._create_connection_with_fallback(("zenodo.test", 443), 30.0, connect_timeout=0.5)
+
+
+def test_download_reports_progress_on_stderr(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    payload = b"x" * 2_500_000
+    files_meta = {"signals.parquet": {"size": len(payload)}}
+
+    class _FakeResp(io.BytesIO):
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            self.close()
+
+    monkeypatch.setattr(ihds_data, "_PROGRESS_INTERVAL_S", 0.0)
+    with mock.patch("ihds_balance.data._urlopen", side_effect=lambda *a, **k: _FakeResp(payload)) as m_open:
+        ihds_data._download_release_files("777", files_meta, tmp_path / "cache")
+        err = capsys.readouterr().err
+        assert "1 of 1 file(s) of Zenodo record 777 are not in the local cache; downloading 2.5 MB" in err
+        assert "Downloading signals.parquet (2.5 MB) from Zenodo record 777" in err
+        assert "signals.parquet: 1.0 MB of 2.5 MB (42%)" in err
+        assert "signals.parquet: done, 2.5 MB" in err
+
+        # Already cached and verified: no download and no output
+        ihds_data._download_release_files("777", files_meta, tmp_path / "cache")
+        assert m_open.call_count == 1
+        assert capsys.readouterr().err == ""
+
+        ihds_data._download_zenodo_file("777", "quiet.dat", tmp_path / "quiet.dat", progress=False)
+        assert capsys.readouterr().err == ""
 
 
 @pytest.mark.parametrize("target_frame", sorted(sp.RHS_PRESETS))
@@ -287,7 +356,7 @@ def test_c7_c10_size_only_entry_missing_metadata_key_and_path_containment(tmp_pa
         def __exit__(self, *args: object) -> None:
             self.close()
 
-    with mock.patch("urllib.request.urlopen", return_value=_FakeResp(b"abcde")) as m_open:
+    with mock.patch("ihds_balance.data._urlopen", return_value=_FakeResp(b"abcde")) as m_open:
         ihds_data._download_release_files("123", {"only file.dat": {"size": 5}}, tmp_path / "dl")
         called_url = m_open.call_args[0][0].full_url
         assert "only%20file.dat" in called_url
