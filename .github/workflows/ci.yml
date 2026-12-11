@@ -92,6 +92,7 @@ jobs:
           import sys, ihds_balance as i
           assert 'matplotlib' not in sys.modules
           assert i.list_datasets().height == 26
+          assert {'instruction_class', 'foot_placement_class', 'primary_source'} <= set(i.list_datasets().columns)
           assert i.list_datasets(harmonized_only=True).height == 17
           assert '10.5281/zenodo.25021565' in i.cite('santos16')
           assert 'ihds_balance_harmonized' in i.export_bibtex(['santos16'])

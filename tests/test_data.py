@@ -20,7 +20,7 @@ from ihds_balance import signal_processing as sp
 def test_list_datasets_catalog_counts() -> None:
     df_all = ihds_data.list_datasets()
     assert df_all.height == 26
-    assert set(df_all.columns) >= {
+    expected_cols = {
         "dataset",
         "in_harmonized",
         "license_spdx",
@@ -28,15 +28,52 @@ def test_list_datasets_catalog_counts() -> None:
         "zenodo_version_doi",
         "zenodo_concept_doi",
         "size_mb",
+        "protocol_scope",
         "instruction_class",
+        "instruction_evidence",
         "foot_placement_class",
         "stance_width_category",
         "arms_position",
         "footwear",
+        "foot_heel_distance_cm",
+        "foot_distance_landmark",
+        "foot_angle_deg",
+        "foot_angle_reference",
+        "visual_target",
+        "instruction_summary",
+        "foot_placement_summary",
+        "condition_notes",
+        "primary_source",
     }
-    assert df_all.filter(pl.col("zenodo_record_id").is_null()).height == 0
-    assert df_all.filter(pl.col("instruction_class").is_null()).height == 0
-    assert df_all.filter(pl.col("foot_placement_class").is_null()).height == 0
+    assert expected_cols <= set(df_all.columns)
+    assert df_all.schema["foot_heel_distance_cm"] == pl.Float64
+    assert df_all.schema["foot_angle_deg"] == pl.Float64
+    assert df_all.schema["n_files"] == pl.Int64
+    assert df_all.schema["in_harmonized"] == pl.Boolean
+    for non_null_col in (
+        "zenodo_record_id",
+        "protocol_scope",
+        "instruction_class",
+        "instruction_evidence",
+        "foot_placement_class",
+        "stance_width_category",
+        "foot_distance_landmark",
+        "foot_angle_reference",
+        "arms_position",
+        "footwear",
+        "primary_source",
+    ):
+        assert df_all.filter(pl.col(non_null_col).is_null()).height == 0, f"Null in {non_null_col}"
+
+    santos = df_all.filter(pl.col("dataset") == "santos16").row(0, named=True)
+    assert santos["instruction_class"] == "still_as_possible"
+    assert santos["foot_heel_distance_cm"] == 10.0
+    assert santos["foot_angle_deg"] == 20.0
+
+    priplata = df_all.filter(pl.col("dataset") == "priplata03").row(0, named=True)
+    assert priplata["foot_heel_distance_cm"] == 8.0
+    assert priplata["foot_angle_deg"] == 40.0
+    assert priplata["footwear"] == "on_insoles"
 
     df_harm = ihds_data.list_datasets(harmonized_only=True)
     assert df_harm.height == 17

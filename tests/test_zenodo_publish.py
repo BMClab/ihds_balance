@@ -961,12 +961,12 @@ def test_z4_z5_z6_upload_timeout_and_index_dir_and_cli_unknown_only(tmp_path: Pa
 
 
 def test_audit_2_3_16_prod_admission_sync_integrity_and_index_allowlist(tmp_path: Path):
-    """Audit #2 (prod harmonized admission), #3 (interrupted sync & live metadata drift), #16 (exact 6-file index)."""
+    """Audit #2 (prod harmonized admission), #3 (interrupted sync & live metadata drift), #16 (exact 7-file index)."""
     import shutil
 
     config = zp.load_zenodo_config()
 
-    # --- Audit #16: Index staging marker stays on disk for safety, excluded from exact 6-file public allowlist ---
+    # --- Audit #16: Index staging marker stays on disk for safety, excluded from exact 7-file public allowlist ---
     idx_state = zp.load_zenodo_state(tmp_path / "idx_state.json")
     idx_out = tmp_path / "idx_stage"
     _, _, idx_files_1 = zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=REPO)
@@ -974,8 +974,26 @@ def test_audit_2_3_16_prod_admission_sync_integrity_and_index_allowlist(tmp_path
     assert {f.name for f in idx_files_1} == zp.PUBLIC_INDEX_ALLOWLIST
     assert len(idx_files_1) == 7
     assert (idx_out / "protocol_metadata.json").is_file()
+    assert json.loads((idx_out / "protocol_metadata.json").read_text(encoding="utf-8")) == json.loads(
+        (REPO / "catalog" / "protocol_metadata.json").read_text(encoding="utf-8")
+    )
     _, _, idx_files_2 = zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=REPO)
     assert [(f.name, f.sha256) for f in idx_files_1] == [(f.name, f.sha256) for f in idx_files_2]
+
+    # Negative check: missing or malformed protocol_metadata.json raises ZenodoSafetyError and preserves prior bundle
+    fake_repo = tmp_path / "fake_repo"
+    (fake_repo / "catalog").mkdir(parents=True)
+    for fn in ("datasets.json", "harmonization_map.json", "participant_overlap.json", "public_privacy_policy.json"):
+        shutil.copy2(REPO / "catalog" / fn, fake_repo / "catalog" / fn)
+    shutil.copy2(REPO / "references.bib", fake_repo / "references.bib")
+    with pytest.raises(zp.ZenodoSafetyError, match="Missing required protocol metadata"):
+        zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=fake_repo)
+    assert (idx_out / "protocol_metadata.json").is_file()  # previous staged bundle preserved
+
+    (fake_repo / "catalog" / "protocol_metadata.json").write_text('{"schema_version": "1.1", "datasets": []}', encoding="utf-8")
+    with pytest.raises(zp.ZenodoSafetyError, match="Invalid .*protocol_metadata.json"):
+        zp.build_index_bundle("sandbox", idx_state, out_dir=idx_out, repo_root=fake_repo)
+    assert (idx_out / "protocol_metadata.json").is_file()
 
     # --- Audit #3: Interrupted sync, live rights tampering, and live relation removal all block publish ---
     state_path = tmp_path / "s3.json"

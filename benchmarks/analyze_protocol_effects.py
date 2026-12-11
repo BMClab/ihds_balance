@@ -1,22 +1,36 @@
 #!/usr/bin/env python3
-"""Investigate whether verbal postural instruction and foot placement affect harmonized COP sway.
+"""Exploratory analysis of verbal postural instruction and foot placement in harmonized COP sway.
 
-Uses equal-duration windowing (30 s for healthy/community adults; 20 s for all adults including
-clinical cohorts), subject-level median aggregation with confirmed overlap deduplication, and
-three complementary analyses:
+Uses equal-duration windowing (30 s for healthy/community cohorts; 20 s for all eligible
+cohorts including clinical groups), subject-level median aggregation with confirmed overlap
+deduplication (pool_include=True), and three complementary analyses:
 
-1. REML random-effects meta-regression with modified HKSJ t-tests at the dataset level
-   (treating dataset as the independent clustering unit).
-2. Class-balanced L2-regularized Logistic Regression evaluated under both Leave-One-Dataset-Out
-   (LODO) cross-validation and naive 5-fold subject-level CV (quantifying lab-identity leakage).
-3. Interpretable shallow CART Decision Trees (max_depth=2 and max_depth=3) evaluated under LODO
-   and naive 5-fold CV, printing human-readable physical-unit split rules.
+1. REML random-effects meta-regression with modified HKSJ t-tests and Benjamini-Hochberg
+   FDR adjustment across outcomes, plus pre-specified sensitivities:
+   - S1: verified COP AP/ML axes only (excluding laboissiere16, whose axes are unverified)
+   - S2: uncued rigid standing only (excluding leeuwis26, which used auditory COP feedback)
+   - S3: stance-width threshold sensitivity (moving lions16 [11 cm heels] into narrow)
+   - S4: explicitly stated relaxed instruction only (still_as_possible vs. explicit_relaxed)
+2. Class- and dataset-balanced L2-regularized Logistic Regression evaluated under:
+   - Leave-One-Dataset-Out (LODO) CV with exact Mann-Whitney U dataset-AUC p-values
+   - Leave-One-Lab-Out (LOLO) CV grouping known same-laboratory dataset families
+   - Repeated (5x) naive 5-fold subject-level CV (quantifying dataset/lab leakage)
+3. Interpretable shallow CART Decision Trees (max_depth=2 and max_depth=3) evaluated under
+   the same LODO, LOLO, and repeated naive 5-fold CV protocols.
+
+Important methodological caveats:
+- Each meta-regression is a single-moderator observational between-study model; it estimates
+  between-study associations rather than causal within-laboratory effects.
+- Individual ages are unreported for several studies (aprigio21, engel25, hagio19) and
+  lions16 includes participants aged 17.3-34.1 yr; no individual age filter is applied.
+- Equal-duration windows use the opening segment (mode="first") of each trial.
 
 Requires only core ihds_balance dependencies (numpy, scipy, polars); zero extra packages needed.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from dataclasses import dataclass
@@ -28,9 +42,11 @@ import polars as pl
 from scipy import optimize, stats
 
 import ihds_balance as ihds
+from ihds_balance import _resources
 
 REPO = Path(__file__).resolve().parents[1]
 PROTOCOL_PATH = REPO / "catalog" / "protocol_metadata.json"
+HMAP_PATH = REPO / "catalog" / "harmonization_map.json"
 
 # Strict baseline quiet-standing conditions (eyes open, rigid surface, no secondary tasks)
 EO_RIGID_BASELINE_CONDITIONS: dict[str, set[str]] = {
@@ -48,6 +64,15 @@ EO_RIGID_BASELINE_CONDITIONS: dict[str, set[str]] = {
     "santos17": {"open_rigid"},
     "streepey21": {"WON"},
     "wang20": {"quiet_baseline_Q1"},
+}
+
+# Known same-laboratory dataset families for Leave-One-Lab-Out (LOLO) sensitivity
+LAB_FAMILY_MAP: dict[str, str] = {
+    "santos16": "bmclab_ufabc",
+    "santos17": "bmclab_ufabc",
+    "boari21": "bmclab_ufabc",
+    "audiffren16": "paris_cognac_g",
+    "bargiotas21": "paris_cognac_g",
 }
 
 FEATURE_COLS: tuple[str, ...] = (
@@ -72,14 +97,27 @@ FEATURE_UNITS: dict[str, str] = {
 
 
 # ---------------------------------------------------------------------------
-# Pure NumPy/SciPy ML & Meta-Regression Primitives
+# Helpers & Pure NumPy/SciPy ML + Meta-Regression Primitives
 # ---------------------------------------------------------------------------
 
 
+def _finite_round(val: float | None, ndigits: int) -> float | None:
+    if val is None or not math.isfinite(float(val)):
+        return None
+    return round(float(val), ndigits)
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def roc_auc_score(y_true: np.ndarray, y_score: np.ndarray) -> float:
-    """Exact Mann-Whitney U ROC-AUC."""
+    """Exact Mann-Whitney U ROC-AUC (ties averaged)."""
     y = np.asarray(y_true, dtype=int)
     s = np.asarray(y_score, dtype=float)
+    valid = np.isfinite(s)
+    y = y[valid]
+    s = s[valid]
     pos = y == 1
     neg = y == 0
     n1, n0 = int(np.sum(pos)), int(np.sum(neg))
@@ -88,6 +126,22 @@ def roc_auc_score(y_true: np.ndarray, y_score: np.ndarray) -> float:
     ranks = stats.rankdata(s)
     u = float(np.sum(ranks[pos])) - n1 * (n1 + 1) / 2.0
     return u / (n1 * n0)
+
+
+def exact_auc_pvalue(y_true: np.ndarray, y_score: np.ndarray) -> float:
+    """Two-sided exact (or tie-corrected asymptotic) Mann-Whitney U p-value for AUC != 0.5."""
+    y = np.asarray(y_true, dtype=int)
+    s = np.asarray(y_score, dtype=float)
+    valid = np.isfinite(s)
+    y = y[valid]
+    s = s[valid]
+    x1 = s[y == 1]
+    x0 = s[y == 0]
+    if len(x1) == 0 or len(x0) == 0:
+        return float("nan")
+    has_ties = len(np.unique(s)) < len(s)
+    method = "asymptotic" if has_ties else "exact"
+    return float(stats.mannwhitneyu(x1, x0, alternative="two-sided", method=method).pvalue)
 
 
 def balanced_accuracy(y_true: np.ndarray, y_pred: np.ndarray) -> float:
@@ -100,332 +154,515 @@ def balanced_accuracy(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return 0.5 * (tpr + tnr)
 
 
-def _sample_weights(y: np.ndarray, datasets: np.ndarray | None = None, balance_datasets: bool = True) -> np.ndarray:
-    """Compute class-balanced (and optionally equal-dataset-weighted) sample weights."""
-    y = np.asarray(y, dtype=int)
-    w = np.ones(len(y), dtype=np.float64)
-    if balance_datasets and datasets is not None:
-        for ds in np.unique(datasets):
-            m = datasets == ds
-            w[m] = 1.0 / float(np.sum(m))
-    # Normalize total weight per class to 0.5
+def bh_adjust(p_values: list[float | None]) -> list[float | None]:
+    """Benjamini-Hochberg FDR adjustment across a family of p-values."""
+    valid_idx = [i for i, p in enumerate(p_values) if p is not None and math.isfinite(p)]
+    m = len(valid_idx)
+    out: list[float | None] = [None] * len(p_values)
+    if m == 0:
+        return out
+    ordered = sorted(valid_idx, key=lambda i: float(p_values[i]))  # type: ignore[arg-type]
+    running_min = 1.0
+    for rank_rev, idx in enumerate(reversed(ordered)):
+        rank = m - rank_rev
+        q = min(running_min, float(p_values[idx]) * m / rank)  # type: ignore[arg-type]
+        running_min = q
+        out[idx] = min(1.0, q)
+    return out
+
+
+def make_dataset_balanced_weights(y: np.ndarray, groups: np.ndarray) -> np.ndarray:
+    """Weight each subject so every group (dataset or lab) and both classes contribute equally."""
+    w = np.zeros(len(y), dtype=float)
     for cls in (0, 1):
-        m = y == cls
-        tot = float(np.sum(w[m]))
-        if tot > 0:
-            w[m] *= 0.5 / tot
-    return w * len(y)
+        cls_mask = y == cls
+        cls_groups = np.unique(groups[cls_mask])
+        if len(cls_groups) == 0:
+            continue
+        for g in cls_groups:
+            m = cls_mask & (groups == g)
+            w[m] = 1.0 / (2.0 * len(cls_groups) * float(np.sum(m)))
+    total = float(np.sum(w))
+    return w * (len(y) / total) if total > 0 else np.ones(len(y), dtype=float)
 
 
 class LogisticL2:
-    """Standardized class-balanced L2-regularized logistic regression via L-BFGS-B."""
+    """Weighted L2-regularized binary logistic regression (weighted standardization + L-BFGS-B)."""
 
-    def __init__(self, l2_reg: float = 1.0) -> None:
-        self.l2_reg = float(l2_reg)
-        self.mu_: np.ndarray | None = None
-        self.sd_: np.ndarray | None = None
+    def __init__(self, l2_reg: float = 5.0) -> None:
+        self.l2_reg = l2_reg
+        self.mean_: np.ndarray | None = None
+        self.std_: np.ndarray | None = None
         self.coef_: np.ndarray | None = None
         self.intercept_: float = 0.0
+        self.converged_: bool = False
 
     def fit(self, X: np.ndarray, y: np.ndarray, sample_weight: np.ndarray | None = None) -> LogisticL2:
-        X = np.asarray(X, dtype=np.float64)
-        y = np.asarray(y, dtype=np.float64)
-        w = np.ones(len(y), dtype=np.float64) if sample_weight is None else np.asarray(sample_weight, dtype=np.float64)
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        n, d = X.shape
+        w = np.ones(n, dtype=float) if sample_weight is None else np.asarray(sample_weight, dtype=float)
         w = w / float(np.sum(w))
-        self.mu_ = np.mean(X, axis=0)
-        sd = np.std(X, axis=0, ddof=0)
-        self.sd_ = np.where(sd > 1e-12, sd, 1.0)
-        Z = (X - self.mu_) / self.sd_
-        d = Z.shape[1]
-        lam = self.l2_reg / max(1.0, float(len(y)))
 
-        def loss_grad(params: np.ndarray) -> tuple[float, np.ndarray]:
+        # Weighted standardization consistent with weighted logistic loss
+        mean = np.sum(w[:, None] * X, axis=0)
+        var = np.sum(w[:, None] * (X - mean) ** 2, axis=0)
+        std = np.sqrt(np.maximum(var, 0.0))
+        std[std < 1e-12] = 1.0
+        self.mean_ = mean
+        self.std_ = std
+        Xs = (X - self.mean_) / self.std_
+
+        def loss_and_grad(params: np.ndarray) -> tuple[float, np.ndarray]:
             b = params[0]
             beta = params[1:]
-            eta = np.clip(b + Z @ beta, -30.0, 30.0)
-            p = 1.0 / (1.0 + np.exp(-eta))
-            # Weighted log-loss + L2 penalty on slopes only
-            ll = -np.sum(w * (y * np.log(np.clip(p, 1e-15, 1.0)) + (1.0 - y) * np.log(np.clip(1.0 - p, 1e-15, 1.0))))
-            reg = 0.5 * lam * float(np.dot(beta, beta))
+            z = np.clip(b + Xs @ beta, -35.0, 35.0)
+            p = 1.0 / (1.0 + np.exp(-z))
+            loss = float(np.sum(w * (np.logaddexp(0.0, z) - y * z))) + 0.5 * self.l2_reg * float(np.sum(beta**2)) / n
             diff = w * (p - y)
-            gb = float(np.sum(diff))
-            gbeta = Z.T @ diff + lam * beta
-            return float(ll + reg), np.concatenate([[gb], gbeta])
+            grad = np.empty_like(params)
+            grad[0] = float(np.sum(diff))
+            grad[1:] = Xs.T @ diff + (self.l2_reg / n) * beta
+            return loss, grad
 
-        res = optimize.minimize(loss_grad, np.zeros(d + 1), jac=True, method="L-BFGS-B")
+        res = optimize.minimize(
+            loss_and_grad,
+            np.zeros(d + 1, dtype=float),
+            jac=True,
+            method="L-BFGS-B",
+            options={"ftol": 1e-12, "maxiter": 500},
+        )
+        self.converged_ = bool(res.success)
         self.intercept_ = float(res.x[0])
         self.coef_ = res.x[1:].copy()
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
-        assert self.mu_ is not None and self.sd_ is not None and self.coef_ is not None
-        Z = (np.asarray(X, dtype=np.float64) - self.mu_) / self.sd_
-        eta = np.clip(self.intercept_ + Z @ self.coef_, -30.0, 30.0)
-        return 1.0 / (1.0 + np.exp(-eta))
+        assert self.mean_ is not None and self.std_ is not None and self.coef_ is not None
+        Xs = (np.asarray(X, dtype=float) - self.mean_) / self.std_
+        z = np.clip(self.intercept_ + Xs @ self.coef_, -35.0, 35.0)
+        return 1.0 / (1.0 + np.exp(-z))
 
 
 @dataclass
-class TreeNode:
-    prob1: float
+class _TreeNode:
+    prob: float
     n_samples: int
     n_pos: int
-    feature_idx: int | None = None
+    feature: int | None = None
     threshold: float | None = None
-    left: TreeNode | None = None
-    right: TreeNode | None = None
+    left: _TreeNode | None = None
+    right: _TreeNode | None = None
+    gain: float = 0.0
 
 
 class DecisionTreeCART:
-    """Exact weighted Gini CART classifier (shallow, interpretable)."""
+    """Weighted binary CART classifier using Gini impurity (first candidate retained on exact ties)."""
 
     def __init__(self, max_depth: int = 2, min_samples_leaf: int = 10) -> None:
-        self.max_depth = int(max_depth)
-        self.min_samples_leaf = int(min_samples_leaf)
-        self.root_: TreeNode | None = None
+        self.max_depth = max_depth
+        self.min_samples_leaf = min_samples_leaf
+        self.root_: _TreeNode | None = None
         self.feature_importances_: np.ndarray | None = None
 
+    @staticmethod
+    def _gini(w_pos: float, w_tot: float) -> float:
+        if w_tot <= 0.0:
+            return 0.0
+        p = w_pos / w_tot
+        return 2.0 * p * (1.0 - p)
+
     def fit(self, X: np.ndarray, y: np.ndarray, sample_weight: np.ndarray | None = None) -> DecisionTreeCART:
-        X = np.asarray(X, dtype=np.float64)
+        X = np.asarray(X, dtype=float)
         y = np.asarray(y, dtype=int)
-        w = np.ones(len(y), dtype=np.float64) if sample_weight is None else np.asarray(sample_weight, dtype=np.float64)
-        imp = np.zeros(X.shape[1], dtype=np.float64)
+        n, d = X.shape
+        w = np.ones(n, dtype=float) if sample_weight is None else np.asarray(sample_weight, dtype=float)
+        importances = np.zeros(d, dtype=float)
 
-        def gini(w_tot: float, w_pos: float) -> float:
-            if w_tot <= 0.0:
-                return 0.0
-            p = w_pos / w_tot
-            return 2.0 * p * (1.0 - p)
-
-        def build(idx: np.ndarray, depth: int) -> TreeNode:
+        def build(idx: np.ndarray, depth: int) -> _TreeNode:
             wy = w[idx]
             yy = y[idx]
             w_tot = float(np.sum(wy))
             w_pos = float(np.sum(wy[yy == 1]))
-            p1 = w_pos / w_tot if w_tot > 0 else 0.5
-            node = TreeNode(prob1=p1, n_samples=len(idx), n_pos=int(np.sum(yy == 1)))
-            if depth >= self.max_depth or len(idx) < 2 * self.min_samples_leaf or p1 <= 1e-9 or p1 >= 1.0 - 1e-9:
+            prob = w_pos / w_tot if w_tot > 0 else 0.5
+            node = _TreeNode(prob=prob, n_samples=len(idx), n_pos=int(np.sum(yy == 1)))
+            if depth >= self.max_depth or len(idx) < 2 * self.min_samples_leaf or w_pos == 0.0 or w_pos == w_tot:
                 return node
 
-            parent_g = gini(w_tot, w_pos)
+            parent_imp = self._gini(w_pos, w_tot)
             best_gain = 1e-12
             best_feat: int | None = None
             best_thr: float | None = None
-            best_mask: np.ndarray | None = None
+            best_left_idx: np.ndarray | None = None
+            best_right_idx: np.ndarray | None = None
 
-            for j in range(X.shape[1]):
-                vals = X[idx, j]
-                order = np.argsort(vals)
+            for f in range(d):
+                vals = X[idx, f]
+                order = np.argsort(vals, kind="mergesort")
                 sv = vals[order]
                 sw = wy[order]
                 sy = yy[order]
-                cw = np.cumsum(sw)
-                cp = np.cumsum(sw * sy)
-                # Valid split positions where value changes and both sides have >= min_samples_leaf
+                cum_w = np.cumsum(sw)
+                cum_pos = np.cumsum(sw * sy)
                 for k in range(self.min_samples_leaf - 1, len(idx) - self.min_samples_leaf):
                     if sv[k] == sv[k + 1]:
                         continue
-                    wl = float(cw[k])
+                    wl = float(cum_w[k])
                     wr = w_tot - wl
-                    pl = float(cp[k])
-                    pr = w_pos - pl
-                    gain = w_tot * parent_g - (wl * gini(wl, pl) + wr * gini(wr, pr))
+                    p_left = float(cum_pos[k])
+                    p_right = w_pos - p_left
+                    gain = w_tot * parent_imp - (wl * self._gini(p_left, wl) + wr * self._gini(p_right, wr))
                     if gain > best_gain:
                         best_gain = gain
-                        best_feat = j
-                        best_thr = 0.5 * (float(sv[k]) + float(sv[k + 1]))
-                        best_mask = vals <= best_thr
+                        best_feat = f
+                        best_thr = 0.5 * float(sv[k] + sv[k + 1])
+                        best_left_idx = idx[order[: k + 1]]
+                        best_right_idx = idx[order[k + 1 :]]
 
-            if best_feat is None or best_thr is None or best_mask is None:
+            if best_feat is None or best_thr is None or best_left_idx is None or best_right_idx is None:
                 return node
-            imp[best_feat] += best_gain
-            node.feature_idx = best_feat
+            importances[best_feat] += best_gain
+            node.feature = best_feat
             node.threshold = best_thr
-            node.left = build(idx[best_mask], depth + 1)
-            node.right = build(idx[~best_mask], depth + 1)
+            node.gain = best_gain
+            node.left = build(best_left_idx, depth + 1)
+            node.right = build(best_right_idx, depth + 1)
             return node
 
-        self.root_ = build(np.arange(len(y)), 0)
-        tot_imp = float(np.sum(imp))
-        self.feature_importances_ = imp / tot_imp if tot_imp > 0 else imp
+        self.root_ = build(np.arange(n), 0)
+        tot_imp = float(np.sum(importances))
+        self.feature_importances_ = importances / tot_imp if tot_imp > 0 else importances
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
         assert self.root_ is not None
-        X = np.asarray(X, dtype=np.float64)
-        out = np.empty(len(X), dtype=np.float64)
+        X = np.asarray(X, dtype=float)
+        out = np.empty(len(X), dtype=float)
         for i in range(len(X)):
             node = self.root_
-            while node.feature_idx is not None and node.threshold is not None and node.left is not None and node.right is not None:
-                node = node.left if X[i, node.feature_idx] <= node.threshold else node.right
-            out[i] = node.prob1
+            while node.feature is not None and node.threshold is not None:
+                assert node.left is not None and node.right is not None
+                node = node.left if X[i, node.feature] <= node.threshold else node.right
+            out[i] = node.prob
         return out
 
-    def format_rules(self, feature_names: list[str], exp_thresholds: bool = True) -> list[str]:
+    def format_rules(self, feature_names: list[str], *, exp_thresholds: bool = True) -> str:
         assert self.root_ is not None
         lines: list[str] = []
 
-        def walk(node: TreeNode, indent: str) -> None:
-            if node.feature_idx is None or node.threshold is None or node.left is None or node.right is None:
-                lines.append(f"{indent}-> P(class=1)={node.prob1:.2f} (n={node.n_samples}, pos={node.n_pos})")
+        def walk(node: _TreeNode, indent: int) -> None:
+            pad = "  " * indent
+            if node.feature is None or node.threshold is None:
+                lines.append(
+                    f"{pad}-> weighted_P(class=1)={node.prob:.2f} (raw n={node.n_samples}, raw_pos={node.n_pos})"
+                )
                 return
-            fname = feature_names[node.feature_idx]
+            fname = feature_names[node.feature]
             unit = FEATURE_UNITS.get(fname, "")
-            thr_disp = f"{math.exp(node.threshold):.3g} {unit}".strip() if exp_thresholds else f"{node.threshold:.3g}"
-            lines.append(f"{indent}if {fname} <= {thr_disp}:")
-            walk(node.left, indent + "  ")
-            lines.append(f"{indent}else ({fname} > {thr_disp}):")
-            walk(node.right, indent + "  ")
+            thr_val = math.exp(node.threshold) if exp_thresholds else node.threshold
+            lines.append(f"{pad}if {fname} <= {thr_val:.3g} {unit}:")
+            assert node.left is not None and node.right is not None
+            walk(node.left, indent + 1)
+            lines.append(f"{pad}else ({fname} > {thr_val:.3g} {unit}):")
+            walk(node.right, indent + 1)
 
-        walk(self.root_, "")
-        return lines
+        walk(self.root_, 0)
+        return "\n".join(lines)
 
 
 def reml_meta_regression(y: np.ndarray, vi: np.ndarray, x: np.ndarray) -> dict[str, float]:
-    """Random-effects REML meta-regression y_i = b0 + b1 * x_i + u_i + e_i with modified HKSJ inference."""
-    y = np.asarray(y, dtype=np.float64)
-    vi = np.asarray(vi, dtype=np.float64)
-    x = np.asarray(x, dtype=np.float64)
+    """Scale-invariant REML random-effects meta-regression with explicit tau^2=0 boundary check and modified HKSJ."""
+    y = np.asarray(y, dtype=float)
+    vi = np.asarray(vi, dtype=float)
+    x = np.asarray(x, dtype=float)
     k = len(y)
     X = np.column_stack([np.ones(k), x])
     p = X.shape[1]
-    if k <= p or np.std(x) < 1e-12:
-        return {"k": float(k), "beta1": float("nan"), "ratio": float("nan"), "ci_low": float("nan"), "ci_high": float("nan"), "p_hksj": float("nan"), "tau2": float("nan"), "i2_res": float("nan")}
+    if k <= p or np.std(x) < 1e-12 or np.linalg.matrix_rank(X) < p:
+        return {
+            "beta": float("nan"),
+            "se": float("nan"),
+            "gmr": float("nan"),
+            "gmr_lo": float("nan"),
+            "gmr_hi": float("nan"),
+            "t_stat": float("nan"),
+            "p_hksj": float("nan"),
+            "tau2_res": float("nan"),
+            "i2_res_pct": float("nan"),
+            "i2_q_res_pct": float("nan"),
+            "r2_pct": float("nan"),
+        }
 
-    def neg_reml(tau2: float) -> float:
-        w = 1.0 / (vi + tau2)
-        XtW = X.T * w
-        XtWX = XtW @ X
-        sign, logdet_xtwx = np.linalg.slogdet(XtWX)
-        if sign <= 0:
-            return 1e12
-        beta = np.linalg.solve(XtWX, XtW @ y)
-        r = y - X @ beta
-        return 0.5 * (float(np.sum(np.log(vi + tau2))) + float(logdet_xtwx) + float(np.sum(w * r * r)))
+    # Normalize to O(1) dimensionless scale (matching ihds_balance.confidence._estimate_tau2_reml)
+    scale_ref = float(np.var(y, ddof=1)) + float(np.mean(vi))
+    if scale_ref <= 0.0:
+        scale_ref = 1.0
+    y0 = float(np.mean(y))
+    yn = (y - y0) / math.sqrt(scale_ref)
+    vn = vi / scale_ref
 
-    upper = max(10.0, 20.0 * float(np.var(y, ddof=1)))
-    res = optimize.minimize_scalar(neg_reml, bounds=(0.0, upper), method="bounded")
-    tau2 = float(max(0.0, res.x))
+    def _fit_reml_tau2(design: np.ndarray) -> tuple[float, bool]:
+        def neg_reml_ll(tau2_n: float) -> float:
+            w = 1.0 / (vn + tau2_n)
+            XtWX = design.T @ (w[:, None] * design)
+            sign, logdet = np.linalg.slogdet(XtWX)
+            if sign <= 0:
+                return 1e12
+            beta = np.linalg.solve(XtWX, design.T @ (w * yn))
+            resid = yn - design @ beta
+            return 0.5 * (
+                float(np.sum(np.log(vn + tau2_n))) + float(logdet) + float(np.sum(w * resid * resid))
+            )
 
-    w = 1.0 / (vi + tau2)
-    XtW = X.T * w
-    XtWX = XtW @ X
-    cov = np.linalg.inv(XtWX)
-    beta = cov @ (XtW @ y)
-    r = y - X @ beta
+        res = optimize.minimize_scalar(
+            neg_reml_ll,
+            bounds=(0.0, 100.0),
+            method="bounded",
+            options={"xatol": 1e-12},
+        )
+        tau2_n = float(res.x)
+        if neg_reml_ll(0.0) <= neg_reml_ll(tau2_n):
+            return 0.0, bool(res.success)
+        return max(0.0, tau2_n) * scale_ref, bool(res.success)
+
+    tau2_res, ok_res = _fit_reml_tau2(X)
+    tau2_null, _ = _fit_reml_tau2(np.ones((k, 1)))
+    if not ok_res:
+        return {
+            "beta": float("nan"),
+            "se": float("nan"),
+            "gmr": float("nan"),
+            "gmr_lo": float("nan"),
+            "gmr_hi": float("nan"),
+            "t_stat": float("nan"),
+            "p_hksj": float("nan"),
+            "tau2_res": float("nan"),
+            "i2_res_pct": float("nan"),
+            "i2_q_res_pct": float("nan"),
+            "r2_pct": float("nan"),
+        }
+
+    w = 1.0 / (vi + tau2_res)
+    XtWX = X.T @ (w[:, None] * X)
+    cov_base = np.linalg.inv(XtWX)
+    beta_hat = cov_base @ (X.T @ (w * y))
+    resid = y - X @ beta_hat
+    q_res = float(np.sum(w * resid * resid))
     df = k - p
-    q_res = float(np.sum(w * r * r))
-    q_hksj = max(1.0, q_res / float(df))
-    se1 = math.sqrt(q_hksj * float(cov[1, 1]))
-    t_val = float(beta[1]) / se1 if se1 > 0 else float("nan")
-    p_val = float(2.0 * stats.t.sf(abs(t_val), df)) if math.isfinite(t_val) else float("nan")
+    # Modified Knapp-Hartung / Sidik-Jonkman (Röver et al., 2015)
+    q_star = max(1.0, q_res / df)
+    se_hksj = math.sqrt(q_star * float(cov_base[1, 1]))
+    beta1 = float(beta_hat[1])
+    t_stat = beta1 / se_hksj if se_hksj > 0 else float("nan")
+    p_val = float(2.0 * stats.t.sf(abs(t_stat), df)) if math.isfinite(t_stat) else float("nan")
     t_crit = float(stats.t.ppf(0.975, df))
-    b1 = float(beta[1])
-    # Residual I^2
+
+    # Higgins-style tau^2 / (tau^2 + s^2) residual I^2 (matching confidence.py) + Q-based residual I^2
     w_fe = 1.0 / vi
-    XtW_fe = X.T * w_fe
-    beta_fe = np.linalg.solve(XtW_fe @ X, XtW_fe @ y)
-    q_fe = float(np.sum(w_fe * (y - X @ beta_fe) ** 2))
-    i2_res = max(0.0, 100.0 * (q_fe - df) / q_fe) if q_fe > 0 else 0.0
+    P_fe = np.diag(w_fe) - (w_fe[:, None] * X) @ np.linalg.inv(X.T @ (w_fe[:, None] * X)) @ (X.T * w_fe[None, :])
+    tr_p = float(np.trace(P_fe))
+    s2_typ = df / tr_p if tr_p > 0 else float(np.mean(vi))
+    i2_res = 100.0 * tau2_res / (tau2_res + s2_typ) if (tau2_res + s2_typ) > 0 else 0.0
+    i2_q_res = max(0.0, 100.0 * (q_res - df) / q_res) if q_res > 0 else 0.0
+    r2_pct = max(0.0, 100.0 * (tau2_null - tau2_res) / tau2_null) if tau2_null > 1e-12 else 0.0
+
     return {
-        "k": float(k),
-        "beta1": b1,
-        "ratio": math.exp(b1),
-        "ci_low": math.exp(b1 - t_crit * se1),
-        "ci_high": math.exp(b1 + t_crit * se1),
+        "beta": beta1,
+        "se": se_hksj,
+        "gmr": math.exp(beta1),
+        "gmr_lo": math.exp(beta1 - t_crit * se_hksj),
+        "gmr_hi": math.exp(beta1 + t_crit * se_hksj),
+        "t_stat": t_stat,
         "p_hksj": p_val,
-        "tau2": tau2,
-        "i2_res": i2_res,
+        "tau2_res": tau2_res,
+        "i2_res_pct": i2_res,
+        "i2_q_res_pct": i2_q_res,
+        "r2_pct": r2_pct,
     }
 
 
 # ---------------------------------------------------------------------------
-# Cohort Construction (Equal-Duration Windowing)
+# Cohort Construction & Analysis
 # ---------------------------------------------------------------------------
 
 
-def build_equal_window_subject_cohort(
+def build_subject_cohort(
     h: ihds.HarmonizedDataset,
     protocol_df: pl.DataFrame,
+    axis_conf_df: pl.DataFrame,
     *,
     window_s: float,
     healthy_community_only: bool,
 ) -> pl.DataFrame:
-    """Build equal-duration subject-level median COP features joined with protocol metadata."""
-    rec = h.records.select(["record_id", "dataset", "subject_id", "vision", "surface", "clinical_group", "condition_raw", "duration_s", "has_cop_2d", "pool_include"])
-    subj = h.subjects.select(["subject_id", "age_years", "sex"])
-    base = rec.join(subj, on="subject_id", how="left").filter(
-        pl.col("pool_include")
-        & (pl.col("vision") == "open")
-        & (pl.col("surface") == "rigid")
-        & pl.col("has_cop_2d")
-        & (pl.col("duration_s") >= window_s - 0.05)
-    )
-    # Keep strictly baseline quiet-standing conditions
-    cond_expr = pl.lit(False)
-    for ds_id, allowed in EO_RIGID_BASELINE_CONDITIONS.items():
-        cond_expr = cond_expr | ((pl.col("dataset") == ds_id) & pl.col("condition_raw").is_in(sorted(allowed)))
-    base = base.filter(cond_expr)
-    if healthy_community_only:
-        base = base.filter(pl.col("clinical_group").is_in(["healthy", "community_adult"]))
+    """Build equal-duration EO rigid baseline subject-level dataframe with protocol & axis confidence metadata."""
+    cond_rows = [{"dataset": ds, "condition_raw": c} for ds, cs in EO_RIGID_BASELINE_CONDITIONS.items() for c in cs]
+    cond_df = pl.DataFrame(cond_rows)
 
-    win = ihds.compute_windowed_features(
-        base,
-        h.cop_signals,
+    eligible_health = ["healthy", "community_adult"] if healthy_community_only else None
+    rec = (
+        h.records.join(cond_df, on=["dataset", "condition_raw"], how="inner")
+        .join(h.subjects.select(["subject_id", "clinical_group", "age_years", "sex"]), on="subject_id", how="left")
+        .filter(
+            (pl.col("vision") == "open")
+            & (pl.col("surface") == "rigid")
+            & pl.col("pool_include")
+            & pl.col("has_cop_2d")
+            & (pl.col("duration_s") >= window_s - 0.05)
+        )
+    )
+    if eligible_health is not None:
+        rec = rec.filter(pl.col("clinical_group").is_in(eligible_health))
+
+    # Filter COP signals to selected record IDs BEFORE materialization (memory/WASM safe)
+    rec_ids = rec["record_id"].to_list()
+    cop_lf = h.signals("cop", record_ids=rec_ids)
+    win_df = ihds.compute_windowed_features(
+        rec,
+        cop_lf,
         window_s=window_s,
         mode="first",
-        start_s=0.0,
-        re_demean=True,
         preset="core",
-        validate_clock=True,
+        on_error="skip",
     )
-    win = win.with_columns((pl.col("cop_rms_ml") / pl.col("cop_rms_ap")).alias("cop_ml_ap_ratio"))
 
-    # Aggregate to 1 row per unique subject (median across trial repetitions)
-    agg_exprs = [pl.col(c).median().alias(c) for c in FEATURE_COLS]
-    agg_exprs.extend(
-        [
-            pl.col("age_years").first().alias("age_years"),
-            pl.col("sex").first().alias("sex"),
-            pl.col("clinical_group").first().alias("clinical_group"),
-            pl.len().alias("n_trials"),
-        ]
+    trial_df = (
+        win_df.join(
+            rec.select(["record_id", "dataset", "subject_id", "clinical_group", "age_years", "sex", "condition_raw"]),
+            on="record_id",
+            how="inner",
+        )
+        .with_columns((pl.col("cop_rms_ml") / pl.col("cop_rms_ap")).alias("cop_ml_ap_ratio"))
+        .drop_nulls(list(FEATURE_COLS))
     )
-    subj_df = win.group_by(["dataset", "subject_id"]).agg(agg_exprs).sort(["dataset", "subject_id"])
-    return subj_df.join(protocol_df, on="dataset", how="left")
+
+    subj_df = (
+        trial_df.group_by(["dataset", "subject_id", "clinical_group", "age_years", "sex"])
+        .agg([pl.col(c).median().alias(c) for c in FEATURE_COLS] + [pl.len().alias("n_trials")])
+        .join(protocol_df, on="dataset", how="left")
+        .join(axis_conf_df, on="dataset", how="left")
+        .with_columns(
+            pl.col("dataset")
+            .replace_strict(LAB_FAMILY_MAP, default=pl.col("dataset"))
+            .alias("lab_family")
+        )
+        .sort(["dataset", "subject_id"])
+    )
+    return subj_df
 
 
-# ---------------------------------------------------------------------------
-# LODO vs. Naive CV Evaluation Helper
-# ---------------------------------------------------------------------------
+def summarize_by_dataset(subj_df: pl.DataFrame) -> pl.DataFrame:
+    """Dataset-level geometric means and log-scale sampling variances (s^2 / n) for each feature."""
+    agg_exprs: list[pl.Expr] = [
+        pl.len().alias("n_subj"),
+        pl.col("age_years").median().alias("med_age"),
+        pl.col("age_years").is_not_null().sum().alias("n_age_known"),
+    ]
+    for c in FEATURE_COLS:
+        agg_exprs.extend(
+            [
+                pl.col(c).log().mean().exp().alias(f"{c}_gm"),
+                pl.col(c).log().mean().alias(f"{c}_log_mean"),
+                (pl.col(c).log().var(ddof=1) / pl.len()).alias(f"{c}_log_vi"),
+            ]
+        )
+    return (
+        subj_df.group_by(
+            [
+                "dataset",
+                "lab_family",
+                "cop_axis_verified",
+                "instruction_class",
+                "instruction_evidence",
+                "foot_placement_class",
+                "stance_width_category",
+                "arms_position",
+                "footwear",
+            ]
+        )
+        .agg(agg_exprs)
+        .sort("dataset")
+    )
 
 
-def evaluate_classification_task(
-    df: pl.DataFrame,
+def _eval_group_cv(
+    factory: Any,
+    X: np.ndarray,
+    y: np.ndarray,
+    groups: np.ndarray,
+    ds_ids: np.ndarray,
+) -> dict[str, Any]:
+    """Leave-One-Group-Out CV (group = dataset for LODO, or lab_family for LOLO)."""
+    uniq_g = sorted(set(groups.tolist()))
+    oof_probs = np.full(len(y), np.nan, dtype=float)
+    skipped_groups: list[str] = []
+    for g_val in uniq_g:
+        test_m = groups == g_val
+        train_m = ~test_m
+        if len(np.unique(y[train_m])) < 2:
+            skipped_groups.append(str(g_val))
+            continue
+        w_tr = make_dataset_balanced_weights(y[train_m], groups[train_m])
+        clf = factory().fit(X[train_m], y[train_m], w_tr)
+        oof_probs[test_m] = clf.predict_proba(X[test_m])
+
+    valid = np.isfinite(oof_probs)
+    if skipped_groups or not np.all(valid):
+        return {
+            "complete": False,
+            "skipped_groups": skipped_groups,
+            "subj_auc": None,
+            "subj_bacc": None,
+            "group_auc": None,
+            "group_auc_p_exact": None,
+            "group_bacc": None,
+            "per_group_mean_prob": {},
+        }
+
+    subj_auc = roc_auc_score(y, oof_probs)
+    subj_bacc = balanced_accuracy(y, (oof_probs >= 0.5).astype(int))
+    g_y = np.array([int(y[groups == g][0]) for g in uniq_g])
+    g_p = np.array([float(np.mean(oof_probs[groups == g])) for g in uniq_g])
+    g_auc = roc_auc_score(g_y, g_p)
+    g_auc_p = exact_auc_pvalue(g_y, g_p)
+    g_bacc = balanced_accuracy(g_y, (g_p >= 0.5).astype(int))
+    return {
+        "complete": True,
+        "skipped_groups": [],
+        "subj_auc": _finite_round(subj_auc, 3),
+        "subj_bacc": _finite_round(subj_bacc, 3),
+        "group_auc": _finite_round(g_auc, 3),
+        "group_auc_p_exact": _finite_round(g_auc_p, 4),
+        "group_bacc": _finite_round(g_bacc, 3),
+        "per_group_mean_prob": {g: _finite_round(float(p), 3) for g, p in zip(uniq_g, g_p, strict=True)},
+    }
+
+
+def evaluate_classifiers(
+    subj_df: pl.DataFrame,
     *,
     task_name: str,
-    y_col: str,
+    y_expr: pl.Expr,
     feature_cols: tuple[str, ...] = FEATURE_COLS,
-    balance_datasets: bool = True,
+    n_naive_repeats: int = 5,
 ) -> dict[str, Any]:
-    """Run LODO CV and naive 5-fold subject CV for Logistic Regression and shallow CART trees."""
-    sub = df.filter(pl.col(y_col).is_not_null())
-    for c in feature_cols:
-        sub = sub.filter(pl.col(c).is_not_null() & pl.col(c).is_finite() & (pl.col(c) > 0.0))
-
-    X_log = np.column_stack([np.log(sub[c].to_numpy().astype(np.float64)) for c in feature_cols])
-    y = sub[y_col].to_numpy().astype(int)
+    """Run Logistic Regression and CART (depth 2 & 3) under LODO, LOLO (lab-grouped), and repeated naive 5-fold CV."""
+    sub = subj_df.with_columns(y_expr.alias("y")).filter(pl.col("y").is_not_null())
+    X = np.log(sub.select(list(feature_cols)).to_numpy().astype(float))
+    y = sub["y"].to_numpy().astype(int)
     ds = sub["dataset"].to_numpy()
-    uniq_ds = sorted(np.unique(ds).tolist())
-    ds_class = {d: int(y[ds == d][0]) for d in uniq_ds}
+    labs = sub["lab_family"].to_numpy()
+    uniq_ds = sorted(set(ds.tolist()))
+    uniq_labs = sorted(set(labs.tolist()))
+    pos_ds = sorted({d for d, yi in zip(ds, y, strict=True) if yi == 1})
+    neg_ds = sorted({d for d, yi in zip(ds, y, strict=True) if yi == 0})
+    pos_labs = sorted({lb for lb, yi in zip(labs, y, strict=True) if yi == 1})
+    neg_labs = sorted({lb for lb, yi in zip(labs, y, strict=True) if yi == 0})
 
-    n_ds_pos = sum(1 for v in ds_class.values() if v == 1)
-    n_ds_neg = sum(1 for v in ds_class.values() if v == 0)
-
-    models_spec = [
-        ("logistic_l2", lambda: LogisticL2(l2_reg=5.0)),
-        ("cart_depth2", lambda: DecisionTreeCART(max_depth=2, min_samples_leaf=8)),
-        ("cart_depth3", lambda: DecisionTreeCART(max_depth=3, min_samples_leaf=8)),
-    ]
+    models: dict[str, Any] = {
+        "logistic_l2": lambda: LogisticL2(l2_reg=5.0),
+        "cart_depth2": lambda: DecisionTreeCART(max_depth=2, min_samples_leaf=10),
+        "cart_depth3": lambda: DecisionTreeCART(max_depth=3, min_samples_leaf=8),
+    }
 
     results: dict[str, Any] = {
         "task": task_name,
@@ -433,256 +670,344 @@ def evaluate_classification_task(
         "n_pos_subjects": int(np.sum(y == 1)),
         "n_neg_subjects": int(np.sum(y == 0)),
         "n_datasets": len(uniq_ds),
-        "n_pos_datasets": n_ds_pos,
-        "n_neg_datasets": n_ds_neg,
-        "datasets_pos": [d for d, v in ds_class.items() if v == 1],
-        "datasets_neg": [d for d, v in ds_class.items() if v == 0],
+        "pos_datasets": pos_ds,
+        "neg_datasets": neg_ds,
+        "n_labs": len(uniq_labs),
+        "pos_labs": pos_labs,
+        "neg_labs": neg_labs,
         "models": {},
     }
 
-    # Pre-assign deterministic stratified 5-fold subject splits (naive CV baseline)
-    rng = np.random.default_rng(42)
-    fold_ids = np.zeros(len(y), dtype=int)
-    for cls in (0, 1):
-        cls_idx = np.where(y == cls)[0]
-        rng.shuffle(cls_idx)
-        for k_i, idx_val in enumerate(cls_idx):
-            fold_ids[idx_val] = k_i % 5
+    for mname, factory in models.items():
+        lodo = _eval_group_cv(factory, X, y, ds, ds)
+        lolo = _eval_group_cv(factory, X, y, labs, ds)
 
-    for mname, factory in models_spec:
-        # 1. LODO CV
-        oof_lodo = np.full(len(y), np.nan, dtype=np.float64)
-        for hold_ds in uniq_ds:
-            tr = ds != hold_ds
-            te = ds == hold_ds
-            if len(np.unique(y[tr])) < 2:
-                continue
-            w_tr = _sample_weights(y[tr], ds[tr], balance_datasets=balance_datasets)
-            clf = factory().fit(X_log[tr], y[tr], sample_weight=w_tr)
-            oof_lodo[te] = clf.predict_proba(X_log[te])
+        # Repeated (5x) stratified 5-fold subject-level CV (demonstrates lab-identity leakage)
+        naive_aucs: list[float] = []
+        naive_baccs: list[float] = []
+        for rep in range(n_naive_repeats):
+            rng = np.random.default_rng(42 + rep)
+            folds = np.zeros(len(y), dtype=int)
+            for cls in (0, 1):
+                cls_idx = np.where(y == cls)[0]
+                rng.shuffle(cls_idx)
+                for rank, i in enumerate(cls_idx):
+                    folds[i] = rank % 5
+            naive_probs = np.full(len(y), np.nan, dtype=float)
+            for f in range(5):
+                tr = folds != f
+                te = folds == f
+                if len(np.unique(y[tr])) < 2:
+                    continue
+                w_tr = make_dataset_balanced_weights(y[tr], ds[tr])
+                clf = factory().fit(X[tr], y[tr], w_tr)
+                naive_probs[te] = clf.predict_proba(X[te])
+            if np.all(np.isfinite(naive_probs)):
+                naive_aucs.append(roc_auc_score(y, naive_probs))
+                naive_baccs.append(balanced_accuracy(y, (naive_probs >= 0.5).astype(int)))
 
-        valid_lodo = np.isfinite(oof_lodo)
-        subj_auc_lodo = roc_auc_score(y[valid_lodo], oof_lodo[valid_lodo])
-        subj_bacc_lodo = balanced_accuracy(y[valid_lodo], (oof_lodo[valid_lodo] >= 0.5).astype(int))
-
-        # Dataset-level LODO AUC (mean predicted probability per held-out dataset)
-        ds_y = np.array([ds_class[d] for d in uniq_ds], dtype=int)
-        ds_p = np.array([float(np.mean(oof_lodo[ds == d])) for d in uniq_ds], dtype=np.float64)
-        ds_auc_lodo = roc_auc_score(ds_y, ds_p)
-        ds_bacc_lodo = balanced_accuracy(ds_y, (ds_p >= 0.5).astype(int))
-        per_ds_probs = {d: round(float(p), 3) for d, p in zip(uniq_ds, ds_p, strict=True)}
-
-        # 2. Naive 5-fold subject-level CV (leaks dataset/lab identity!)
-        oof_naive = np.full(len(y), np.nan, dtype=np.float64)
-        for f_id in range(5):
-            tr = fold_ids != f_id
-            te = fold_ids == f_id
-            w_tr = _sample_weights(y[tr], ds[tr], balance_datasets=balance_datasets)
-            clf = factory().fit(X_log[tr], y[tr], sample_weight=w_tr)
-            oof_naive[te] = clf.predict_proba(X_log[te])
-        subj_auc_naive = roc_auc_score(y, oof_naive)
-        subj_bacc_naive = balanced_accuracy(y, (oof_naive >= 0.5).astype(int))
-
-        # 3. Full fit for interpretable coefficients / split rules
-        w_all = _sample_weights(y, ds, balance_datasets=balance_datasets)
-        full_clf = factory().fit(X_log, y, sample_weight=w_all)
+        # Full-data weighted fit for interpretable coefficients & rules
+        w_full = make_dataset_balanced_weights(y, ds)
+        full_clf = factory().fit(X, y, w_full)
         extra: dict[str, Any] = {}
         if isinstance(full_clf, LogisticL2) and full_clf.coef_ is not None:
-            extra["std_coefs"] = {c: round(float(b), 3) for c, b in zip(feature_cols, full_clf.coef_, strict=True)}
+            extra["converged"] = full_clf.converged_
+            extra["std_coefs_weighted_full_fit"] = {
+                c: _finite_round(float(b), 3) for c, b in zip(feature_cols, full_clf.coef_, strict=True)
+            }
         elif isinstance(full_clf, DecisionTreeCART) and full_clf.feature_importances_ is not None:
-            extra["importances"] = {c: round(float(v), 3) for c, v in zip(feature_cols, full_clf.feature_importances_, strict=True)}
-            extra["rules"] = full_clf.format_rules(list(feature_cols), exp_thresholds=True)
+            extra["importances_weighted_full_fit"] = {
+                c: _finite_round(float(v), 3) for c, v in zip(feature_cols, full_clf.feature_importances_, strict=True)
+            }
+            extra["rules_weighted_full_fit"] = full_clf.format_rules(list(feature_cols), exp_thresholds=True)
 
         results["models"][mname] = {
-            "lodo_subject_auc": round(subj_auc_lodo, 3),
-            "lodo_subject_bacc": round(subj_bacc_lodo, 3),
-            "lodo_dataset_auc": round(ds_auc_lodo, 3),
-            "lodo_dataset_bacc": round(ds_bacc_lodo, 3),
-            "naive5fold_subject_auc": round(subj_auc_naive, 3),
-            "naive5fold_subject_bacc": round(subj_bacc_naive, 3),
-            "heldout_dataset_mean_prob1": per_ds_probs,
+            "lodo_subj_auc": lodo["subj_auc"],
+            "lodo_subj_bacc": lodo["subj_bacc"],
+            "lodo_ds_auc": lodo["group_auc"],
+            "lodo_ds_auc_p_exact": lodo["group_auc_p_exact"],
+            "lodo_ds_bacc": lodo["group_bacc"],
+            "lodo_per_ds_mean_prob": lodo["per_group_mean_prob"],
+            "lolo_lab_auc": lolo["group_auc"],
+            "lolo_lab_auc_p_exact": lolo["group_auc_p_exact"],
+            "lolo_subj_auc": lolo["subj_auc"],
+            "lolo_complete": lolo["complete"],
+            "naive_5fold_subj_auc": _finite_round(float(np.mean(naive_aucs)) if naive_aucs else None, 3),
+            "naive_5fold_subj_bacc": _finite_round(float(np.mean(naive_baccs)) if naive_baccs else None, 3),
             **extra,
         }
     return results
 
 
-def dataset_summary_and_meta_regression(
-    df: pl.DataFrame,
+def run_meta_contrast(
+    ds_tbl: pl.DataFrame,
     *,
-    group_col: str,
+    name: str,
+    col: str,
     pos_vals: set[str],
     neg_vals: set[str],
-    label: str,
+    exclude_datasets: set[str] | None = None,
+    override_pos_datasets: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Compute per-dataset log-scale means/variances and REML+HKSJ meta-regression across datasets."""
-    sub = df.filter(pl.col(group_col).is_in(sorted(pos_vals | neg_vals)))
-    out: dict[str, Any] = {"contrast": label, "features": {}}
-    for col in FEATURE_COLS:
-        ds_means: list[float] = []
-        ds_vars: list[float] = []
-        ds_x: list[float] = []
-        ds_names: list[str] = []
-        for (ds_name,), part in sorted(sub.partition_by("dataset", as_dict=True).items()):
-            vals = part[col].to_numpy().astype(np.float64)
-            vals = vals[np.isfinite(vals) & (vals > 0.0)]
-            if len(vals) < 3:
-                continue
-            lv = np.log(vals)
-            sd = float(np.std(lv, ddof=1))
-            if sd <= 0.0:
-                continue
-            grp_val = str(part[group_col][0])
-            ds_names.append(str(ds_name))
-            ds_means.append(float(np.mean(lv)))
-            ds_vars.append((sd * sd) / float(len(lv)))
-            ds_x.append(1.0 if grp_val in pos_vals else 0.0)
-        mr = reml_meta_regression(np.array(ds_means), np.array(ds_vars), np.array(ds_x))
-        out["features"][col] = {
-            "k_datasets": int(mr["k"]),
-            "k_pos": int(sum(1 for v in ds_x if v == 1.0)),
-            "k_neg": int(sum(1 for v in ds_x if v == 0.0)),
-            "geom_mean_ratio_pos_over_neg": round(mr["ratio"], 3),
-            "ci95_low": round(mr["ci_low"], 3),
-            "ci95_high": round(mr["ci_high"], 3),
-            "p_hksj": round(mr["p_hksj"], 4),
-            "i2_residual_pct": round(mr["i2_res"], 1),
+    """Run REML + HKSJ meta-regression across all 7 COP features with BH-FDR adjustment."""
+    sub = ds_tbl
+    if exclude_datasets:
+        sub = sub.filter(~pl.col("dataset").is_in(sorted(exclude_datasets)))
+
+    x_expr = pl.when(pl.col(col).is_in(sorted(pos_vals))).then(1.0).when(pl.col(col).is_in(sorted(neg_vals))).then(0.0)
+    if override_pos_datasets:
+        x_expr = pl.when(pl.col("dataset").is_in(sorted(override_pos_datasets))).then(1.0).otherwise(x_expr.otherwise(None))
+    else:
+        x_expr = x_expr.otherwise(None)
+
+    sub = sub.with_columns(x_expr.alias("x")).filter(pl.col("x").is_not_null())
+    x = sub["x"].to_numpy().astype(float)
+    pos_ds = sub.filter(pl.col("x") == 1.0)["dataset"].to_list()
+    neg_ds = sub.filter(pl.col("x") == 0.0)["dataset"].to_list()
+    out: dict[str, Any] = {
+        "contrast": name,
+        "k_total": int(sub.height),
+        "k_pos": len(pos_ds),
+        "k_neg": len(neg_ds),
+        "n_subjects": int(sub["n_subj"].sum()),
+        "pos_datasets": pos_ds,
+        "neg_datasets": neg_ds,
+        "features": {},
+    }
+    raw_pvals: list[float | None] = []
+    raw_fits: list[tuple[str, dict[str, float]]] = []
+    for c in FEATURE_COLS:
+        y = sub[f"{c}_log_mean"].to_numpy().astype(float)
+        vi = sub[f"{c}_log_vi"].to_numpy().astype(float)
+        fit = reml_meta_regression(y, vi, x)
+        raw_fits.append((c, fit))
+        raw_pvals.append(fit["p_hksj"] if math.isfinite(fit["p_hksj"]) else None)
+
+    q_bh = bh_adjust(raw_pvals)
+    for (c, fit), qv in zip(raw_fits, q_bh, strict=True):
+        out["features"][c] = {
+            "gmr": _finite_round(fit["gmr"], 3),
+            "gmr_lo": _finite_round(fit["gmr_lo"], 3),
+            "gmr_hi": _finite_round(fit["gmr_hi"], 3),
+            "pct_change": _finite_round((fit["gmr"] - 1.0) * 100.0 if math.isfinite(fit["gmr"]) else None, 1),
+            "p_hksj": _finite_round(fit["p_hksj"], 4),
+            "q_bh": _finite_round(qv, 4),
+            "i2_res_pct": _finite_round(fit["i2_res_pct"], 1),
+            "i2_q_res_pct": _finite_round(fit["i2_q_res_pct"], 1),
+            "r2_pct": _finite_round(fit["r2_pct"], 1),
         }
     return out
 
 
-def main() -> int:
-    pm_raw = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
-    protocol_df = pl.DataFrame(pm_raw["datasets"])
+def main() -> None:
     h = ihds.load_harmonized()
+    pmeta_doc = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
+    _resources.validate_protocol_metadata(pmeta_doc)
+    protocol_df = pl.DataFrame(pmeta_doc["datasets"])
 
-    report: dict[str, Any] = {"cohorts": {}}
+    hmap_doc = json.loads(HMAP_PATH.read_text(encoding="utf-8"))
+    axis_rows = []
+    for ds_id, cfg in (hmap_doc.get("harmonized_datasets") or {}).items():
+        cop_cfg = cfg.get("cop") or {}
+        ml_c = (cop_cfg.get("ml") or {}).get("axis_confidence")
+        ap_c = (cop_cfg.get("ap") or {}).get("axis_confidence")
+        axis_rows.append({"dataset": ds_id, "cop_axis_verified": (ml_c == "verified" and ap_c == "verified")})
+    axis_conf_df = pl.DataFrame(axis_rows)
 
-    for cohort_name, win_s, hc_only in (
+    all_summary: dict[str, Any] = {
+        "provenance": {
+            "harmonized_version": h.info.version,
+            "harmonized_record_id": h.info.record_id,
+            "harmonized_version_doi": h.info.version_doi,
+            "protocol_metadata_schema_version": pmeta_doc["schema_version"],
+            "protocol_metadata_sha256": _sha256_file(PROTOCOL_PATH),
+            "harmonization_map_sha256": _sha256_file(HMAP_PATH),
+            "window_mode": "first",
+            "note": (
+                "Exploratory between-study observational analysis. No individual age filter is applied "
+                "(aprigio21, engel25, hagio19 lack individual ages; lions16 spans 17.3-34.1 yr)."
+            ),
+        },
+        "cohorts": {},
+    }
+
+    for cohort_label, win_s, hc_only in (
         ("healthy_community_30s", 30.0, True),
         ("all_adults_20s", 20.0, False),
     ):
-        sdf = build_equal_window_subject_cohort(h, protocol_df, window_s=win_s, healthy_community_only=hc_only)
-
-        # Dataset-level descriptive table
-        ds_table = (
-            sdf.group_by(["dataset", "instruction_class", "foot_placement_class", "stance_width_category"])
-            .agg(
-                [
-                    pl.len().alias("n_subj"),
-                    pl.col("age_years").median().alias("med_age"),
-                    *[pl.col(c).log().mean().exp().round(3).alias(f"{c}_gm") for c in FEATURE_COLS],
-                ]
-            )
-            .sort("dataset")
+        subj_df = build_subject_cohort(
+            h,
+            protocol_df,
+            axis_conf_df,
+            window_s=win_s,
+            healthy_community_only=hc_only,
         )
+        ds_tbl = summarize_by_dataset(subj_df)
 
-        # Binary labels for targeted contrasts
-        sdf_labeled = sdf.with_columns(
-            [
-                pl.when(pl.col("instruction_class") == "still_as_possible")
-                .then(1)
-                .when(pl.col("instruction_class") == "relaxed_quiet")
-                .then(0)
-                .otherwise(None)
-                .alias("y_inst_still_vs_relaxed"),
-                pl.when(pl.col("stance_width_category") == "narrow")
-                .then(1)
-                .when(pl.col("stance_width_category").is_in(["medium_standardized", "shoulder_width"]))
-                .then(0)
-                .otherwise(None)
-                .alias("y_feet_narrow_vs_wider"),
-                pl.when(pl.col("foot_placement_class").is_in(["standardized_template", "feet_together"]))
-                .then(1)
-                .when(pl.col("foot_placement_class").is_in(["shoulder_width_approx", "self_selected"]))
-                .then(0)
-                .otherwise(None)
-                .alias("y_feet_controlled_vs_approx_free"),
-            ]
+        print(f"\n{'=' * 100}")
+        print(
+            f"COHORT: {cohort_label} | window={win_s:.0f}s | n_subjects={subj_df.height} | "
+            f"n_datasets={ds_tbl.height} | age_known={int(subj_df['age_years'].is_not_null().sum())}"
         )
+        print("=" * 100)
+        disp_cols = [
+            "dataset",
+            "cop_axis_verified",
+            "instruction_class",
+            "stance_width_category",
+            "n_subj",
+            "med_age",
+            "cop_rms_ap_gm",
+            "cop_rms_ml_gm",
+            "cop_ml_ap_ratio_gm",
+            "cop_ellipse_area_95_gm",
+            "cop_mean_vel_2d_gm",
+        ]
+        print(ds_tbl.select(disp_cols).with_columns(pl.selectors.float().round(3)))
 
-        meta_regs = [
-            dataset_summary_and_meta_regression(
-                sdf,
-                group_col="instruction_class",
-                pos_vals={"still_as_possible"},
-                neg_vals={"relaxed_quiet"},
-                label="Instruction: still_as_possible vs. relaxed_quiet",
-            ),
-            dataset_summary_and_meta_regression(
-                sdf,
-                group_col="stance_width_category",
+        # Meta-regression contrasts + sensitivities
+        meta_contrasts = [
+            run_meta_contrast(
+                ds_tbl,
+                name="stance_narrow_vs_wider",
+                col="stance_width_category",
                 pos_vals={"narrow"},
                 neg_vals={"medium_standardized", "shoulder_width"},
-                label="Stance width: narrow (<=10 cm / together) vs. wider (medium / shoulder)",
             ),
-            dataset_summary_and_meta_regression(
-                sdf,
-                group_col="foot_placement_class",
+            run_meta_contrast(
+                ds_tbl,
+                name="stance_narrow_vs_wider_verified_axis",
+                col="stance_width_category",
+                pos_vals={"narrow"},
+                neg_vals={"medium_standardized", "shoulder_width"},
+                exclude_datasets={"laboissiere16"},
+            ),
+            run_meta_contrast(
+                ds_tbl,
+                name="stance_narrow_vs_wider_uncued",
+                col="stance_width_category",
+                pos_vals={"narrow"},
+                neg_vals={"medium_standardized", "shoulder_width"},
+                exclude_datasets={"leeuwis26"},
+            ),
+            run_meta_contrast(
+                ds_tbl,
+                name="stance_narrow_vs_wider_lions_narrow",
+                col="stance_width_category",
+                pos_vals={"narrow"},
+                neg_vals={"medium_standardized", "shoulder_width"},
+                override_pos_datasets={"lions16"},
+            ),
+            run_meta_contrast(
+                ds_tbl,
+                name="instruction_still_vs_non_still",
+                col="instruction_class",
+                pos_vals={"still_as_possible"},
+                neg_vals={"explicit_relaxed", "quiet_unspecified"},
+            ),
+            run_meta_contrast(
+                ds_tbl,
+                name="instruction_still_vs_explicit_relaxed",
+                col="instruction_class",
+                pos_vals={"still_as_possible"},
+                neg_vals={"explicit_relaxed"},
+            ),
+            run_meta_contrast(
+                ds_tbl,
+                name="foot_control_standardized_vs_unstandardized",
+                col="foot_placement_class",
                 pos_vals={"standardized_template", "feet_together"},
                 neg_vals={"shoulder_width_approx", "self_selected"},
-                label="Foot control: standardized/together vs. shoulder-approx/self-selected",
             ),
         ]
 
-        cls_tasks = [
-            evaluate_classification_task(sdf_labeled, task_name="Instruction: still_as_possible (1) vs. relaxed_quiet (0)", y_col="y_inst_still_vs_relaxed"),
-            evaluate_classification_task(sdf_labeled, task_name="Stance width: narrow (1) vs. wider (0)", y_col="y_feet_narrow_vs_wider"),
-            evaluate_classification_task(sdf_labeled, task_name="Foot control: standardized/together (1) vs. approx/free (0)", y_col="y_feet_controlled_vs_approx_free"),
+        print("\n--- REML + HKSJ Meta-Regression (with BH-FDR q-values) ---")
+        for mc in meta_contrasts:
+            print(f"\n* {mc['contrast']} | k={mc['k_total']} ({mc['k_pos']} vs {mc['k_neg']}) | n={mc['n_subjects']}")
+            for c, f in mc["features"].items():
+                print(
+                    f"  {c:20s} | GMR={f['gmr']} [{f['gmr_lo']}, {f['gmr_hi']}] "
+                    f"| p_HKSJ={f['p_hksj']} | q_BH={f['q_bh']} | I2={f['i2_res_pct']}%"
+                )
+
+        # Classifiers (LODO, LOLO, and repeated naive 5-fold CV)
+        y_inst_all = (
+            pl.when(pl.col("instruction_class") == "still_as_possible")
+            .then(1)
+            .when(pl.col("instruction_class").is_in(["explicit_relaxed", "quiet_unspecified"]))
+            .then(0)
+            .otherwise(None)
+        )
+        y_stance = (
+            pl.when(pl.col("stance_width_category") == "narrow")
+            .then(1)
+            .when(pl.col("stance_width_category").is_in(["medium_standardized", "shoulder_width"]))
+            .then(0)
+            .otherwise(None)
+        )
+        y_foot_ctrl = (
+            pl.when(pl.col("foot_placement_class").is_in(["standardized_template", "feet_together"]))
+            .then(1)
+            .when(pl.col("foot_placement_class").is_in(["shoulder_width_approx", "self_selected"]))
+            .then(0)
+            .otherwise(None)
+        )
+
+        clf_tasks = [
+            evaluate_classifiers(subj_df, task_name="stance_narrow_vs_wider", y_expr=y_stance),
+            evaluate_classifiers(
+                subj_df.filter(pl.col("cop_axis_verified")),
+                task_name="stance_narrow_vs_wider_verified_axis",
+                y_expr=y_stance,
+            ),
+            evaluate_classifiers(subj_df, task_name="instruction_still_vs_non_still", y_expr=y_inst_all),
+            evaluate_classifiers(subj_df, task_name="foot_control_standardized_vs_unstandardized", y_expr=y_foot_ctrl),
         ]
 
-        report["cohorts"][cohort_name] = {
-            "window_s": win_s,
-            "healthy_community_only": hc_only,
-            "n_subjects": sdf.height,
-            "n_datasets": sdf["dataset"].n_unique(),
-            "dataset_table": ds_table.to_dicts(),
-            "meta_regressions": meta_regs,
-            "classification_tasks": cls_tasks,
-        }
-
-        print(f"\n{'=' * 96}")
-        print(f"COHORT: {cohort_name} | window={win_s:.0f}s | n_subjects={sdf.height} | n_datasets={sdf['dataset'].n_unique()}")
-        print(f"{'=' * 96}")
-        pl.Config.set_tbl_rows(30)
-        pl.Config.set_tbl_cols(20)
-        pl.Config.set_tbl_width_chars(240)
-        print(ds_table)
-
-        print("\n--- REML + HKSJ Dataset-Level Meta-Regressions (Geometric Mean Ratios) ---")
-        for mr in meta_regs:
-            print(f"\n* {mr['contrast']}")
-            for fcol, vals in mr["features"].items():
-                print(
-                    f"  {fcol:20s} | k={vals['k_datasets']:2d} ({vals['k_pos']} vs {vals['k_neg']}) | "
-                    f"GMR={vals['geom_mean_ratio_pos_over_neg']:.3f} "
-                    f"[{vals['ci95_low']:.3f}, {vals['ci95_high']:.3f}] | "
-                    f"p_HKSJ={vals['p_hksj']:.4f} | I2_res={vals['i2_residual_pct']:.1f}%"
-                )
-
-        print("\n--- Logistic Regression & CART Decision Tree (LODO CV vs. Naive 5-Fold Subject CV) ---")
-        for ct in cls_tasks:
-            print(f"\n* {ct['task']} | n={ct['n_subjects']} ({ct['n_pos_subjects']}+ / {ct['n_neg_subjects']}-) | k={ct['n_datasets']} ({ct['n_pos_datasets']}+ vs {ct['n_neg_datasets']}-)")
-            print(f"  pos datasets: {ct['datasets_pos']}")
-            print(f"  neg datasets: {ct['datasets_neg']}")
+        print("\n--- Logistic Regression & CART (LODO vs. LOLO vs. Repeated 5-Fold Subject CV) ---")
+        for ct in clf_tasks:
+            print(
+                f"\n* {ct['task']} | n={ct['n_subjects']} ({ct['n_pos_subjects']}+ / {ct['n_neg_subjects']}-) "
+                f"| k_ds={ct['n_datasets']} | k_labs={ct['n_labs']}"
+            )
             for mname, mres in ct["models"].items():
                 print(
-                    f"  [{mname:11s}] LODO subj AUC={mres['lodo_subject_auc']:.3f} (bAcc={mres['lodo_subject_bacc']:.3f}) | "
-                    f"LODO ds AUC={mres['lodo_dataset_auc']:.3f} (bAcc={mres['lodo_dataset_bacc']:.3f}) | "
-                    f"Naive5F subj AUC={mres['naive5fold_subject_auc']:.3f} (bAcc={mres['naive5fold_subject_bacc']:.3f})"
+                    f"  [{mname:11s}] LODO ds AUC={mres['lodo_ds_auc']} (p={mres['lodo_ds_auc_p_exact']}) "
+                    f"| LOLO lab AUC={mres['lolo_lab_auc']} (p={mres['lolo_lab_auc_p_exact']}) "
+                    f"| LODO subj AUC={mres['lodo_subj_auc']} | Naive5F(5x) AUC={mres['naive_5fold_subj_auc']}"
                 )
-                if "std_coefs" in mres:
-                    print(f"      std_coefs: {mres['std_coefs']}")
-                if "rules" in mres and mname == "cart_depth2":
-                    print(f"      importances: {mres['importances']}")
-                    for rl in mres["rules"]:
-                        print(f"      {rl}")
+
+        all_summary["cohorts"][cohort_label] = {
+            "window_s": win_s,
+            "n_subjects": int(subj_df.height),
+            "n_age_known": int(subj_df["age_years"].is_not_null().sum()),
+            "n_datasets": int(ds_tbl.height),
+            "dataset_table": ds_tbl.select(
+                [
+                    "dataset",
+                    "lab_family",
+                    "cop_axis_verified",
+                    "instruction_class",
+                    "instruction_evidence",
+                    "foot_placement_class",
+                    "stance_width_category",
+                    "arms_position",
+                    "footwear",
+                    "n_subj",
+                    "med_age",
+                    "n_age_known",
+                    *[f"{c}_gm" for c in FEATURE_COLS],
+                ]
+            ).to_dicts(),
+            "meta_regression": meta_contrasts,
+            "classifiers": clf_tasks,
+        }
 
     out_path = REPO / "benchmarks" / "results" / "protocol_effects_summary.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"\nSaved JSON summary to {out_path}")
-    return 0
+    out_path.write_text(json.dumps(all_summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"\nSaved strict JSON summary to {out_path}")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

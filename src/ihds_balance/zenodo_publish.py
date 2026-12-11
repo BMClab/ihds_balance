@@ -38,6 +38,7 @@ try:
 except ImportError:  # pragma: no cover - Windows fallback
     _fcntl = None  # type: ignore[assignment]
 
+from ihds_balance import _resources
 from ihds_balance import integration as ihds
 from ihds_balance import public_export
 
@@ -1166,9 +1167,27 @@ def build_index_bundle(
             ov_clean = _sanitize_participant_overlap_for_index(json.loads(ov_p.read_text(encoding="utf-8")))
             (stage_dir / "participant_overlap.json").write_text(json.dumps(ov_clean, indent=2) + "\n", encoding="utf-8")
         pm_p = root / "catalog" / "protocol_metadata.json"
-        if pm_p.is_file():
+        if not pm_p.is_file():
+            raise ZenodoSafetyError(f"Missing required protocol metadata registry for Index bundle: {pm_p}")
+        try:
             pm_doc = json.loads(pm_p.read_text(encoding="utf-8"))
-            (stage_dir / "protocol_metadata.json").write_text(json.dumps(pm_doc, indent=2) + "\n", encoding="utf-8")
+        except json.JSONDecodeError as exc:
+            raise ZenodoSafetyError(f"Malformed JSON in {pm_p}: {exc}") from exc
+        cat_included = list(cat_by_id.keys())
+        hmap_p = root / "catalog" / "harmonization_map.json"
+        harm_ids_check: set[str] | None = None
+        if hmap_p.is_file():
+            hmap_doc = json.loads(hmap_p.read_text(encoding="utf-8"))
+            harm_ids_check = set((hmap_doc.get("harmonized_datasets") or {}).keys())
+        try:
+            _resources.validate_protocol_metadata(
+                pm_doc,
+                expected_dataset_ids=cat_included or None,
+                harmonized_ids=harm_ids_check,
+            )
+        except ValueError as exc:
+            raise ZenodoSafetyError(f"Invalid {pm_p} for Zenodo Index bundle: {exc}") from exc
+        (stage_dir / "protocol_metadata.json").write_text(json.dumps(pm_doc, indent=2) + "\n", encoding="utf-8")
 
         # 4. Generate collection README.md
         readme_lines = [
@@ -1224,7 +1243,7 @@ def build_index_bundle(
         readme_text = "\n".join(readme_lines)
         (stage_dir / "README.md").write_text(readme_text, encoding="utf-8")
 
-        # 5. Full-bundle sandbox-leakage scan & exact 6-file public deliverable allowlist (B04 / Audit #16)
+        # 5. Full-bundle sandbox-leakage scan & exact 7-file public deliverable allowlist (B04 / Audit #16)
         public_paths = [
             p
             for p in sorted(stage_dir.iterdir(), key=lambda x: x.name)
@@ -1579,7 +1598,8 @@ def build_index_record_payload(
         "<p><strong>IHDS Balance — Catalog &amp; Release Index</strong></p>"
         f"<p>Versioned collection index for the <em>Integrated and Harmonized Dataset of Standing Balance "
         f"(ihds_balance)</em>, pinning exact Zenodo version DOIs, licenses, file SHA-256 digests, bibliography "
-        f"(<code>references.bib</code>), participant overlap registry (<code>participant_overlap.json</code>), "
+        f"(<code>references.bib</code>), quiet-standing protocol metadata (<code>protocol_metadata.json</code>), "
+        f"participant overlap registry (<code>participant_overlap.json</code>), "
         f"and Option-A public privacy policy (<code>public_privacy_policy.json</code>) across "
         f"{ds_count} published integrated dataset record(s).</p>"
     )
@@ -2998,6 +3018,22 @@ def audit_published_record(
 
     expected_files = entry.get("files") or {}
     checks.append(ihds.Check.equal("published file set matches state", sorted(expected_files), sorted(remote_map)))
+    if kind == "index":
+        ver_str = str(entry.get("version") or "0.0.0")
+        ver_parts = tuple(int(p) for p in ver_str.split(".")[:3] if p.isdigit())
+        # Index v1.0.0 / v1.1.0 predate protocol_metadata.json (6 files); v1.2.0+ require the full 7-file allowlist.
+        req_index_files = (
+            PUBLIC_INDEX_ALLOWLIST
+            if ver_parts >= (1, 2, 0) or "protocol_metadata.json" in expected_files
+            else (PUBLIC_INDEX_ALLOWLIST - {"protocol_metadata.json"})
+        )
+        checks.append(
+            ihds.Check.equal(
+                "Index published files match required version allowlist",
+                sorted(req_index_files),
+                sorted(remote_map),
+            )
+        )
 
     md5_mismatches: list[str] = []
     size_mismatches: list[str] = []

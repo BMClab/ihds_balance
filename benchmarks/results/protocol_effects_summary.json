@@ -1,557 +1,977 @@
 {
+  "provenance": {
+    "harmonized_version": "1.1.0",
+    "harmonized_record_id": "25021565",
+    "harmonized_version_doi": "10.5281/zenodo.25021565",
+    "protocol_metadata_schema_version": "1.1",
+    "protocol_metadata_sha256": "d5643e72a8e07ca4a11ba436d24e7bf56e1637923cc8ef3c09b8443f9b20c852",
+    "harmonization_map_sha256": "f70b973179a42790ba0dd4192c9d21b52bb0f14ce4838374916b43a8a0f914d5",
+    "window_mode": "first",
+    "note": "Exploratory between-study observational analysis. No individual age filter is applied (aprigio21, engel25, hagio19 lack individual ages; lions16 spans 17.3-34.1 yr)."
+  },
   "cohorts": {
     "healthy_community_30s": {
       "window_s": 30.0,
-      "healthy_community_only": true,
       "n_subjects": 438,
+      "n_age_known": 329,
       "n_datasets": 11,
       "dataset_table": [
         {
           "dataset": "aprigio21",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "aprigio21",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "unreported",
+          "footwear": "barefoot",
           "n_subj": 40,
           "med_age": null,
-          "cop_rms_ap_gm": 4.045,
-          "cop_rms_ml_gm": 1.849,
-          "cop_ml_ap_ratio_gm": 0.457,
-          "cop_ellipse_area_95_gm": 124.02,
-          "cop_mean_vel_2d_gm": 5.252,
-          "cop_f_mean_ap_gm": 0.248,
-          "cop_f_mean_ml_gm": 0.244
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 4.044912351475486,
+          "cop_rms_ml_gm": 1.848719406528067,
+          "cop_ml_ap_ratio_gm": 0.4570480756780054,
+          "cop_ellipse_area_95_gm": 124.01987055681816,
+          "cop_mean_vel_2d_gm": 5.251521988922824,
+          "cop_f_mean_ap_gm": 0.2476447993712359,
+          "cop_f_mean_ml_gm": 0.2436674735591515
         },
         {
           "dataset": "engel25",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "engel25",
+          "cop_axis_verified": true,
+          "instruction_class": "explicit_relaxed",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "at_sides",
+          "footwear": "no_shoes",
           "n_subj": 15,
           "med_age": null,
-          "cop_rms_ap_gm": 3.793,
-          "cop_rms_ml_gm": 1.797,
-          "cop_ml_ap_ratio_gm": 0.48,
-          "cop_ellipse_area_95_gm": 93.91,
-          "cop_mean_vel_2d_gm": 9.612,
-          "cop_f_mean_ap_gm": 0.317,
-          "cop_f_mean_ml_gm": 0.419
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 3.7928015697004542,
+          "cop_rms_ml_gm": 1.7965072240769835,
+          "cop_ml_ap_ratio_gm": 0.4797261291216015,
+          "cop_ellipse_area_95_gm": 93.90983069998198,
+          "cop_mean_vel_2d_gm": 9.612055255321259,
+          "cop_f_mean_ap_gm": 0.3167953861227863,
+          "cop_f_mean_ml_gm": 0.4192887051239914
         },
         {
           "dataset": "hagio19",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "hagio19",
+          "cop_axis_verified": true,
+          "instruction_class": "explicit_relaxed",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 14,
           "med_age": null,
-          "cop_rms_ap_gm": 4.126,
-          "cop_rms_ml_gm": 1.578,
-          "cop_ml_ap_ratio_gm": 0.385,
-          "cop_ellipse_area_95_gm": 105.156,
-          "cop_mean_vel_2d_gm": 7.958,
-          "cop_f_mean_ap_gm": 0.306,
-          "cop_f_mean_ml_gm": 0.52
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 4.125661901323006,
+          "cop_rms_ml_gm": 1.578216159660392,
+          "cop_ml_ap_ratio_gm": 0.3848494145396242,
+          "cop_ellipse_area_95_gm": 105.15611269327046,
+          "cop_mean_vel_2d_gm": 7.9580315303541065,
+          "cop_f_mean_ap_gm": 0.3055845605684215,
+          "cop_f_mean_ml_gm": 0.519716113239001
         },
         {
           "dataset": "laboissiere16",
+          "lab_family": "laboissiere16",
+          "cop_axis_verified": false,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "feet_together",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 67,
           "med_age": 29.0,
-          "cop_rms_ap_gm": 3.323,
-          "cop_rms_ml_gm": 3.86,
-          "cop_ml_ap_ratio_gm": 1.162,
-          "cop_ellipse_area_95_gm": 230.048,
-          "cop_mean_vel_2d_gm": 12.513,
-          "cop_f_mean_ap_gm": 0.364,
-          "cop_f_mean_ml_gm": 0.337
+          "n_age_known": 67,
+          "cop_rms_ap_gm": 3.323492939190803,
+          "cop_rms_ml_gm": 3.8603312245271773,
+          "cop_ml_ap_ratio_gm": 1.1615283363493716,
+          "cop_ellipse_area_95_gm": 230.0476836566257,
+          "cop_mean_vel_2d_gm": 12.51335106358213,
+          "cop_f_mean_ap_gm": 0.36382844359773137,
+          "cop_f_mean_ml_gm": 0.3373100291735835
         },
         {
           "dataset": "leeuwis26",
+          "lab_family": "leeuwis26",
+          "cop_axis_verified": true,
           "instruction_class": "task_constrained",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "unreported",
+          "footwear": "unreported",
           "n_subj": 20,
           "med_age": 28.0,
-          "cop_rms_ap_gm": 3.514,
-          "cop_rms_ml_gm": 1.711,
-          "cop_ml_ap_ratio_gm": 0.487,
-          "cop_ellipse_area_95_gm": 109.735,
-          "cop_mean_vel_2d_gm": 7.554,
-          "cop_f_mean_ap_gm": 0.319,
-          "cop_f_mean_ml_gm": 0.394
+          "n_age_known": 20,
+          "cop_rms_ap_gm": 3.513828270049719,
+          "cop_rms_ml_gm": 1.710620211988594,
+          "cop_ml_ap_ratio_gm": 0.4868252175466701,
+          "cop_ellipse_area_95_gm": 109.73480452189452,
+          "cop_mean_vel_2d_gm": 7.553740017803659,
+          "cop_f_mean_ap_gm": 0.3194633505742435,
+          "cop_f_mean_ml_gm": 0.39383078144987527
         },
         {
           "dataset": "lions16",
+          "lab_family": "lions16",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "at_sides",
+          "footwear": "unreported",
           "n_subj": 12,
           "med_age": null,
-          "cop_rms_ap_gm": 2.79,
-          "cop_rms_ml_gm": 1.315,
-          "cop_ml_ap_ratio_gm": 0.479,
-          "cop_ellipse_area_95_gm": 56.859,
-          "cop_mean_vel_2d_gm": 4.977,
-          "cop_f_mean_ap_gm": 0.321,
-          "cop_f_mean_ml_gm": 0.351
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 2.790148660872458,
+          "cop_rms_ml_gm": 1.31464296777354,
+          "cop_ml_ap_ratio_gm": 0.47945216036976673,
+          "cop_ellipse_area_95_gm": 56.8593952615803,
+          "cop_mean_vel_2d_gm": 4.977404645011058,
+          "cop_f_mean_ap_gm": 0.3211315989704228,
+          "cop_f_mean_ml_gm": 0.3507299914238772
         },
         {
           "dataset": "mangalam25",
+          "lab_family": "mangalam25",
+          "cop_axis_verified": true,
           "instruction_class": "no_postural_instruction",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "self_selected",
           "stance_width_category": "self_selected",
+          "arms_position": "task_dependent",
+          "footwear": "barefoot",
           "n_subj": 48,
           "med_age": 25.0,
-          "cop_rms_ap_gm": 6.432,
-          "cop_rms_ml_gm": 3.806,
-          "cop_ml_ap_ratio_gm": 0.595,
-          "cop_ellipse_area_95_gm": 456.98,
-          "cop_mean_vel_2d_gm": 12.063,
-          "cop_f_mean_ap_gm": 0.295,
-          "cop_f_mean_ml_gm": 0.356
+          "n_age_known": 48,
+          "cop_rms_ap_gm": 6.431579386381031,
+          "cop_rms_ml_gm": 3.8062404260451252,
+          "cop_ml_ap_ratio_gm": 0.5946517335436863,
+          "cop_ellipse_area_95_gm": 456.9801341265949,
+          "cop_mean_vel_2d_gm": 12.062769260668212,
+          "cop_f_mean_ap_gm": 0.2945084171480425,
+          "cop_f_mean_ml_gm": 0.3564984835455054
         },
         {
           "dataset": "santos16",
+          "lab_family": "bmclab_ufabc",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 147,
           "med_age": 35.0,
-          "cop_rms_ap_gm": 3.814,
-          "cop_rms_ml_gm": 2.41,
-          "cop_ml_ap_ratio_gm": 0.617,
-          "cop_ellipse_area_95_gm": 165.826,
-          "cop_mean_vel_2d_gm": 9.675,
-          "cop_f_mean_ap_gm": 0.391,
-          "cop_f_mean_ml_gm": 0.399
+          "n_age_known": 147,
+          "cop_rms_ap_gm": 3.8144574689690995,
+          "cop_rms_ml_gm": 2.410457365800023,
+          "cop_ml_ap_ratio_gm": 0.6169032994959566,
+          "cop_ellipse_area_95_gm": 165.8263125054564,
+          "cop_mean_vel_2d_gm": 9.675256422590639,
+          "cop_f_mean_ap_gm": 0.3913785895308802,
+          "cop_f_mean_ml_gm": 0.39920080685614834
         },
         {
           "dataset": "santos17",
+          "lab_family": "bmclab_ufabc",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 42,
           "med_age": 31.5,
-          "cop_rms_ap_gm": 4.042,
-          "cop_rms_ml_gm": 2.58,
-          "cop_ml_ap_ratio_gm": 0.675,
-          "cop_ellipse_area_95_gm": 183.893,
-          "cop_mean_vel_2d_gm": 10.197,
-          "cop_f_mean_ap_gm": 0.364,
-          "cop_f_mean_ml_gm": 0.379
+          "n_age_known": 42,
+          "cop_rms_ap_gm": 4.041707885661684,
+          "cop_rms_ml_gm": 2.57990767674133,
+          "cop_ml_ap_ratio_gm": 0.6754856714557794,
+          "cop_ellipse_area_95_gm": 183.8927469039085,
+          "cop_mean_vel_2d_gm": 10.197356661483127,
+          "cop_f_mean_ap_gm": 0.363876942638696,
+          "cop_f_mean_ml_gm": 0.37884842817677505
         },
         {
           "dataset": "streepey21",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "streepey21",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 28,
           "med_age": null,
-          "cop_rms_ap_gm": 4.265,
-          "cop_rms_ml_gm": 2.184,
-          "cop_ml_ap_ratio_gm": 0.512,
-          "cop_ellipse_area_95_gm": 164.771,
-          "cop_mean_vel_2d_gm": 11.469,
-          "cop_f_mean_ap_gm": 0.369,
-          "cop_f_mean_ml_gm": 0.453
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 4.264714091751636,
+          "cop_rms_ml_gm": 2.184269548657117,
+          "cop_ml_ap_ratio_gm": 0.5121725634273357,
+          "cop_ellipse_area_95_gm": 164.7705825664003,
+          "cop_mean_vel_2d_gm": 11.46861689166219,
+          "cop_f_mean_ap_gm": 0.36949158059139037,
+          "cop_f_mean_ml_gm": 0.4525093060026951
         },
         {
           "dataset": "wang20",
-          "instruction_class": "task_constrained",
+          "lab_family": "wang20",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "crossed_chest",
+          "footwear": "barefoot",
           "n_subj": 5,
           "med_age": 28.0,
-          "cop_rms_ap_gm": 3.366,
-          "cop_rms_ml_gm": 1.194,
-          "cop_ml_ap_ratio_gm": 0.355,
-          "cop_ellipse_area_95_gm": 70.875,
-          "cop_mean_vel_2d_gm": 17.716,
-          "cop_f_mean_ap_gm": 0.317,
-          "cop_f_mean_ml_gm": 1.557
+          "n_age_known": 5,
+          "cop_rms_ap_gm": 3.366098549373257,
+          "cop_rms_ml_gm": 1.1944803600365133,
+          "cop_ml_ap_ratio_gm": 0.3548560276878751,
+          "cop_ellipse_area_95_gm": 70.8753106773256,
+          "cop_mean_vel_2d_gm": 17.715897408172697,
+          "cop_f_mean_ap_gm": 0.31737311712425714,
+          "cop_f_mean_ml_gm": 1.5567453283076067
         }
       ],
-      "meta_regressions": [
+      "meta_regression": [
         {
-          "contrast": "Instruction: still_as_possible vs. relaxed_quiet",
+          "contrast": "stance_narrow_vs_wider",
+          "k_total": 10,
+          "k_pos": 4,
+          "k_neg": 6,
+          "n_subjects": 390,
+          "pos_datasets": [
+            "aprigio21",
+            "laboissiere16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
           "features": {
             "cop_rms_ap": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.888,
-              "ci95_low": 0.731,
-              "ci95_high": 1.078,
-              "p_hksj": 0.1843,
-              "i2_residual_pct": 69.1
-            },
-            "cop_rms_ml": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.327,
-              "ci95_low": 0.762,
-              "ci95_high": 2.313,
-              "p_hksj": 0.2584,
-              "i2_residual_pct": 93.7
-            },
-            "cop_ml_ap_ratio": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.559,
-              "ci95_low": 0.972,
-              "ci95_high": 2.501,
-              "p_hksj": 0.061,
-              "i2_residual_pct": 96.0
-            },
-            "cop_ellipse_area_95": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.234,
-              "ci95_low": 0.553,
-              "ci95_high": 2.75,
-              "p_hksj": 0.5451,
-              "i2_residual_pct": 89.0
-            },
-            "cop_mean_vel_2d": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.083,
-              "ci95_low": 0.573,
-              "ci95_high": 2.048,
-              "p_hksj": 0.7694,
-              "i2_residual_pct": 98.1
-            },
-            "cop_f_mean_ap": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.187,
-              "ci95_low": 0.943,
-              "ci95_high": 1.495,
-              "p_hksj": 0.1189,
-              "i2_residual_pct": 87.8
-            },
-            "cop_f_mean_ml": {
-              "k_datasets": 8,
-              "k_pos": 4,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.938,
-              "ci95_low": 0.61,
-              "ci95_high": 1.442,
-              "p_hksj": 0.7291,
-              "i2_residual_pct": 96.2
-            }
-          }
-        },
-        {
-          "contrast": "Stance width: narrow (<=10 cm / together) vs. wider (medium / shoulder)",
-          "features": {
-            "cop_rms_ap": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.032,
-              "ci95_low": 0.865,
-              "ci95_high": 1.232,
+              "gmr": 1.032,
+              "gmr_lo": 0.865,
+              "gmr_hi": 1.232,
+              "pct_change": 3.2,
               "p_hksj": 0.6912,
-              "i2_residual_pct": 67.0
+              "q_bh": 0.8467,
+              "i2_res_pct": 69.4,
+              "i2_q_res_pct": 8.7,
+              "r2_pct": 0.0
             },
             "cop_rms_ml": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.612,
-              "ci95_low": 1.111,
-              "ci95_high": 2.339,
+              "gmr": 1.612,
+              "gmr_lo": 1.111,
+              "gmr_hi": 2.339,
+              "pct_change": 61.2,
               "p_hksj": 0.0182,
-              "i2_residual_pct": 92.6
+              "q_bh": 0.0638,
+              "i2_res_pct": 92.4,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 49.9
             },
             "cop_ml_ap_ratio": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.531,
-              "ci95_low": 1.015,
-              "ci95_high": 2.308,
+              "gmr": 1.531,
+              "gmr_lo": 1.015,
+              "gmr_hi": 2.308,
+              "pct_change": 53.1,
               "p_hksj": 0.0437,
-              "i2_residual_pct": 95.6
+              "q_bh": 0.1021,
+              "i2_res_pct": 94.2,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 35.9
             },
             "cop_ellipse_area_95": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.825,
-              "ci95_low": 1.159,
-              "ci95_high": 2.873,
+              "gmr": 1.825,
+              "gmr_lo": 1.159,
+              "gmr_hi": 2.873,
+              "pct_change": 82.5,
               "p_hksj": 0.0157,
-              "i2_residual_pct": 80.5
+              "q_bh": 0.0638,
+              "i2_res_pct": 85.7,
+              "i2_q_res_pct": 8.4,
+              "r2_pct": 59.2
             },
             "cop_mean_vel_2d": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.985,
-              "ci95_low": 0.538,
-              "ci95_high": 1.806,
+              "gmr": 0.985,
+              "gmr_lo": 0.538,
+              "gmr_hi": 1.806,
+              "pct_change": -1.5,
               "p_hksj": 0.957,
-              "i2_residual_pct": 98.3
+              "q_bh": 0.957,
+              "i2_res_pct": 98.9,
+              "i2_q_res_pct": 0.4,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ap": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.036,
-              "ci95_low": 0.828,
-              "ci95_high": 1.295,
+              "gmr": 1.036,
+              "gmr_lo": 0.828,
+              "gmr_hi": 1.295,
+              "pct_change": 3.6,
               "p_hksj": 0.7257,
-              "i2_residual_pct": 93.4
+              "q_bh": 0.8467,
+              "i2_res_pct": 90.3,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ml": {
-              "k_datasets": 10,
-              "k_pos": 4,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.649,
-              "ci95_low": 0.342,
-              "ci95_high": 1.23,
+              "gmr": 0.649,
+              "gmr_lo": 0.342,
+              "gmr_hi": 1.23,
+              "pct_change": -35.1,
               "p_hksj": 0.1575,
-              "i2_residual_pct": 96.0
+              "q_bh": 0.2755,
+              "i2_res_pct": 98.6,
+              "i2_q_res_pct": 8.8,
+              "r2_pct": 16.8
             }
           }
         },
         {
-          "contrast": "Foot control: standardized/together vs. shoulder-approx/self-selected",
+          "contrast": "stance_narrow_vs_wider_verified_axis",
+          "k_total": 9,
+          "k_pos": 3,
+          "k_neg": 6,
+          "n_subjects": 323,
+          "pos_datasets": [
+            "aprigio21",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
           "features": {
             "cop_rms_ap": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.827,
-              "ci95_low": 0.627,
-              "ci95_high": 1.091,
-              "p_hksj": 0.1556,
-              "i2_residual_pct": 82.6
+              "gmr": 1.067,
+              "gmr_lo": 0.918,
+              "gmr_hi": 1.239,
+              "pct_change": 6.7,
+              "p_hksj": 0.342,
+              "q_bh": 0.4788,
+              "i2_res_pct": 22.4,
+              "i2_q_res_pct": 31.2,
+              "r2_pct": 0.0
             },
             "cop_rms_ml": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.004,
-              "ci95_low": 0.563,
-              "ci95_high": 1.79,
-              "p_hksj": 0.9882,
-              "i2_residual_pct": 95.8
+              "gmr": 1.409,
+              "gmr_lo": 1.039,
+              "gmr_hi": 1.911,
+              "pct_change": 40.9,
+              "p_hksj": 0.0324,
+              "q_bh": 0.1421,
+              "i2_res_pct": 81.2,
+              "i2_q_res_pct": 9.2,
+              "r2_pct": 56.5
             },
             "cop_ml_ap_ratio": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.188,
-              "ci95_low": 0.741,
-              "ci95_high": 1.902,
-              "p_hksj": 0.4305,
-              "i2_residual_pct": 96.2
+              "gmr": 1.282,
+              "gmr_lo": 0.985,
+              "gmr_hi": 1.668,
+              "pct_change": 28.2,
+              "p_hksj": 0.0609,
+              "q_bh": 0.1421,
+              "i2_res_pct": 77.9,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 41.5
             },
             "cop_ellipse_area_95": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.86,
-              "ci95_low": 0.364,
-              "ci95_high": 2.031,
-              "p_hksj": 0.7009,
-              "i2_residual_pct": 93.6
+              "gmr": 1.658,
+              "gmr_lo": 1.02,
+              "gmr_hi": 2.695,
+              "pct_change": 65.8,
+              "p_hksj": 0.0435,
+              "q_bh": 0.1421,
+              "i2_res_pct": 80.9,
+              "i2_q_res_pct": 11.8,
+              "r2_pct": 54.0
             },
             "cop_mean_vel_2d": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.641,
-              "ci95_low": 0.407,
-              "ci95_high": 1.01,
-              "p_hksj": 0.0544,
-              "i2_residual_pct": 98.1
+              "gmr": 0.882,
+              "gmr_lo": 0.444,
+              "gmr_hi": 1.75,
+              "pct_change": -11.8,
+              "p_hksj": 0.6778,
+              "q_bh": 0.7908,
+              "i2_res_pct": 98.7,
+              "i2_q_res_pct": 0.3,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ap": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 1.015,
-              "ci95_low": 0.819,
-              "ci95_high": 1.259,
-              "p_hksj": 0.8772,
-              "i2_residual_pct": 93.3
+              "gmr": 1.01,
+              "gmr_lo": 0.779,
+              "gmr_hi": 1.31,
+              "pct_change": 1.0,
+              "p_hksj": 0.9304,
+              "q_bh": 0.9304,
+              "i2_res_pct": 90.1,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ml": {
-              "k_datasets": 11,
-              "k_pos": 7,
-              "k_neg": 4,
-              "geom_mean_ratio_pos_over_neg": 0.669,
-              "ci95_low": 0.369,
-              "ci95_high": 1.211,
-              "p_hksj": 0.1594,
-              "i2_residual_pct": 96.3
+              "gmr": 0.644,
+              "gmr_lo": 0.297,
+              "gmr_hi": 1.397,
+              "pct_change": -35.6,
+              "p_hksj": 0.2212,
+              "q_bh": 0.387,
+              "i2_res_pct": 98.7,
+              "i2_q_res_pct": 7.3,
+              "r2_pct": 10.9
             }
           }
-        }
-      ],
-      "classification_tasks": [
+        },
         {
-          "task": "Instruction: still_as_possible (1) vs. relaxed_quiet (0)",
-          "n_subjects": 365,
-          "n_pos_subjects": 268,
-          "n_neg_subjects": 97,
-          "n_datasets": 8,
-          "n_pos_datasets": 4,
-          "n_neg_datasets": 4,
-          "datasets_pos": [
+          "contrast": "stance_narrow_vs_wider_uncued",
+          "k_total": 9,
+          "k_pos": 4,
+          "k_neg": 5,
+          "n_subjects": 370,
+          "pos_datasets": [
+            "aprigio21",
+            "laboissiere16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 1.023,
+              "gmr_lo": 0.831,
+              "gmr_hi": 1.258,
+              "pct_change": 2.3,
+              "p_hksj": 0.8062,
+              "q_bh": 0.8586,
+              "i2_res_pct": 74.4,
+              "i2_q_res_pct": 10.4,
+              "r2_pct": 0.0
+            },
+            "cop_rms_ml": {
+              "gmr": 1.635,
+              "gmr_lo": 1.068,
+              "gmr_hi": 2.503,
+              "pct_change": 63.5,
+              "p_hksj": 0.0292,
+              "q_bh": 0.1023,
+              "i2_res_pct": 93.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 48.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.557,
+              "gmr_lo": 0.978,
+              "gmr_hi": 2.477,
+              "pct_change": 55.7,
+              "p_hksj": 0.0589,
+              "q_bh": 0.1375,
+              "i2_res_pct": 95.2,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 35.0
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.892,
+              "gmr_lo": 1.125,
+              "gmr_hi": 3.182,
+              "pct_change": 89.2,
+              "p_hksj": 0.023,
+              "q_bh": 0.1023,
+              "i2_res_pct": 87.9,
+              "i2_q_res_pct": 8.2,
+              "r2_pct": 58.6
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.948,
+              "gmr_lo": 0.48,
+              "gmr_hi": 1.871,
+              "pct_change": -5.2,
+              "p_hksj": 0.8586,
+              "q_bh": 0.8586,
+              "i2_res_pct": 99.1,
+              "i2_q_res_pct": 0.3,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.032,
+              "gmr_lo": 0.8,
+              "gmr_hi": 1.331,
+              "pct_change": 3.2,
+              "p_hksj": 0.7806,
+              "q_bh": 0.8586,
+              "i2_res_pct": 91.8,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.612,
+              "gmr_lo": 0.3,
+              "gmr_hi": 1.248,
+              "pct_change": -38.8,
+              "p_hksj": 0.147,
+              "q_bh": 0.2573,
+              "i2_res_pct": 98.8,
+              "i2_q_res_pct": 7.9,
+              "r2_pct": 20.4
+            }
+          }
+        },
+        {
+          "contrast": "stance_narrow_vs_wider_lions_narrow",
+          "k_total": 10,
+          "k_pos": 5,
+          "k_neg": 5,
+          "n_subjects": 390,
+          "pos_datasets": [
+            "aprigio21",
             "laboissiere16",
             "lions16",
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
-            "aprigio21",
+          "neg_datasets": [
             "engel25",
             "hagio19",
-            "streepey21"
+            "leeuwis26",
+            "streepey21",
+            "wang20"
           ],
-          "models": {
-            "logistic_l2": {
-              "lodo_subject_auc": 0.519,
-              "lodo_subject_bacc": 0.519,
-              "lodo_dataset_auc": 0.562,
-              "lodo_dataset_bacc": 0.625,
-              "naive5fold_subject_auc": 0.765,
-              "naive5fold_subject_bacc": 0.674,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.697,
-                "engel25": 0.433,
-                "hagio19": 0.385,
-                "laboissiere16": 0.635,
-                "lions16": 0.304,
-                "santos16": 0.569,
-                "santos17": 0.567,
-                "streepey21": 0.529
-              },
-              "std_coefs": {
-                "cop_rms_ap": -0.276,
-                "cop_rms_ml": -0.096,
-                "cop_ml_ap_ratio": 0.677,
-                "cop_ellipse_area_95": 0.504,
-                "cop_mean_vel_2d": -0.419,
-                "cop_f_mean_ap": 0.693,
-                "cop_f_mean_ml": -0.148
-              }
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.959,
+              "gmr_lo": 0.802,
+              "gmr_hi": 1.146,
+              "pct_change": -4.1,
+              "p_hksj": 0.6013,
+              "q_bh": 0.7015,
+              "i2_res_pct": 69.1,
+              "i2_q_res_pct": 8.3,
+              "r2_pct": 0.0
             },
-            "cart_depth2": {
-              "lodo_subject_auc": 0.485,
-              "lodo_subject_bacc": 0.451,
-              "lodo_dataset_auc": 0.562,
-              "lodo_dataset_bacc": 0.5,
-              "naive5fold_subject_auc": 0.734,
-              "naive5fold_subject_bacc": 0.689,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.675,
-                "engel25": 0.36,
-                "hagio19": 0.37,
-                "laboissiere16": 0.728,
-                "lions16": 0.192,
-                "santos16": 0.475,
-                "santos17": 0.571,
-                "streepey21": 0.559
-              },
-              "importances": {
-                "cop_rms_ap": 0.0,
-                "cop_rms_ml": 0.0,
-                "cop_ml_ap_ratio": 0.946,
-                "cop_ellipse_area_95": 0.0,
-                "cop_mean_vel_2d": 0.054,
-                "cop_f_mean_ap": 0.0,
-                "cop_f_mean_ml": 0.0
-              },
-              "rules": [
-                "if cop_ml_ap_ratio <= 0.739 ratio:",
-                "  if cop_ml_ap_ratio <= 0.579 ratio:",
-                "    -> P(class=1)=0.29 (n=148, pos=77)",
-                "  else (cop_ml_ap_ratio > 0.579 ratio):",
-                "    -> P(class=1)=0.57 (n=84, pos=66)",
-                "else (cop_ml_ap_ratio > 0.739 ratio):",
-                "  if cop_mean_vel_2d <= 6.7 mm/s:",
-                "    -> P(class=1)=0.62 (n=12, pos=7)",
-                "  else (cop_mean_vel_2d > 6.7 mm/s):",
-                "    -> P(class=1)=0.94 (n=121, pos=118)"
-              ]
+            "cop_rms_ml": {
+              "gmr": 1.383,
+              "gmr_lo": 0.869,
+              "gmr_hi": 2.2,
+              "pct_change": 38.3,
+              "p_hksj": 0.1465,
+              "q_bh": 0.3419,
+              "i2_res_pct": 95.2,
+              "i2_q_res_pct": 2.4,
+              "r2_pct": 18.9
             },
-            "cart_depth3": {
-              "lodo_subject_auc": 0.56,
-              "lodo_subject_bacc": 0.449,
-              "lodo_dataset_auc": 0.625,
-              "lodo_dataset_bacc": 0.625,
-              "naive5fold_subject_auc": 0.702,
-              "naive5fold_subject_bacc": 0.639,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.554,
-                "engel25": 0.381,
-                "hagio19": 0.349,
-                "laboissiere16": 0.767,
-                "lions16": 0.294,
-                "santos16": 0.511,
-                "santos17": 0.585,
-                "streepey21": 0.555
-              },
-              "importances": {
-                "cop_rms_ap": 0.162,
-                "cop_rms_ml": 0.0,
-                "cop_ml_ap_ratio": 0.737,
-                "cop_ellipse_area_95": 0.0,
-                "cop_mean_vel_2d": 0.042,
-                "cop_f_mean_ap": 0.059,
-                "cop_f_mean_ml": 0.0
-              },
-              "rules": [
-                "if cop_ml_ap_ratio <= 0.739 ratio:",
-                "  if cop_ml_ap_ratio <= 0.579 ratio:",
-                "    if cop_rms_ap <= 2.52 mm:",
-                "      -> P(class=1)=0.74 (n=9, pos=6)",
-                "    else (cop_rms_ap > 2.52 mm):",
-                "      -> P(class=1)=0.25 (n=139, pos=71)",
-                "  else (cop_ml_ap_ratio > 0.579 ratio):",
-                "    if cop_f_mean_ap <= 0.253 Hz:",
-                "      -> P(class=1)=0.21 (n=10, pos=4)",
-                "    else (cop_f_mean_ap > 0.253 Hz):",
-                "      -> P(class=1)=0.63 (n=74, pos=62)",
-                "else (cop_ml_ap_ratio > 0.739 ratio):",
-                "  if cop_mean_vel_2d <= 6.7 mm/s:",
-                "    -> P(class=1)=0.62 (n=12, pos=7)",
-                "  else (cop_mean_vel_2d > 6.7 mm/s):",
-                "    if cop_rms_ap <= 5.41 mm:",
-                "      -> P(class=1)=0.98 (n=113, pos=112)",
-                "    else (cop_rms_ap > 5.41 mm):",
-                "      -> P(class=1)=0.51 (n=8, pos=6)"
-              ]
+            "cop_ml_ap_ratio": {
+              "gmr": 1.461,
+              "gmr_lo": 0.949,
+              "gmr_hi": 2.247,
+              "pct_change": 46.1,
+              "p_hksj": 0.0771,
+              "q_bh": 0.313,
+              "i2_res_pct": 94.9,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 27.6
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.357,
+              "gmr_lo": 0.724,
+              "gmr_hi": 2.541,
+              "pct_change": 35.7,
+              "p_hksj": 0.2948,
+              "q_bh": 0.4581,
+              "i2_res_pct": 93.2,
+              "i2_q_res_pct": 4.1,
+              "r2_pct": 6.9
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.777,
+              "gmr_lo": 0.445,
+              "gmr_hi": 1.357,
+              "pct_change": -22.3,
+              "p_hksj": 0.3272,
+              "q_bh": 0.4581,
+              "i2_res_pct": 98.8,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.5
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.025,
+              "gmr_lo": 0.82,
+              "gmr_hi": 1.281,
+              "pct_change": 2.5,
+              "p_hksj": 0.8067,
+              "q_bh": 0.8067,
+              "i2_res_pct": 90.4,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.61,
+              "gmr_lo": 0.338,
+              "gmr_hi": 1.101,
+              "pct_change": -39.0,
+              "p_hksj": 0.0894,
+              "q_bh": 0.313,
+              "i2_res_pct": 98.5,
+              "i2_q_res_pct": 9.2,
+              "r2_pct": 27.7
             }
           }
         },
         {
-          "task": "Stance width: narrow (1) vs. wider (0)",
+          "contrast": "instruction_still_vs_non_still",
+          "k_total": 9,
+          "k_pos": 4,
+          "k_neg": 5,
+          "n_subjects": 370,
+          "pos_datasets": [
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "aprigio21",
+            "engel25",
+            "hagio19",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.906,
+              "gmr_lo": 0.756,
+              "gmr_hi": 1.086,
+              "pct_change": -9.4,
+              "p_hksj": 0.2389,
+              "q_bh": 0.4181,
+              "i2_res_pct": 67.4,
+              "i2_q_res_pct": 5.8,
+              "r2_pct": 2.8
+            },
+            "cop_rms_ml": {
+              "gmr": 1.435,
+              "gmr_lo": 0.852,
+              "gmr_hi": 2.417,
+              "pct_change": 43.5,
+              "p_hksj": 0.1452,
+              "q_bh": 0.3389,
+              "i2_res_pct": 95.4,
+              "i2_q_res_pct": 3.9,
+              "r2_pct": 22.4
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.619,
+              "gmr_lo": 1.06,
+              "gmr_hi": 2.473,
+              "pct_change": 61.9,
+              "p_hksj": 0.0311,
+              "q_bh": 0.218,
+              "i2_res_pct": 94.0,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 47.3
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.358,
+              "gmr_lo": 0.655,
+              "gmr_hi": 2.817,
+              "pct_change": 35.8,
+              "p_hksj": 0.3537,
+              "q_bh": 0.4288,
+              "i2_res_pct": 94.2,
+              "i2_q_res_pct": 3.6,
+              "r2_pct": 3.2
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.928,
+              "gmr_lo": 0.471,
+              "gmr_hi": 1.828,
+              "pct_change": -7.2,
+              "p_hksj": 0.8012,
+              "q_bh": 0.8012,
+              "i2_res_pct": 99.1,
+              "i2_q_res_pct": 0.2,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.183,
+              "gmr_lo": 0.961,
+              "gmr_hi": 1.455,
+              "pct_change": 18.3,
+              "p_hksj": 0.0972,
+              "q_bh": 0.3389,
+              "i2_res_pct": 86.2,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 30.6
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.723,
+              "gmr_lo": 0.327,
+              "gmr_hi": 1.602,
+              "pct_change": -27.7,
+              "p_hksj": 0.3676,
+              "q_bh": 0.4288,
+              "i2_res_pct": 99.0,
+              "i2_q_res_pct": 5.1,
+              "r2_pct": 0.0
+            }
+          }
+        },
+        {
+          "contrast": "instruction_still_vs_explicit_relaxed",
+          "k_total": 6,
+          "k_pos": 4,
+          "k_neg": 2,
+          "n_subjects": 297,
+          "pos_datasets": [
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.904,
+              "gmr_lo": 0.642,
+              "gmr_hi": 1.273,
+              "pct_change": -9.6,
+              "p_hksj": 0.459,
+              "q_bh": 0.5393,
+              "i2_res_pct": 83.2,
+              "i2_q_res_pct": 10.6,
+              "r2_pct": 0.0
+            },
+            "cop_rms_ml": {
+              "gmr": 1.434,
+              "gmr_lo": 0.573,
+              "gmr_hi": 3.587,
+              "pct_change": 43.4,
+              "p_hksj": 0.3369,
+              "q_bh": 0.5393,
+              "i2_res_pct": 97.6,
+              "i2_q_res_pct": 3.8,
+              "r2_pct": 7.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.642,
+              "gmr_lo": 0.747,
+              "gmr_hi": 3.609,
+              "pct_change": 64.2,
+              "p_hksj": 0.1556,
+              "q_bh": 0.3631,
+              "i2_res_pct": 97.2,
+              "i2_q_res_pct": 1.3,
+              "r2_pct": 32.0
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.459,
+              "gmr_lo": 0.401,
+              "gmr_hi": 5.3,
+              "pct_change": 45.9,
+              "p_hksj": 0.4622,
+              "q_bh": 0.5393,
+              "i2_res_pct": 97.0,
+              "i2_q_res_pct": 3.9,
+              "r2_pct": 0.0
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 1.015,
+              "gmr_lo": 0.435,
+              "gmr_hi": 2.367,
+              "pct_change": 1.5,
+              "p_hksj": 0.9631,
+              "q_bh": 0.9631,
+              "i2_res_pct": 99.0,
+              "i2_q_res_pct": 0.7,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.183,
+              "gmr_lo": 0.986,
+              "gmr_hi": 1.419,
+              "pct_change": 18.3,
+              "p_hksj": 0.0622,
+              "q_bh": 0.2178,
+              "i2_res_pct": 52.5,
+              "i2_q_res_pct": 2.0,
+              "r2_pct": 73.4
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.783,
+              "gmr_lo": 0.604,
+              "gmr_hi": 1.015,
+              "pct_change": -21.7,
+              "p_hksj": 0.0588,
+              "q_bh": 0.2178,
+              "i2_res_pct": 79.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 63.5
+            }
+          }
+        },
+        {
+          "contrast": "foot_control_standardized_vs_unstandardized",
+          "k_total": 11,
+          "k_pos": 7,
+          "k_neg": 4,
+          "n_subjects": 438,
+          "pos_datasets": [
+            "aprigio21",
+            "hagio19",
+            "laboissiere16",
+            "leeuwis26",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "mangalam25",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.827,
+              "gmr_lo": 0.627,
+              "gmr_hi": 1.091,
+              "pct_change": -17.3,
+              "p_hksj": 0.1556,
+              "q_bh": 0.372,
+              "i2_res_pct": 88.9,
+              "i2_q_res_pct": 6.2,
+              "r2_pct": 19.4
+            },
+            "cop_rms_ml": {
+              "gmr": 1.004,
+              "gmr_lo": 0.563,
+              "gmr_hi": 1.79,
+              "pct_change": 0.4,
+              "p_hksj": 0.9882,
+              "q_bh": 0.9882,
+              "i2_res_pct": 97.1,
+              "i2_q_res_pct": 0.7,
+              "r2_pct": 0.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.188,
+              "gmr_lo": 0.741,
+              "gmr_hi": 1.902,
+              "pct_change": 18.8,
+              "p_hksj": 0.4305,
+              "q_bh": 0.7534,
+              "i2_res_pct": 96.0,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 0.86,
+              "gmr_lo": 0.364,
+              "gmr_hi": 2.031,
+              "pct_change": -14.0,
+              "p_hksj": 0.7009,
+              "q_bh": 0.9812,
+              "i2_res_pct": 96.6,
+              "i2_q_res_pct": 1.6,
+              "r2_pct": 0.0
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.641,
+              "gmr_lo": 0.407,
+              "gmr_hi": 1.01,
+              "pct_change": -35.9,
+              "p_hksj": 0.0544,
+              "q_bh": 0.372,
+              "i2_res_pct": 98.1,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 28.1
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.015,
+              "gmr_lo": 0.819,
+              "gmr_hi": 1.259,
+              "pct_change": 1.5,
+              "p_hksj": 0.8772,
+              "q_bh": 0.9882,
+              "i2_res_pct": 90.3,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.669,
+              "gmr_lo": 0.369,
+              "gmr_hi": 1.211,
+              "pct_change": -33.1,
+              "p_hksj": 0.1594,
+              "q_bh": 0.372,
+              "i2_res_pct": 98.6,
+              "i2_q_res_pct": 7.4,
+              "r2_pct": 12.3
+            }
+          }
+        }
+      ],
+      "classifiers": [
+        {
+          "task": "stance_narrow_vs_wider",
           "n_subjects": 390,
           "n_pos_subjects": 296,
           "n_neg_subjects": 94,
           "n_datasets": 10,
-          "n_pos_datasets": 4,
-          "n_neg_datasets": 6,
-          "datasets_pos": [
+          "pos_datasets": [
             "aprigio21",
             "laboissiere16",
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 9,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc",
+            "laboissiere16"
+          ],
+          "neg_labs": [
             "engel25",
             "hagio19",
             "leeuwis26",
@@ -561,54 +981,65 @@
           ],
           "models": {
             "logistic_l2": {
-              "lodo_subject_auc": 0.63,
-              "lodo_subject_bacc": 0.577,
-              "lodo_dataset_auc": 0.792,
-              "lodo_dataset_bacc": 0.708,
-              "naive5fold_subject_auc": 0.749,
-              "naive5fold_subject_bacc": 0.694,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.365,
-                "engel25": 0.411,
-                "hagio19": 0.304,
-                "laboissiere16": 0.676,
-                "leeuwis26": 0.489,
-                "lions16": 0.578,
-                "santos16": 0.551,
+              "lodo_subj_auc": 0.633,
+              "lodo_subj_bacc": 0.589,
+              "lodo_ds_auc": 0.792,
+              "lodo_ds_auc_p_exact": 0.1714,
+              "lodo_ds_bacc": 0.708,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.362,
+                "engel25": 0.406,
+                "hagio19": 0.312,
+                "laboissiere16": 0.675,
+                "leeuwis26": 0.488,
+                "lions16": 0.575,
+                "santos16": 0.554,
                 "santos17": 0.605,
-                "streepey21": 0.53,
+                "streepey21": 0.529,
                 "wang20": 0.043
               },
-              "std_coefs": {
-                "cop_rms_ap": -0.265,
-                "cop_rms_ml": 0.025,
-                "cop_ml_ap_ratio": 0.323,
-                "cop_ellipse_area_95": 0.85,
-                "cop_mean_vel_2d": -0.301,
-                "cop_f_mean_ap": 0.433,
-                "cop_f_mean_ml": -0.656
+              "lolo_lab_auc": 0.667,
+              "lolo_lab_auc_p_exact": 0.5476,
+              "lolo_subj_auc": 0.568,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.759,
+              "naive_5fold_subj_bacc": 0.696,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.242,
+                "cop_rms_ml": 0.082,
+                "cop_ml_ap_ratio": 0.354,
+                "cop_ellipse_area_95": 0.867,
+                "cop_mean_vel_2d": -0.378,
+                "cop_f_mean_ap": 0.406,
+                "cop_f_mean_ml": -0.828
               }
             },
             "cart_depth2": {
-              "lodo_subject_auc": 0.512,
-              "lodo_subject_bacc": 0.591,
-              "lodo_dataset_auc": 0.708,
-              "lodo_dataset_bacc": 0.625,
-              "naive5fold_subject_auc": 0.671,
-              "naive5fold_subject_bacc": 0.628,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.512,
+              "lodo_subj_bacc": 0.591,
+              "lodo_ds_auc": 0.708,
+              "lodo_ds_auc_p_exact": 0.3524,
+              "lodo_ds_bacc": 0.625,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.432,
                 "engel25": 0.461,
                 "hagio19": 0.319,
                 "laboissiere16": 0.678,
                 "leeuwis26": 0.546,
-                "lions16": 0.572,
+                "lions16": 0.578,
                 "santos16": 0.506,
                 "santos17": 0.58,
                 "streepey21": 0.554,
                 "wang20": 0.254
               },
-              "importances": {
+              "lolo_lab_auc": 0.5,
+              "lolo_lab_auc_p_exact": 1.0,
+              "lolo_subj_auc": 0.437,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.681,
+              "naive_5fold_subj_bacc": 0.63,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.0,
                 "cop_rms_ml": 0.556,
                 "cop_ml_ap_ratio": 0.135,
@@ -617,27 +1048,15 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.309
               },
-              "rules": [
-                "if cop_rms_ml <= 1.76 mm:",
-                "  if cop_f_mean_ml <= 0.339 Hz:",
-                "    -> P(class=1)=0.83 (n=20, pos=18)",
-                "  else (cop_f_mean_ml > 0.339 Hz):",
-                "    -> P(class=1)=0.14 (n=87, pos=36)",
-                "else (cop_rms_ml > 1.76 mm):",
-                "  if cop_ml_ap_ratio <= 0.739 ratio:",
-                "    -> P(class=1)=0.56 (n=149, pos=117)",
-                "  else (cop_ml_ap_ratio > 0.739 ratio):",
-                "    -> P(class=1)=0.84 (n=134, pos=125)"
-              ]
+              "rules_weighted_full_fit": "if cop_rms_ml <= 1.76 mm:\n  if cop_f_mean_ml <= 0.339 Hz:\n    -> weighted_P(class=1)=0.83 (raw n=20, raw_pos=18)\n  else (cop_f_mean_ml > 0.339 Hz):\n    -> weighted_P(class=1)=0.14 (raw n=87, raw_pos=36)\nelse (cop_rms_ml > 1.76 mm):\n  if cop_ml_ap_ratio <= 0.739 ratio:\n    -> weighted_P(class=1)=0.56 (raw n=149, raw_pos=117)\n  else (cop_ml_ap_ratio > 0.739 ratio):\n    -> weighted_P(class=1)=0.84 (raw n=134, raw_pos=125)"
             },
             "cart_depth3": {
-              "lodo_subject_auc": 0.498,
-              "lodo_subject_bacc": 0.523,
-              "lodo_dataset_auc": 0.542,
-              "lodo_dataset_bacc": 0.625,
-              "naive5fold_subject_auc": 0.688,
-              "naive5fold_subject_bacc": 0.635,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.498,
+              "lodo_subj_bacc": 0.523,
+              "lodo_ds_auc": 0.542,
+              "lodo_ds_auc_p_exact": 0.9143,
+              "lodo_ds_bacc": 0.625,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.22,
                 "engel25": 0.468,
                 "hagio19": 0.294,
@@ -649,7 +1068,13 @@
                 "streepey21": 0.539,
                 "wang20": 0.237
               },
-              "importances": {
+              "lolo_lab_auc": 0.5,
+              "lolo_lab_auc_p_exact": 1.0,
+              "lolo_subj_auc": 0.452,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.689,
+              "naive_5fold_subj_bacc": 0.627,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.021,
                 "cop_rms_ml": 0.437,
                 "cop_ml_ap_ratio": 0.106,
@@ -658,42 +1083,291 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.298
               },
-              "rules": [
-                "if cop_rms_ml <= 1.76 mm:",
-                "  if cop_f_mean_ml <= 0.339 Hz:",
-                "    if cop_rms_ap <= 3.76 mm:",
-                "      -> P(class=1)=1.00 (n=12, pos=12)",
-                "    else (cop_rms_ap > 3.76 mm):",
-                "      -> P(class=1)=0.63 (n=8, pos=6)",
-                "  else (cop_f_mean_ml > 0.339 Hz):",
-                "    if cop_f_mean_ml <= 0.562 Hz:",
-                "      -> P(class=1)=0.27 (n=63, pos=34)",
-                "    else (cop_f_mean_ml > 0.562 Hz):",
-                "      -> P(class=1)=0.01 (n=24, pos=2)",
-                "else (cop_rms_ml > 1.76 mm):",
-                "  if cop_ml_ap_ratio <= 0.739 ratio:",
-                "    if cop_mean_vel_2d <= 6.88 mm/s:",
-                "      -> P(class=1)=0.85 (n=16, pos=15)",
-                "    else (cop_mean_vel_2d > 6.88 mm/s):",
-                "      -> P(class=1)=0.51 (n=133, pos=102)",
-                "  else (cop_ml_ap_ratio > 0.739 ratio):",
-                "    if cop_mean_vel_2d <= 7.33 mm/s:",
-                "      -> P(class=1)=0.41 (n=15, pos=10)",
-                "    else (cop_mean_vel_2d > 7.33 mm/s):",
-                "      -> P(class=1)=0.94 (n=119, pos=115)"
-              ]
+              "rules_weighted_full_fit": "if cop_rms_ml <= 1.76 mm:\n  if cop_f_mean_ml <= 0.339 Hz:\n    if cop_rms_ap <= 3.76 mm:\n      -> weighted_P(class=1)=1.00 (raw n=12, raw_pos=12)\n    else (cop_rms_ap > 3.76 mm):\n      -> weighted_P(class=1)=0.63 (raw n=8, raw_pos=6)\n  else (cop_f_mean_ml > 0.339 Hz):\n    if cop_f_mean_ml <= 0.562 Hz:\n      -> weighted_P(class=1)=0.27 (raw n=63, raw_pos=34)\n    else (cop_f_mean_ml > 0.562 Hz):\n      -> weighted_P(class=1)=0.01 (raw n=24, raw_pos=2)\nelse (cop_rms_ml > 1.76 mm):\n  if cop_ml_ap_ratio <= 0.739 ratio:\n    if cop_mean_vel_2d <= 6.88 mm/s:\n      -> weighted_P(class=1)=0.85 (raw n=16, raw_pos=15)\n    else (cop_mean_vel_2d > 6.88 mm/s):\n      -> weighted_P(class=1)=0.51 (raw n=133, raw_pos=102)\n  else (cop_ml_ap_ratio > 0.739 ratio):\n    if cop_mean_vel_2d <= 7.33 mm/s:\n      -> weighted_P(class=1)=0.41 (raw n=15, raw_pos=10)\n    else (cop_mean_vel_2d > 7.33 mm/s):\n      -> weighted_P(class=1)=0.94 (raw n=119, raw_pos=115)"
             }
           }
         },
         {
-          "task": "Foot control: standardized/together (1) vs. approx/free (0)",
+          "task": "stance_narrow_vs_wider_verified_axis",
+          "n_subjects": 323,
+          "n_pos_subjects": 229,
+          "n_neg_subjects": 94,
+          "n_datasets": 9,
+          "pos_datasets": [
+            "aprigio21",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 8,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc"
+          ],
+          "neg_labs": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "models": {
+            "logistic_l2": {
+              "lodo_subj_auc": 0.581,
+              "lodo_subj_bacc": 0.546,
+              "lodo_ds_auc": 0.722,
+              "lodo_ds_auc_p_exact": 0.381,
+              "lodo_ds_bacc": 0.583,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.437,
+                "engel25": 0.4,
+                "hagio19": 0.371,
+                "leeuwis26": 0.512,
+                "lions16": 0.633,
+                "santos16": 0.545,
+                "santos17": 0.563,
+                "streepey21": 0.532,
+                "wang20": 0.028
+              },
+              "lolo_lab_auc": 0.333,
+              "lolo_lab_auc_p_exact": 0.6429,
+              "lolo_subj_auc": 0.272,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.734,
+              "naive_5fold_subj_bacc": 0.686,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.041,
+                "cop_rms_ml": 0.032,
+                "cop_ml_ap_ratio": 0.159,
+                "cop_ellipse_area_95": 0.873,
+                "cop_mean_vel_2d": -0.709,
+                "cop_f_mean_ap": 0.578,
+                "cop_f_mean_ml": -0.761
+              }
+            },
+            "cart_depth2": {
+              "lodo_subj_auc": 0.459,
+              "lodo_subj_bacc": 0.475,
+              "lodo_ds_auc": 0.389,
+              "lodo_ds_auc_p_exact": 0.7143,
+              "lodo_ds_bacc": 0.5,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.424,
+                "engel25": 0.526,
+                "hagio19": 0.355,
+                "leeuwis26": 0.642,
+                "lions16": 0.519,
+                "santos16": 0.514,
+                "santos17": 0.524,
+                "streepey21": 0.585,
+                "wang20": 0.24
+              },
+              "lolo_lab_auc": 0.167,
+              "lolo_lab_auc_p_exact": 0.2857,
+              "lolo_subj_auc": 0.216,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.612,
+              "naive_5fold_subj_bacc": 0.588,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.0,
+                "cop_rms_ml": 0.158,
+                "cop_ml_ap_ratio": 0.0,
+                "cop_ellipse_area_95": 0.219,
+                "cop_mean_vel_2d": 0.0,
+                "cop_f_mean_ap": 0.0,
+                "cop_f_mean_ml": 0.623
+              },
+              "rules_weighted_full_fit": "if cop_f_mean_ml <= 0.562 Hz:\n  if cop_ellipse_area_95 <= 156 mm^2:\n    -> weighted_P(class=1)=0.48 (raw n=141, raw_pos=95)\n  else (cop_ellipse_area_95 > 156 mm^2):\n    -> weighted_P(class=1)=0.75 (raw n=140, raw_pos=118)\nelse (cop_f_mean_ml > 0.562 Hz):\n  if cop_rms_ml <= 1.77 mm:\n    -> weighted_P(class=1)=0.01 (raw n=24, raw_pos=2)\n  else (cop_rms_ml > 1.77 mm):\n    -> weighted_P(class=1)=0.59 (raw n=18, raw_pos=14)"
+            },
+            "cart_depth3": {
+              "lodo_subj_auc": 0.432,
+              "lodo_subj_bacc": 0.358,
+              "lodo_ds_auc": 0.389,
+              "lodo_ds_auc_p_exact": 0.7143,
+              "lodo_ds_bacc": 0.583,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.333,
+                "engel25": 0.497,
+                "hagio19": 0.346,
+                "leeuwis26": 0.617,
+                "lions16": 0.697,
+                "santos16": 0.518,
+                "santos17": 0.552,
+                "streepey21": 0.602,
+                "wang20": 0.253
+              },
+              "lolo_lab_auc": 0.167,
+              "lolo_lab_auc_p_exact": 0.2857,
+              "lolo_subj_auc": 0.218,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.646,
+              "naive_5fold_subj_bacc": 0.601,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.041,
+                "cop_rms_ml": 0.219,
+                "cop_ml_ap_ratio": 0.0,
+                "cop_ellipse_area_95": 0.168,
+                "cop_mean_vel_2d": 0.094,
+                "cop_f_mean_ap": 0.0,
+                "cop_f_mean_ml": 0.478
+              },
+              "rules_weighted_full_fit": "if cop_f_mean_ml <= 0.562 Hz:\n  if cop_ellipse_area_95 <= 156 mm^2:\n    if cop_rms_ml <= 1.04 mm:\n      -> weighted_P(class=1)=0.10 (raw n=11, raw_pos=2)\n    else (cop_rms_ml > 1.04 mm):\n      -> weighted_P(class=1)=0.53 (raw n=130, raw_pos=93)\n  else (cop_ellipse_area_95 > 156 mm^2):\n    if cop_mean_vel_2d <= 8.94 mm/s:\n      -> weighted_P(class=1)=0.95 (raw n=45, raw_pos=43)\n    else (cop_mean_vel_2d > 8.94 mm/s):\n      -> weighted_P(class=1)=0.64 (raw n=95, raw_pos=75)\nelse (cop_f_mean_ml > 0.562 Hz):\n  if cop_rms_ml <= 1.77 mm:\n    if cop_f_mean_ml <= 0.619 Hz:\n      -> weighted_P(class=1)=0.06 (raw n=8, raw_pos=2)\n    else (cop_f_mean_ml > 0.619 Hz):\n      -> weighted_P(class=1)=0.00 (raw n=16, raw_pos=0)\n  else (cop_rms_ml > 1.77 mm):\n    if cop_rms_ap <= 4.08 mm:\n      -> weighted_P(class=1)=1.00 (raw n=9, raw_pos=9)\n    else (cop_rms_ap > 4.08 mm):\n      -> weighted_P(class=1)=0.36 (raw n=9, raw_pos=5)"
+            }
+          }
+        },
+        {
+          "task": "instruction_still_vs_non_still",
+          "n_subjects": 370,
+          "n_pos_subjects": 268,
+          "n_neg_subjects": 102,
+          "n_datasets": 9,
+          "pos_datasets": [
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "aprigio21",
+            "engel25",
+            "hagio19",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 8,
+          "pos_labs": [
+            "bmclab_ufabc",
+            "laboissiere16",
+            "lions16"
+          ],
+          "neg_labs": [
+            "aprigio21",
+            "engel25",
+            "hagio19",
+            "streepey21",
+            "wang20"
+          ],
+          "models": {
+            "logistic_l2": {
+              "lodo_subj_auc": 0.56,
+              "lodo_subj_bacc": 0.568,
+              "lodo_ds_auc": 0.65,
+              "lodo_ds_auc_p_exact": 0.5556,
+              "lodo_ds_bacc": 0.675,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.73,
+                "engel25": 0.424,
+                "hagio19": 0.362,
+                "laboissiere16": 0.656,
+                "lions16": 0.36,
+                "santos16": 0.609,
+                "santos17": 0.601,
+                "streepey21": 0.533,
+                "wang20": 0.143
+              },
+              "lolo_lab_auc": 0.6,
+              "lolo_lab_auc_p_exact": 0.7857,
+              "lolo_subj_auc": 0.508,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.766,
+              "naive_5fold_subj_bacc": 0.686,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.198,
+                "cop_rms_ml": 0.02,
+                "cop_ml_ap_ratio": 0.666,
+                "cop_ellipse_area_95": 0.492,
+                "cop_mean_vel_2d": -0.648,
+                "cop_f_mean_ap": 0.806,
+                "cop_f_mean_ml": -0.449
+              }
+            },
+            "cart_depth2": {
+              "lodo_subj_auc": 0.454,
+              "lodo_subj_bacc": 0.64,
+              "lodo_ds_auc": 0.65,
+              "lodo_ds_auc_p_exact": 0.5556,
+              "lodo_ds_bacc": 0.55,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.552,
+                "engel25": 0.432,
+                "hagio19": 0.377,
+                "laboissiere16": 0.62,
+                "lions16": 0.323,
+                "santos16": 0.464,
+                "santos17": 0.657,
+                "streepey21": 0.504,
+                "wang20": 0.347
+              },
+              "lolo_lab_auc": 0.267,
+              "lolo_lab_auc_p_exact": 0.3929,
+              "lolo_subj_auc": 0.327,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.722,
+              "naive_5fold_subj_bacc": 0.675,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.0,
+                "cop_rms_ml": 0.0,
+                "cop_ml_ap_ratio": 0.672,
+                "cop_ellipse_area_95": 0.0,
+                "cop_mean_vel_2d": 0.031,
+                "cop_f_mean_ap": 0.0,
+                "cop_f_mean_ml": 0.296
+              },
+              "rules_weighted_full_fit": "if cop_ml_ap_ratio <= 0.739 ratio:\n  if cop_f_mean_ml <= 0.612 Hz:\n    -> weighted_P(class=1)=0.46 (raw n=215, raw_pos=138)\n  else (cop_f_mean_ml > 0.612 Hz):\n    -> weighted_P(class=1)=0.04 (raw n=22, raw_pos=5)\nelse (cop_ml_ap_ratio > 0.739 ratio):\n  if cop_mean_vel_2d <= 6.7 mm/s:\n    -> weighted_P(class=1)=0.67 (raw n=12, raw_pos=7)\n  else (cop_mean_vel_2d > 6.7 mm/s):\n    -> weighted_P(class=1)=0.95 (raw n=121, raw_pos=118)"
+            },
+            "cart_depth3": {
+              "lodo_subj_auc": 0.524,
+              "lodo_subj_bacc": 0.458,
+              "lodo_ds_auc": 0.6,
+              "lodo_ds_auc_p_exact": 0.7302,
+              "lodo_ds_bacc": 0.675,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.774,
+                "engel25": 0.398,
+                "hagio19": 0.351,
+                "laboissiere16": 0.85,
+                "lions16": 0.124,
+                "santos16": 0.508,
+                "santos17": 0.636,
+                "streepey21": 0.566,
+                "wang20": 0.424
+              },
+              "lolo_lab_auc": 0.4,
+              "lolo_lab_auc_p_exact": 0.7857,
+              "lolo_subj_auc": 0.4,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.742,
+              "naive_5fold_subj_bacc": 0.674,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.026,
+                "cop_rms_ml": 0.0,
+                "cop_ml_ap_ratio": 0.545,
+                "cop_ellipse_area_95": 0.0,
+                "cop_mean_vel_2d": 0.025,
+                "cop_f_mean_ap": 0.17,
+                "cop_f_mean_ml": 0.235
+              },
+              "rules_weighted_full_fit": "if cop_ml_ap_ratio <= 0.739 ratio:\n  if cop_f_mean_ml <= 0.612 Hz:\n    if cop_f_mean_ap <= 0.359 Hz:\n      -> weighted_P(class=1)=0.34 (raw n=134, raw_pos=71)\n    else (cop_f_mean_ap > 0.359 Hz):\n      -> weighted_P(class=1)=0.70 (raw n=81, raw_pos=67)\n  else (cop_f_mean_ml > 0.612 Hz):\n    if cop_ml_ap_ratio <= 0.492 ratio:\n      -> weighted_P(class=1)=0.00 (raw n=14, raw_pos=0)\n    else (cop_ml_ap_ratio > 0.492 ratio):\n      -> weighted_P(class=1)=0.19 (raw n=8, raw_pos=5)\nelse (cop_ml_ap_ratio > 0.739 ratio):\n  if cop_mean_vel_2d <= 6.7 mm/s:\n    -> weighted_P(class=1)=0.67 (raw n=12, raw_pos=7)\n  else (cop_mean_vel_2d > 6.7 mm/s):\n    if cop_rms_ap <= 5.41 mm:\n      -> weighted_P(class=1)=0.98 (raw n=113, raw_pos=112)\n    else (cop_rms_ap > 5.41 mm):\n      -> weighted_P(class=1)=0.56 (raw n=8, raw_pos=6)"
+            }
+          }
+        },
+        {
+          "task": "foot_control_standardized_vs_unstandardized",
           "n_subjects": 438,
           "n_pos_subjects": 342,
           "n_neg_subjects": 96,
           "n_datasets": 11,
-          "n_pos_datasets": 7,
-          "n_neg_datasets": 4,
-          "datasets_pos": [
+          "pos_datasets": [
             "aprigio21",
             "hagio19",
             "laboissiere16",
@@ -702,7 +1376,22 @@
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
+          "neg_datasets": [
+            "engel25",
+            "mangalam25",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 10,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc",
+            "hagio19",
+            "laboissiere16",
+            "leeuwis26",
+            "lions16"
+          ],
+          "neg_labs": [
             "engel25",
             "mangalam25",
             "streepey21",
@@ -710,43 +1399,48 @@
           ],
           "models": {
             "logistic_l2": {
-              "lodo_subject_auc": 0.504,
-              "lodo_subject_bacc": 0.488,
-              "lodo_dataset_auc": 0.643,
-              "lodo_dataset_bacc": 0.607,
-              "naive5fold_subject_auc": 0.727,
-              "naive5fold_subject_bacc": 0.659,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.78,
-                "engel25": 0.575,
-                "hagio19": 0.424,
-                "laboissiere16": 0.399,
-                "leeuwis26": 0.631,
-                "lions16": 0.815,
-                "mangalam25": 0.631,
-                "santos16": 0.574,
-                "santos17": 0.563,
+              "lodo_subj_auc": 0.514,
+              "lodo_subj_bacc": 0.499,
+              "lodo_ds_auc": 0.679,
+              "lodo_ds_auc_p_exact": 0.4121,
+              "lodo_ds_bacc": 0.607,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.773,
+                "engel25": 0.564,
+                "hagio19": 0.433,
+                "laboissiere16": 0.405,
+                "leeuwis26": 0.628,
+                "lions16": 0.812,
+                "mangalam25": 0.621,
+                "santos16": 0.573,
+                "santos17": 0.562,
                 "streepey21": 0.485,
-                "wang20": 0.073
+                "wang20": 0.075
               },
-              "std_coefs": {
-                "cop_rms_ap": -0.217,
-                "cop_rms_ml": -0.113,
-                "cop_ml_ap_ratio": 0.334,
-                "cop_ellipse_area_95": 0.523,
-                "cop_mean_vel_2d": -1.294,
-                "cop_f_mean_ap": 0.454,
-                "cop_f_mean_ml": -0.245
+              "lolo_lab_auc": 0.667,
+              "lolo_lab_auc_p_exact": 0.4762,
+              "lolo_subj_auc": 0.486,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.727,
+              "naive_5fold_subj_bacc": 0.667,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.2,
+                "cop_rms_ml": -0.086,
+                "cop_ml_ap_ratio": 0.339,
+                "cop_ellipse_area_95": 0.505,
+                "cop_mean_vel_2d": -1.408,
+                "cop_f_mean_ap": 0.412,
+                "cop_f_mean_ml": -0.378
               }
             },
             "cart_depth2": {
-              "lodo_subject_auc": 0.337,
-              "lodo_subject_bacc": 0.205,
-              "lodo_dataset_auc": 0.5,
-              "lodo_dataset_bacc": 0.411,
-              "naive5fold_subject_auc": 0.628,
-              "naive5fold_subject_bacc": 0.566,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.337,
+              "lodo_subj_bacc": 0.205,
+              "lodo_ds_auc": 0.5,
+              "lodo_ds_auc_p_exact": 1.0,
+              "lodo_ds_bacc": 0.411,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.578,
                 "engel25": 0.557,
                 "hagio19": 0.502,
@@ -759,7 +1453,13 @@
                 "streepey21": 0.528,
                 "wang20": 0.35
               },
-              "importances": {
+              "lolo_lab_auc": 0.542,
+              "lolo_lab_auc_p_exact": 0.9143,
+              "lolo_subj_auc": 0.421,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.612,
+              "naive_5fold_subj_bacc": 0.557,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.0,
                 "cop_rms_ml": 0.0,
                 "cop_ml_ap_ratio": 0.0,
@@ -768,24 +1468,15 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.595
               },
-              "rules": [
-                "if cop_f_mean_ml <= 0.76 Hz:",
-                "  if cop_mean_vel_2d <= 6.91 mm/s:",
-                "    -> P(class=1)=0.90 (n=91, pos=84)",
-                "  else (cop_mean_vel_2d > 6.91 mm/s):",
-                "    -> P(class=1)=0.48 (n=337, pos=257)",
-                "else (cop_f_mean_ml > 0.76 Hz):",
-                "  -> P(class=1)=0.00 (n=10, pos=1)"
-              ]
+              "rules_weighted_full_fit": "if cop_f_mean_ml <= 0.76 Hz:\n  if cop_mean_vel_2d <= 6.91 mm/s:\n    -> weighted_P(class=1)=0.90 (raw n=91, raw_pos=84)\n  else (cop_mean_vel_2d > 6.91 mm/s):\n    -> weighted_P(class=1)=0.48 (raw n=337, raw_pos=257)\nelse (cop_f_mean_ml > 0.76 Hz):\n  -> weighted_P(class=1)=0.00 (raw n=10, raw_pos=1)"
             },
             "cart_depth3": {
-              "lodo_subject_auc": 0.553,
-              "lodo_subject_bacc": 0.611,
-              "lodo_dataset_auc": 0.643,
-              "lodo_dataset_bacc": 0.607,
-              "naive5fold_subject_auc": 0.685,
-              "naive5fold_subject_bacc": 0.64,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.553,
+              "lodo_subj_bacc": 0.611,
+              "lodo_ds_auc": 0.643,
+              "lodo_ds_auc_p_exact": 0.5273,
+              "lodo_ds_bacc": 0.607,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.638,
                 "engel25": 0.495,
                 "hagio19": 0.435,
@@ -798,7 +1489,13 @@
                 "streepey21": 0.53,
                 "wang20": 0.274
               },
-              "importances": {
+              "lolo_lab_auc": 0.667,
+              "lolo_lab_auc_p_exact": 0.4762,
+              "lolo_subj_auc": 0.571,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.673,
+              "naive_5fold_subj_bacc": 0.619,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.0,
                 "cop_rms_ml": 0.0,
                 "cop_ml_ap_ratio": 0.179,
@@ -807,21 +1504,7 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.473
               },
-              "rules": [
-                "if cop_f_mean_ml <= 0.76 Hz:",
-                "  if cop_mean_vel_2d <= 6.91 mm/s:",
-                "    if cop_mean_vel_2d <= 6.13 mm/s:",
-                "      -> P(class=1)=0.97 (n=56, pos=55)",
-                "    else (cop_mean_vel_2d > 6.13 mm/s):",
-                "      -> P(class=1)=0.75 (n=35, pos=29)",
-                "  else (cop_mean_vel_2d > 6.91 mm/s):",
-                "    if cop_ml_ap_ratio <= 0.795 ratio:",
-                "      -> P(class=1)=0.40 (n=225, pos=155)",
-                "    else (cop_ml_ap_ratio > 0.795 ratio):",
-                "      -> P(class=1)=0.78 (n=112, pos=102)",
-                "else (cop_f_mean_ml > 0.76 Hz):",
-                "  -> P(class=1)=0.00 (n=10, pos=1)"
-              ]
+              "rules_weighted_full_fit": "if cop_f_mean_ml <= 0.76 Hz:\n  if cop_mean_vel_2d <= 6.91 mm/s:\n    if cop_mean_vel_2d <= 6.13 mm/s:\n      -> weighted_P(class=1)=0.97 (raw n=56, raw_pos=55)\n    else (cop_mean_vel_2d > 6.13 mm/s):\n      -> weighted_P(class=1)=0.75 (raw n=35, raw_pos=29)\n  else (cop_mean_vel_2d > 6.91 mm/s):\n    if cop_ml_ap_ratio <= 0.795 ratio:\n      -> weighted_P(class=1)=0.40 (raw n=225, raw_pos=155)\n    else (cop_ml_ap_ratio > 0.795 ratio):\n      -> weighted_P(class=1)=0.78 (raw n=112, raw_pos=102)\nelse (cop_f_mean_ml > 0.76 Hz):\n  -> weighted_P(class=1)=0.00 (raw n=10, raw_pos=1)"
             }
           }
         }
@@ -829,617 +1512,1040 @@
     },
     "all_adults_20s": {
       "window_s": 20.0,
-      "healthy_community_only": false,
       "n_subjects": 708,
+      "n_age_known": 384,
       "n_datasets": 14,
       "dataset_table": [
         {
           "dataset": "aprigio21",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "aprigio21",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "unreported",
+          "footwear": "barefoot",
           "n_subj": 40,
           "med_age": null,
-          "cop_rms_ap_gm": 3.62,
-          "cop_rms_ml_gm": 1.666,
-          "cop_ml_ap_ratio_gm": 0.46,
-          "cop_ellipse_area_95_gm": 97.114,
-          "cop_mean_vel_2d_gm": 5.26,
-          "cop_f_mean_ap_gm": 0.25,
-          "cop_f_mean_ml_gm": 0.247
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 3.6197432408417325,
+          "cop_rms_ml_gm": 1.6664719011795799,
+          "cop_ml_ap_ratio_gm": 0.46038400800827517,
+          "cop_ellipse_area_95_gm": 97.11428668193192,
+          "cop_mean_vel_2d_gm": 5.259992869686482,
+          "cop_f_mean_ap_gm": 0.24990407043670024,
+          "cop_f_mean_ml_gm": 0.24695941477461728
         },
         {
           "dataset": "audiffren16",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "paris_cognac_g",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "self_selected",
           "stance_width_category": "self_selected",
+          "arms_position": "at_sides",
+          "footwear": "no_shoes",
           "n_subj": 74,
           "med_age": null,
-          "cop_rms_ap_gm": 4.758,
-          "cop_rms_ml_gm": 2.467,
-          "cop_ml_ap_ratio_gm": 0.518,
-          "cop_ellipse_area_95_gm": 204.505,
-          "cop_mean_vel_2d_gm": 13.053,
-          "cop_f_mean_ap_gm": 0.38,
-          "cop_f_mean_ml_gm": 0.417
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 4.7582965216306325,
+          "cop_rms_ml_gm": 2.467050634179551,
+          "cop_ml_ap_ratio_gm": 0.5184734963373219,
+          "cop_ellipse_area_95_gm": 204.50485926601525,
+          "cop_mean_vel_2d_gm": 13.053418025143323,
+          "cop_f_mean_ap_gm": 0.37992363983350586,
+          "cop_f_mean_ml_gm": 0.4165235027580489
         },
         {
           "dataset": "bargiotas21",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "paris_cognac_g",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "unreported",
           "stance_width_category": "unreported",
+          "arms_position": "at_sides",
+          "footwear": "no_shoes",
           "n_subj": 123,
           "med_age": null,
-          "cop_rms_ap_gm": 5.545,
-          "cop_rms_ml_gm": 3.006,
-          "cop_ml_ap_ratio_gm": 0.542,
-          "cop_ellipse_area_95_gm": 289.346,
-          "cop_mean_vel_2d_gm": 16.506,
-          "cop_f_mean_ap_gm": 0.396,
-          "cop_f_mean_ml_gm": 0.426
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 5.545356396978987,
+          "cop_rms_ml_gm": 3.0058734359593973,
+          "cop_ml_ap_ratio_gm": 0.5420523444799588,
+          "cop_ellipse_area_95_gm": 289.3464083762449,
+          "cop_mean_vel_2d_gm": 16.50568572863194,
+          "cop_f_mean_ap_gm": 0.39560509340807565,
+          "cop_f_mean_ml_gm": 0.4260545143965465
         },
         {
           "dataset": "boari21",
+          "lab_family": "bmclab_ufabc",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 32,
           "med_age": 67.0,
-          "cop_rms_ap_gm": 3.141,
-          "cop_rms_ml_gm": 1.133,
-          "cop_ml_ap_ratio_gm": 0.36,
-          "cop_ellipse_area_95_gm": 63.012,
-          "cop_mean_vel_2d_gm": 9.703,
-          "cop_f_mean_ap_gm": 0.396,
-          "cop_f_mean_ml_gm": 0.57
+          "n_age_known": 32,
+          "cop_rms_ap_gm": 3.1413565392939358,
+          "cop_rms_ml_gm": 1.1334854227060043,
+          "cop_ml_ap_ratio_gm": 0.3598310560688192,
+          "cop_ellipse_area_95_gm": 63.012455879406474,
+          "cop_mean_vel_2d_gm": 9.702942375830807,
+          "cop_f_mean_ap_gm": 0.39577589432358207,
+          "cop_f_mean_ml_gm": 0.5698407717313303
         },
         {
           "dataset": "engel25",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "engel25",
+          "cop_axis_verified": true,
+          "instruction_class": "explicit_relaxed",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "at_sides",
+          "footwear": "no_shoes",
           "n_subj": 33,
           "med_age": null,
-          "cop_rms_ap_gm": 4.283,
-          "cop_rms_ml_gm": 2.185,
-          "cop_ml_ap_ratio_gm": 0.513,
-          "cop_ellipse_area_95_gm": 139.207,
-          "cop_mean_vel_2d_gm": 11.992,
-          "cop_f_mean_ap_gm": 0.314,
-          "cop_f_mean_ml_gm": 0.401
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 4.283447772069189,
+          "cop_rms_ml_gm": 2.184712372941326,
+          "cop_ml_ap_ratio_gm": 0.5125030446955776,
+          "cop_ellipse_area_95_gm": 139.20679855750092,
+          "cop_mean_vel_2d_gm": 11.992309047270666,
+          "cop_f_mean_ap_gm": 0.31448403405634695,
+          "cop_f_mean_ml_gm": 0.4013992788203149
         },
         {
           "dataset": "hagio19",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "hagio19",
+          "cop_axis_verified": true,
+          "instruction_class": "explicit_relaxed",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 14,
           "med_age": null,
-          "cop_rms_ap_gm": 3.449,
-          "cop_rms_ml_gm": 1.54,
-          "cop_ml_ap_ratio_gm": 0.46,
-          "cop_ellipse_area_95_gm": 84.557,
-          "cop_mean_vel_2d_gm": 8.066,
-          "cop_f_mean_ap_gm": 0.319,
-          "cop_f_mean_ml_gm": 0.519
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 3.449406527836294,
+          "cop_rms_ml_gm": 1.5395535002696854,
+          "cop_ml_ap_ratio_gm": 0.45983164719896336,
+          "cop_ellipse_area_95_gm": 84.55655051624522,
+          "cop_mean_vel_2d_gm": 8.065975226429979,
+          "cop_f_mean_ap_gm": 0.3192377561450038,
+          "cop_f_mean_ml_gm": 0.5194688979197626
         },
         {
           "dataset": "laboissiere16",
+          "lab_family": "laboissiere16",
+          "cop_axis_verified": false,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "feet_together",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 67,
           "med_age": 29.0,
-          "cop_rms_ap_gm": 3.097,
-          "cop_rms_ml_gm": 3.546,
-          "cop_ml_ap_ratio_gm": 1.145,
-          "cop_ellipse_area_95_gm": 194.651,
-          "cop_mean_vel_2d_gm": 12.565,
-          "cop_f_mean_ap_gm": 0.372,
-          "cop_f_mean_ml_gm": 0.342
+          "n_age_known": 67,
+          "cop_rms_ap_gm": 3.0967963300794183,
+          "cop_rms_ml_gm": 3.5456288353576775,
+          "cop_ml_ap_ratio_gm": 1.1449344604676504,
+          "cop_ellipse_area_95_gm": 194.65065315822437,
+          "cop_mean_vel_2d_gm": 12.564623310029804,
+          "cop_f_mean_ap_gm": 0.3716035442668061,
+          "cop_f_mean_ml_gm": 0.3424959142664376
         },
         {
           "dataset": "leeuwis26",
+          "lab_family": "leeuwis26",
+          "cop_axis_verified": true,
           "instruction_class": "task_constrained",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "unreported",
+          "footwear": "unreported",
           "n_subj": 20,
           "med_age": 28.0,
-          "cop_rms_ap_gm": 3.219,
-          "cop_rms_ml_gm": 1.706,
-          "cop_ml_ap_ratio_gm": 0.53,
-          "cop_ellipse_area_95_gm": 99.847,
-          "cop_mean_vel_2d_gm": 7.817,
-          "cop_f_mean_ap_gm": 0.331,
-          "cop_f_mean_ml_gm": 0.396
+          "n_age_known": 20,
+          "cop_rms_ap_gm": 3.2189805128250635,
+          "cop_rms_ml_gm": 1.7058178421583405,
+          "cop_ml_ap_ratio_gm": 0.5299248738418951,
+          "cop_ellipse_area_95_gm": 99.8467982651929,
+          "cop_mean_vel_2d_gm": 7.816717825548086,
+          "cop_f_mean_ap_gm": 0.3306968828515492,
+          "cop_f_mean_ml_gm": 0.3959370159170519
         },
         {
           "dataset": "lions16",
+          "lab_family": "lions16",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "medium_standardized",
+          "arms_position": "at_sides",
+          "footwear": "unreported",
           "n_subj": 12,
           "med_age": null,
-          "cop_rms_ap_gm": 2.308,
-          "cop_rms_ml_gm": 1.125,
-          "cop_ml_ap_ratio_gm": 0.482,
-          "cop_ellipse_area_95_gm": 44.26,
-          "cop_mean_vel_2d_gm": 5.036,
-          "cop_f_mean_ap_gm": 0.331,
-          "cop_f_mean_ml_gm": 0.38
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 2.308055723769432,
+          "cop_rms_ml_gm": 1.125498925009662,
+          "cop_ml_ap_ratio_gm": 0.4816922346411191,
+          "cop_ellipse_area_95_gm": 44.25960496213769,
+          "cop_mean_vel_2d_gm": 5.035824777799981,
+          "cop_f_mean_ap_gm": 0.33131613145025646,
+          "cop_f_mean_ml_gm": 0.380434938261785
         },
         {
           "dataset": "mangalam25",
+          "lab_family": "mangalam25",
+          "cop_axis_verified": true,
           "instruction_class": "no_postural_instruction",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "self_selected",
           "stance_width_category": "self_selected",
+          "arms_position": "task_dependent",
+          "footwear": "barefoot",
           "n_subj": 48,
           "med_age": 25.0,
-          "cop_rms_ap_gm": 6.172,
-          "cop_rms_ml_gm": 3.603,
-          "cop_ml_ap_ratio_gm": 0.593,
-          "cop_ellipse_area_95_gm": 406.472,
-          "cop_mean_vel_2d_gm": 12.378,
-          "cop_f_mean_ap_gm": 0.299,
-          "cop_f_mean_ml_gm": 0.357
+          "n_age_known": 48,
+          "cop_rms_ap_gm": 6.171988294412616,
+          "cop_rms_ml_gm": 3.603472874893511,
+          "cop_ml_ap_ratio_gm": 0.5929160132456313,
+          "cop_ellipse_area_95_gm": 406.47227809978625,
+          "cop_mean_vel_2d_gm": 12.378141470018962,
+          "cop_f_mean_ap_gm": 0.29913989001338925,
+          "cop_f_mean_ml_gm": 0.35724927291991276
         },
         {
           "dataset": "santos16",
+          "lab_family": "bmclab_ufabc",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 163,
           "med_age": 43.0,
-          "cop_rms_ap_gm": 3.531,
-          "cop_rms_ml_gm": 2.29,
-          "cop_ml_ap_ratio_gm": 0.642,
-          "cop_ellipse_area_95_gm": 143.848,
-          "cop_mean_vel_2d_gm": 10.176,
-          "cop_f_mean_ap_gm": 0.406,
-          "cop_f_mean_ml_gm": 0.416
+          "n_age_known": 163,
+          "cop_rms_ap_gm": 3.5306321483517507,
+          "cop_rms_ml_gm": 2.2896924310961335,
+          "cop_ml_ap_ratio_gm": 0.6416589996117281,
+          "cop_ellipse_area_95_gm": 143.84777093394482,
+          "cop_mean_vel_2d_gm": 10.175999982684496,
+          "cop_f_mean_ap_gm": 0.4060819693189894,
+          "cop_f_mean_ml_gm": 0.4157467603162603
         },
         {
           "dataset": "santos17",
+          "lab_family": "bmclab_ufabc",
+          "cop_axis_verified": true,
           "instruction_class": "still_as_possible",
+          "instruction_evidence": "paraphrased",
           "foot_placement_class": "standardized_template",
           "stance_width_category": "narrow",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 49,
           "med_age": 34.0,
-          "cop_rms_ap_gm": 3.658,
-          "cop_rms_ml_gm": 2.48,
-          "cop_ml_ap_ratio_gm": 0.671,
-          "cop_ellipse_area_95_gm": 155.624,
-          "cop_mean_vel_2d_gm": 10.456,
-          "cop_f_mean_ap_gm": 0.381,
-          "cop_f_mean_ml_gm": 0.38
+          "n_age_known": 49,
+          "cop_rms_ap_gm": 3.65809689960093,
+          "cop_rms_ml_gm": 2.480298679494983,
+          "cop_ml_ap_ratio_gm": 0.6705844235604415,
+          "cop_ellipse_area_95_gm": 155.6237259804592,
+          "cop_mean_vel_2d_gm": 10.456327310993032,
+          "cop_f_mean_ap_gm": 0.3805452298604899,
+          "cop_f_mean_ml_gm": 0.3801031374024825
         },
         {
           "dataset": "streepey21",
-          "instruction_class": "relaxed_quiet",
+          "lab_family": "streepey21",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "at_sides",
+          "footwear": "barefoot",
           "n_subj": 28,
           "med_age": null,
-          "cop_rms_ap_gm": 3.835,
-          "cop_rms_ml_gm": 2.084,
-          "cop_ml_ap_ratio_gm": 0.544,
-          "cop_ellipse_area_95_gm": 142.65,
-          "cop_mean_vel_2d_gm": 11.789,
-          "cop_f_mean_ap_gm": 0.392,
-          "cop_f_mean_ml_gm": 0.458
+          "n_age_known": 0,
+          "cop_rms_ap_gm": 3.8345964910714048,
+          "cop_rms_ml_gm": 2.0843810835374756,
+          "cop_ml_ap_ratio_gm": 0.5435724693304274,
+          "cop_ellipse_area_95_gm": 142.64977561918744,
+          "cop_mean_vel_2d_gm": 11.788532443431897,
+          "cop_f_mean_ap_gm": 0.392249872597206,
+          "cop_f_mean_ml_gm": 0.4579113088441232
         },
         {
           "dataset": "wang20",
-          "instruction_class": "task_constrained",
+          "lab_family": "wang20",
+          "cop_axis_verified": true,
+          "instruction_class": "quiet_unspecified",
+          "instruction_evidence": "inferred_absent",
           "foot_placement_class": "shoulder_width_approx",
           "stance_width_category": "shoulder_width",
+          "arms_position": "crossed_chest",
+          "footwear": "barefoot",
           "n_subj": 5,
           "med_age": 28.0,
-          "cop_rms_ap_gm": 3.54,
-          "cop_rms_ml_gm": 1.203,
-          "cop_ml_ap_ratio_gm": 0.34,
-          "cop_ellipse_area_95_gm": 75.505,
-          "cop_mean_vel_2d_gm": 17.087,
-          "cop_f_mean_ap_gm": 0.309,
-          "cop_f_mean_ml_gm": 1.335
+          "n_age_known": 5,
+          "cop_rms_ap_gm": 3.540275447804698,
+          "cop_rms_ml_gm": 1.2025779961413865,
+          "cop_ml_ap_ratio_gm": 0.3396848674266567,
+          "cop_ellipse_area_95_gm": 75.50536264291077,
+          "cop_mean_vel_2d_gm": 17.087033997248465,
+          "cop_f_mean_ap_gm": 0.3088245487358816,
+          "cop_f_mean_ml_gm": 1.3350341393820047
         }
       ],
-      "meta_regressions": [
+      "meta_regression": [
         {
-          "contrast": "Instruction: still_as_possible vs. relaxed_quiet",
+          "contrast": "stance_narrow_vs_wider",
+          "k_total": 11,
+          "k_pos": 5,
+          "k_neg": 6,
+          "n_subjects": 463,
+          "pos_datasets": [
+            "aprigio21",
+            "boari21",
+            "laboissiere16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
           "features": {
             "cop_rms_ap": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.739,
-              "ci95_low": 0.579,
-              "ci95_high": 0.944,
-              "p_hksj": 0.0208,
-              "i2_residual_pct": 89.7
-            },
-            "cop_rms_ml": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.925,
-              "ci95_low": 0.545,
-              "ci95_high": 1.57,
-              "p_hksj": 0.7473,
-              "i2_residual_pct": 96.0
-            },
-            "cop_ml_ap_ratio": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.234,
-              "ci95_low": 0.825,
-              "ci95_high": 1.845,
-              "p_hksj": 0.2679,
-              "i2_residual_pct": 94.7
-            },
-            "cop_ellipse_area_95": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.722,
-              "ci95_low": 0.339,
-              "ci95_high": 1.538,
-              "p_hksj": 0.3547,
-              "i2_residual_pct": 95.7
-            },
-            "cop_mean_vel_2d": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.883,
-              "ci95_low": 0.521,
-              "ci95_high": 1.497,
-              "p_hksj": 0.6077,
-              "i2_residual_pct": 98.3
-            },
-            "cop_f_mean_ap": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.118,
-              "ci95_low": 0.916,
-              "ci95_high": 1.363,
-              "p_hksj": 0.2374,
-              "i2_residual_pct": 90.8
-            },
-            "cop_f_mean_ml": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.025,
-              "ci95_low": 0.747,
-              "ci95_high": 1.406,
-              "p_hksj": 0.8634,
-              "i2_residual_pct": 95.4
-            }
-          }
-        },
-        {
-          "contrast": "Stance width: narrow (<=10 cm / together) vs. wider (medium / shoulder)",
-          "features": {
-            "cop_rms_ap": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.006,
-              "ci95_low": 0.804,
-              "ci95_high": 1.257,
+              "gmr": 1.006,
+              "gmr_lo": 0.804,
+              "gmr_hi": 1.257,
+              "pct_change": 0.6,
               "p_hksj": 0.9557,
-              "i2_residual_pct": 80.4
+              "q_bh": 0.9557,
+              "i2_res_pct": 86.3,
+              "i2_q_res_pct": 1.9,
+              "r2_pct": 0.0
             },
             "cop_rms_ml": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.313,
-              "ci95_low": 0.813,
-              "ci95_high": 2.121,
+              "gmr": 1.313,
+              "gmr_lo": 0.813,
+              "gmr_hi": 2.121,
+              "pct_change": 31.3,
               "p_hksj": 0.2306,
-              "i2_residual_pct": 94.1
+              "q_bh": 0.4445,
+              "i2_res_pct": 95.9,
+              "i2_q_res_pct": 0.4,
+              "r2_pct": 7.8
             },
             "cop_ml_ap_ratio": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.271,
-              "ci95_low": 0.815,
-              "ci95_high": 1.982,
+              "gmr": 1.271,
+              "gmr_lo": 0.815,
+              "gmr_hi": 1.982,
+              "pct_change": 27.1,
               "p_hksj": 0.254,
-              "i2_residual_pct": 95.2
+              "q_bh": 0.4445,
+              "i2_res_pct": 95.2,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 4.4
             },
             "cop_ellipse_area_95": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.381,
-              "ci95_low": 0.762,
-              "ci95_high": 2.503,
+              "gmr": 1.381,
+              "gmr_lo": 0.762,
+              "gmr_hi": 2.503,
+              "pct_change": 38.1,
               "p_hksj": 0.2502,
-              "i2_residual_pct": 89.1
+              "q_bh": 0.4445,
+              "i2_res_pct": 93.6,
+              "i2_q_res_pct": 1.4,
+              "r2_pct": 8.3
             },
             "cop_mean_vel_2d": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.971,
-              "ci95_low": 0.571,
-              "ci95_high": 1.653,
+              "gmr": 0.971,
+              "gmr_lo": 0.571,
+              "gmr_hi": 1.653,
+              "pct_change": -2.9,
               "p_hksj": 0.9042,
-              "i2_residual_pct": 98.0
+              "q_bh": 0.9557,
+              "i2_res_pct": 98.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ap": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 1.067,
-              "ci95_low": 0.86,
-              "ci95_high": 1.323,
+              "gmr": 1.067,
+              "gmr_lo": 0.86,
+              "gmr_hi": 1.323,
+              "pct_change": 6.7,
               "p_hksj": 0.5126,
-              "i2_residual_pct": 92.4
+              "q_bh": 0.7176,
+              "i2_res_pct": 90.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ml": {
-              "k_datasets": 11,
-              "k_pos": 5,
-              "k_neg": 6,
-              "geom_mean_ratio_pos_over_neg": 0.744,
-              "ci95_low": 0.435,
-              "ci95_high": 1.272,
+              "gmr": 0.744,
+              "gmr_lo": 0.435,
+              "gmr_hi": 1.272,
+              "pct_change": -25.6,
               "p_hksj": 0.2444,
-              "i2_residual_pct": 95.7
+              "q_bh": 0.4445,
+              "i2_res_pct": 98.2,
+              "i2_q_res_pct": 8.0,
+              "r2_pct": 5.6
             }
           }
         },
         {
-          "contrast": "Foot control: standardized/together vs. shoulder-approx/self-selected",
+          "contrast": "stance_narrow_vs_wider_verified_axis",
+          "k_total": 10,
+          "k_pos": 4,
+          "k_neg": 6,
+          "n_subjects": 396,
+          "pos_datasets": [
+            "aprigio21",
+            "boari21",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
           "features": {
             "cop_rms_ap": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 0.716,
-              "ci95_low": 0.577,
-              "ci95_high": 0.888,
-              "p_hksj": 0.0057,
-              "i2_residual_pct": 80.2
+              "gmr": 1.031,
+              "gmr_lo": 0.803,
+              "gmr_hi": 1.323,
+              "pct_change": 3.1,
+              "p_hksj": 0.7882,
+              "q_bh": 0.7882,
+              "i2_res_pct": 85.1,
+              "i2_q_res_pct": 0.6,
+              "r2_pct": 0.0
             },
             "cop_rms_ml": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 0.823,
-              "ci95_low": 0.502,
-              "ci95_high": 1.351,
-              "p_hksj": 0.4061,
-              "i2_residual_pct": 95.3
+              "gmr": 1.152,
+              "gmr_lo": 0.737,
+              "gmr_hi": 1.801,
+              "pct_change": 15.2,
+              "p_hksj": 0.4861,
+              "q_bh": 0.7882,
+              "i2_res_pct": 93.3,
+              "i2_q_res_pct": 1.6,
+              "r2_pct": 0.0
             },
             "cop_ml_ap_ratio": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 1.116,
-              "ci95_low": 0.754,
-              "ci95_high": 1.652,
-              "p_hksj": 0.5512,
-              "i2_residual_pct": 94.9
+              "gmr": 1.079,
+              "gmr_lo": 0.781,
+              "gmr_hi": 1.491,
+              "pct_change": 7.9,
+              "p_hksj": 0.6023,
+              "q_bh": 0.7882,
+              "i2_res_pct": 86.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_ellipse_area_95": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 0.598,
-              "ci95_low": 0.303,
-              "ci95_high": 1.18,
-              "p_hksj": 0.124,
-              "i2_residual_pct": 93.3
+              "gmr": 1.231,
+              "gmr_lo": 0.66,
+              "gmr_hi": 2.298,
+              "pct_change": 23.1,
+              "p_hksj": 0.4642,
+              "q_bh": 0.7882,
+              "i2_res_pct": 91.8,
+              "i2_q_res_pct": 1.1,
+              "r2_pct": 0.0
             },
             "cop_mean_vel_2d": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 0.629,
-              "ci95_low": 0.441,
-              "ci95_high": 0.897,
-              "p_hksj": 0.0151,
-              "i2_residual_pct": 97.3
+              "gmr": 0.899,
+              "gmr_lo": 0.5,
+              "gmr_hi": 1.616,
+              "pct_change": -10.1,
+              "p_hksj": 0.6867,
+              "q_bh": 0.7882,
+              "i2_res_pct": 98.3,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ap": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 1.02,
-              "ci95_low": 0.839,
-              "ci95_high": 1.239,
-              "p_hksj": 0.829,
-              "i2_residual_pct": 92.6
+              "gmr": 1.056,
+              "gmr_lo": 0.826,
+              "gmr_hi": 1.35,
+              "pct_change": 5.6,
+              "p_hksj": 0.6257,
+              "q_bh": 0.7882,
+              "i2_res_pct": 90.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
             },
             "cop_f_mean_ml": {
-              "k_datasets": 13,
-              "k_pos": 8,
-              "k_neg": 5,
-              "geom_mean_ratio_pos_over_neg": 0.793,
-              "ci95_low": 0.5,
-              "ci95_high": 1.258,
-              "p_hksj": 0.2922,
-              "i2_residual_pct": 95.4
+              "gmr": 0.76,
+              "gmr_lo": 0.41,
+              "gmr_hi": 1.411,
+              "pct_change": -24.0,
+              "p_hksj": 0.3367,
+              "q_bh": 0.7882,
+              "i2_res_pct": 98.3,
+              "i2_q_res_pct": 6.8,
+              "r2_pct": 0.0
             }
           }
-        }
-      ],
-      "classification_tasks": [
+        },
         {
-          "task": "Instruction: still_as_possible (1) vs. relaxed_quiet (0)",
-          "n_subjects": 635,
-          "n_pos_subjects": 323,
-          "n_neg_subjects": 312,
-          "n_datasets": 11,
-          "n_pos_datasets": 5,
-          "n_neg_datasets": 6,
-          "datasets_pos": [
+          "contrast": "stance_narrow_vs_wider_uncued",
+          "k_total": 10,
+          "k_pos": 5,
+          "k_neg": 5,
+          "n_subjects": 443,
+          "pos_datasets": [
+            "aprigio21",
+            "boari21",
+            "laboissiere16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.995,
+              "gmr_lo": 0.773,
+              "gmr_hi": 1.283,
+              "pct_change": -0.5,
+              "p_hksj": 0.9674,
+              "q_bh": 0.9674,
+              "i2_res_pct": 88.5,
+              "i2_q_res_pct": 2.2,
+              "r2_pct": 0.0
+            },
+            "cop_rms_ml": {
+              "gmr": 1.331,
+              "gmr_lo": 0.773,
+              "gmr_hi": 2.291,
+              "pct_change": 33.1,
+              "p_hksj": 0.2598,
+              "q_bh": 0.4808,
+              "i2_res_pct": 96.6,
+              "i2_q_res_pct": 0.3,
+              "r2_pct": 6.3
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.298,
+              "gmr_lo": 0.787,
+              "gmr_hi": 2.143,
+              "pct_change": 29.8,
+              "p_hksj": 0.2641,
+              "q_bh": 0.4808,
+              "i2_res_pct": 95.9,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 4.2
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.409,
+              "gmr_lo": 0.718,
+              "gmr_hi": 2.764,
+              "pct_change": 40.9,
+              "p_hksj": 0.2747,
+              "q_bh": 0.4808,
+              "i2_res_pct": 94.6,
+              "i2_q_res_pct": 1.4,
+              "r2_pct": 7.3
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.932,
+              "gmr_lo": 0.517,
+              "gmr_hi": 1.683,
+              "pct_change": -6.8,
+              "p_hksj": 0.7916,
+              "q_bh": 0.9236,
+              "i2_res_pct": 98.8,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.066,
+              "gmr_lo": 0.836,
+              "gmr_hi": 1.358,
+              "pct_change": 6.6,
+              "p_hksj": 0.5632,
+              "q_bh": 0.7885,
+              "i2_res_pct": 92.0,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.706,
+              "gmr_lo": 0.39,
+              "gmr_hi": 1.278,
+              "pct_change": -29.4,
+              "p_hksj": 0.213,
+              "q_bh": 0.4808,
+              "i2_res_pct": 98.4,
+              "i2_q_res_pct": 7.0,
+              "r2_pct": 9.2
+            }
+          }
+        },
+        {
+          "contrast": "stance_narrow_vs_wider_lions_narrow",
+          "k_total": 11,
+          "k_pos": 6,
+          "k_neg": 5,
+          "n_subjects": 463,
+          "pos_datasets": [
+            "aprigio21",
             "boari21",
             "laboissiere16",
             "lions16",
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.878,
+              "gmr_lo": 0.715,
+              "gmr_hi": 1.079,
+              "pct_change": -12.2,
+              "p_hksj": 0.1885,
+              "q_bh": 0.5808,
+              "i2_res_pct": 83.0,
+              "i2_q_res_pct": 1.4,
+              "r2_pct": 11.1
+            },
+            "cop_rms_ml": {
+              "gmr": 1.11,
+              "gmr_lo": 0.66,
+              "gmr_hi": 1.867,
+              "pct_change": 11.0,
+              "p_hksj": 0.6601,
+              "q_bh": 0.7701,
+              "i2_res_pct": 96.5,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.23,
+              "gmr_lo": 0.779,
+              "gmr_hi": 1.942,
+              "pct_change": 23.0,
+              "p_hksj": 0.3319,
+              "q_bh": 0.5808,
+              "i2_res_pct": 95.4,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.3
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 1.008,
+              "gmr_lo": 0.525,
+              "gmr_hi": 1.935,
+              "pct_change": 0.8,
+              "p_hksj": 0.9791,
+              "q_bh": 0.9791,
+              "i2_res_pct": 94.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.772,
+              "gmr_lo": 0.47,
+              "gmr_hi": 1.271,
+              "pct_change": -22.8,
+              "p_hksj": 0.2706,
+              "q_bh": 0.5808,
+              "i2_res_pct": 98.4,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 3.3
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.054,
+              "gmr_lo": 0.847,
+              "gmr_hi": 1.313,
+              "pct_change": 5.4,
+              "p_hksj": 0.5984,
+              "q_bh": 0.7701,
+              "i2_res_pct": 90.8,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.705,
+              "gmr_lo": 0.42,
+              "gmr_hi": 1.184,
+              "pct_change": -29.5,
+              "p_hksj": 0.1618,
+              "q_bh": 0.5808,
+              "i2_res_pct": 98.0,
+              "i2_q_res_pct": 8.0,
+              "r2_pct": 13.0
+            }
+          }
+        },
+        {
+          "contrast": "instruction_still_vs_non_still",
+          "k_total": 12,
+          "k_pos": 5,
+          "k_neg": 7,
+          "n_subjects": 640,
+          "pos_datasets": [
+            "boari21",
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
             "aprigio21",
             "audiffren16",
             "bargiotas21",
             "engel25",
             "hagio19",
-            "streepey21"
+            "streepey21",
+            "wang20"
           ],
-          "models": {
-            "logistic_l2": {
-              "lodo_subject_auc": 0.612,
-              "lodo_subject_bacc": 0.569,
-              "lodo_dataset_auc": 0.533,
-              "lodo_dataset_bacc": 0.65,
-              "naive5fold_subject_auc": 0.75,
-              "naive5fold_subject_bacc": 0.693,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.617,
-                "audiffren16": 0.412,
-                "bargiotas21": 0.393,
-                "boari21": 0.378,
-                "engel25": 0.42,
-                "hagio19": 0.544,
-                "laboissiere16": 0.504,
-                "lions16": 0.576,
-                "santos16": 0.534,
-                "santos17": 0.515,
-                "streepey21": 0.509
-              },
-              "std_coefs": {
-                "cop_rms_ap": -0.876,
-                "cop_rms_ml": -0.268,
-                "cop_ml_ap_ratio": 0.233,
-                "cop_ellipse_area_95": 0.549,
-                "cop_mean_vel_2d": -0.223,
-                "cop_f_mean_ap": 0.32,
-                "cop_f_mean_ml": 0.005
-              }
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.753,
+              "gmr_lo": 0.597,
+              "gmr_hi": 0.949,
+              "pct_change": -24.7,
+              "p_hksj": 0.0212,
+              "q_bh": 0.1483,
+              "i2_res_pct": 90.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 41.3
             },
-            "cart_depth2": {
-              "lodo_subject_auc": 0.659,
-              "lodo_subject_bacc": 0.686,
-              "lodo_dataset_auc": 0.833,
-              "lodo_dataset_bacc": 0.8,
-              "naive5fold_subject_auc": 0.716,
-              "naive5fold_subject_bacc": 0.68,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.473,
-                "audiffren16": 0.42,
-                "bargiotas21": 0.388,
-                "boari21": 0.403,
-                "engel25": 0.411,
-                "hagio19": 0.462,
-                "laboissiere16": 0.526,
-                "lions16": 0.539,
-                "santos16": 0.521,
-                "santos17": 0.499,
-                "streepey21": 0.462
-              },
-              "importances": {
-                "cop_rms_ap": 0.742,
-                "cop_rms_ml": 0.0,
-                "cop_ml_ap_ratio": 0.258,
-                "cop_ellipse_area_95": 0.0,
-                "cop_mean_vel_2d": 0.0,
-                "cop_f_mean_ap": 0.0,
-                "cop_f_mean_ml": 0.0
-              },
-              "rules": [
-                "if cop_rms_ap <= 4.75 mm:",
-                "  if cop_ml_ap_ratio <= 0.717 ratio:",
-                "    -> P(class=1)=0.51 (n=250, pos=135)",
-                "  else (cop_ml_ap_ratio > 0.717 ratio):",
-                "    -> P(class=1)=0.78 (n=179, pos=143)",
-                "else (cop_rms_ap > 4.75 mm):",
-                "  if cop_rms_ap <= 5.33 mm:",
-                "    -> P(class=1)=0.36 (n=62, pos=24)",
-                "  else (cop_rms_ap > 5.33 mm):",
-                "    -> P(class=1)=0.13 (n=144, pos=21)"
-              ]
+            "cop_rms_ml": {
+              "gmr": 0.992,
+              "gmr_lo": 0.59,
+              "gmr_hi": 1.669,
+              "pct_change": -0.8,
+              "p_hksj": 0.9743,
+              "q_bh": 0.9743,
+              "i2_res_pct": 97.1,
+              "i2_q_res_pct": 0.4,
+              "r2_pct": 0.0
             },
-            "cart_depth3": {
-              "lodo_subject_auc": 0.543,
-              "lodo_subject_bacc": 0.437,
-              "lodo_dataset_auc": 0.5,
-              "lodo_dataset_bacc": 0.517,
-              "naive5fold_subject_auc": 0.706,
-              "naive5fold_subject_bacc": 0.607,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.643,
-                "audiffren16": 0.43,
-                "bargiotas21": 0.376,
-                "boari21": 0.341,
-                "engel25": 0.459,
-                "hagio19": 0.439,
-                "laboissiere16": 0.596,
-                "lions16": 0.438,
-                "santos16": 0.453,
-                "santos17": 0.488,
-                "streepey21": 0.474
-              },
-              "importances": {
-                "cop_rms_ap": 0.526,
-                "cop_rms_ml": 0.194,
-                "cop_ml_ap_ratio": 0.183,
-                "cop_ellipse_area_95": 0.0,
-                "cop_mean_vel_2d": 0.036,
-                "cop_f_mean_ap": 0.015,
-                "cop_f_mean_ml": 0.047
-              },
-              "rules": [
-                "if cop_rms_ap <= 4.75 mm:",
-                "  if cop_ml_ap_ratio <= 0.717 ratio:",
-                "    if cop_rms_ml <= 0.982 mm:",
-                "      -> P(class=1)=0.77 (n=38, pos=24)",
-                "    else (cop_rms_ml > 0.982 mm):",
-                "      -> P(class=1)=0.41 (n=212, pos=111)",
-                "  else (cop_ml_ap_ratio > 0.717 ratio):",
-                "    if cop_f_mean_ml <= 0.227 Hz:",
-                "      -> P(class=1)=0.43 (n=16, pos=9)",
-                "    else (cop_f_mean_ml > 0.227 Hz):",
-                "      -> P(class=1)=0.81 (n=163, pos=134)",
-                "else (cop_rms_ap > 4.75 mm):",
-                "  if cop_rms_ap <= 5.33 mm:",
-                "    if cop_mean_vel_2d <= 10.2 mm/s:",
-                "      -> P(class=1)=0.19 (n=23, pos=6)",
-                "    else (cop_mean_vel_2d > 10.2 mm/s):",
-                "      -> P(class=1)=0.51 (n=39, pos=18)",
-                "  else (cop_rms_ap > 5.33 mm):",
-                "    if cop_f_mean_ap <= 0.34 Hz:",
-                "      -> P(class=1)=0.07 (n=73, pos=8)",
-                "    else (cop_f_mean_ap > 0.34 Hz):",
-                "      -> P(class=1)=0.22 (n=71, pos=13)"
-              ]
+            "cop_ml_ap_ratio": {
+              "gmr": 1.281,
+              "gmr_lo": 0.869,
+              "gmr_hi": 1.89,
+              "pct_change": 28.1,
+              "p_hksj": 0.1858,
+              "q_bh": 0.4335,
+              "i2_res_pct": 95.1,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 9.8
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 0.787,
+              "gmr_lo": 0.38,
+              "gmr_hi": 1.629,
+              "pct_change": -21.3,
+              "p_hksj": 0.4801,
+              "q_bh": 0.6722,
+              "i2_res_pct": 96.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.823,
+              "gmr_lo": 0.493,
+              "gmr_hi": 1.374,
+              "pct_change": -17.7,
+              "p_hksj": 0.4162,
+              "q_bh": 0.6722,
+              "i2_res_pct": 98.7,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.127,
+              "gmr_lo": 0.935,
+              "gmr_hi": 1.358,
+              "pct_change": 12.7,
+              "p_hksj": 0.1854,
+              "q_bh": 0.4335,
+              "i2_res_pct": 89.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 9.4
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.883,
+              "gmr_lo": 0.528,
+              "gmr_hi": 1.479,
+              "pct_change": -11.7,
+              "p_hksj": 0.6039,
+              "q_bh": 0.7046,
+              "i2_res_pct": 98.5,
+              "i2_q_res_pct": 8.1,
+              "r2_pct": 0.0
             }
           }
         },
         {
-          "task": "Stance width: narrow (1) vs. wider (0)",
+          "contrast": "instruction_still_vs_explicit_relaxed",
+          "k_total": 7,
+          "k_pos": 5,
+          "k_neg": 2,
+          "n_subjects": 370,
+          "pos_datasets": [
+            "boari21",
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.812,
+              "gmr_lo": 0.556,
+              "gmr_hi": 1.187,
+              "pct_change": -18.8,
+              "p_hksj": 0.2173,
+              "q_bh": 0.7607,
+              "i2_res_pct": 91.1,
+              "i2_q_res_pct": 6.8,
+              "r2_pct": 18.2
+            },
+            "cop_rms_ml": {
+              "gmr": 1.06,
+              "gmr_lo": 0.387,
+              "gmr_hi": 2.903,
+              "pct_change": 6.0,
+              "p_hksj": 0.8873,
+              "q_bh": 0.9717,
+              "i2_res_pct": 98.3,
+              "i2_q_res_pct": 0.7,
+              "r2_pct": 0.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.274,
+              "gmr_lo": 0.551,
+              "gmr_hi": 2.944,
+              "pct_change": 27.4,
+              "p_hksj": 0.4914,
+              "q_bh": 0.9081,
+              "i2_res_pct": 97.6,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 0.981,
+              "gmr_lo": 0.27,
+              "gmr_hi": 3.562,
+              "pct_change": -1.9,
+              "p_hksj": 0.9717,
+              "q_bh": 0.9717,
+              "i2_res_pct": 97.7,
+              "i2_q_res_pct": 0.6,
+              "r2_pct": 0.0
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.939,
+              "gmr_lo": 0.454,
+              "gmr_hi": 1.944,
+              "pct_change": -6.1,
+              "p_hksj": 0.8337,
+              "q_bh": 0.9717,
+              "i2_res_pct": 98.6,
+              "i2_q_res_pct": 0.3,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.209,
+              "gmr_lo": 1.035,
+              "gmr_hi": 1.413,
+              "pct_change": 20.9,
+              "p_hksj": 0.0258,
+              "q_bh": 0.1807,
+              "i2_res_pct": 51.6,
+              "i2_q_res_pct": 2.2,
+              "r2_pct": 77.5
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.894,
+              "gmr_lo": 0.591,
+              "gmr_hi": 1.353,
+              "pct_change": -10.6,
+              "p_hksj": 0.5189,
+              "q_bh": 0.9081,
+              "i2_res_pct": 94.0,
+              "i2_q_res_pct": 2.9,
+              "r2_pct": 0.0
+            }
+          }
+        },
+        {
+          "contrast": "foot_control_standardized_vs_unstandardized",
+          "k_total": 13,
+          "k_pos": 8,
+          "k_neg": 5,
+          "n_subjects": 585,
+          "pos_datasets": [
+            "aprigio21",
+            "boari21",
+            "hagio19",
+            "laboissiere16",
+            "leeuwis26",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "audiffren16",
+            "engel25",
+            "mangalam25",
+            "streepey21",
+            "wang20"
+          ],
+          "features": {
+            "cop_rms_ap": {
+              "gmr": 0.716,
+              "gmr_lo": 0.577,
+              "gmr_hi": 0.888,
+              "pct_change": -28.4,
+              "p_hksj": 0.0057,
+              "q_bh": 0.04,
+              "i2_res_pct": 86.5,
+              "i2_q_res_pct": 6.9,
+              "r2_pct": 56.7
+            },
+            "cop_rms_ml": {
+              "gmr": 0.823,
+              "gmr_lo": 0.502,
+              "gmr_hi": 1.351,
+              "pct_change": -17.7,
+              "p_hksj": 0.4061,
+              "q_bh": 0.5686,
+              "i2_res_pct": 96.6,
+              "i2_q_res_pct": 1.1,
+              "r2_pct": 0.0
+            },
+            "cop_ml_ap_ratio": {
+              "gmr": 1.116,
+              "gmr_lo": 0.754,
+              "gmr_hi": 1.652,
+              "pct_change": 11.6,
+              "p_hksj": 0.5512,
+              "q_bh": 0.6431,
+              "i2_res_pct": 95.0,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_ellipse_area_95": {
+              "gmr": 0.598,
+              "gmr_lo": 0.303,
+              "gmr_hi": 1.18,
+              "pct_change": -40.2,
+              "p_hksj": 0.124,
+              "q_bh": 0.2892,
+              "i2_res_pct": 95.7,
+              "i2_q_res_pct": 1.1,
+              "r2_pct": 14.5
+            },
+            "cop_mean_vel_2d": {
+              "gmr": 0.629,
+              "gmr_lo": 0.441,
+              "gmr_hi": 0.897,
+              "pct_change": -37.1,
+              "p_hksj": 0.0151,
+              "q_bh": 0.0527,
+              "i2_res_pct": 97.2,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 38.6
+            },
+            "cop_f_mean_ap": {
+              "gmr": 1.02,
+              "gmr_lo": 0.839,
+              "gmr_hi": 1.239,
+              "pct_change": 2.0,
+              "p_hksj": 0.829,
+              "q_bh": 0.829,
+              "i2_res_pct": 91.0,
+              "i2_q_res_pct": 0.0,
+              "r2_pct": 0.0
+            },
+            "cop_f_mean_ml": {
+              "gmr": 0.793,
+              "gmr_lo": 0.5,
+              "gmr_hi": 1.258,
+              "pct_change": -20.7,
+              "p_hksj": 0.2922,
+              "q_bh": 0.5113,
+              "i2_res_pct": 98.1,
+              "i2_q_res_pct": 8.6,
+              "r2_pct": 0.0
+            }
+          }
+        }
+      ],
+      "classifiers": [
+        {
+          "task": "stance_narrow_vs_wider",
           "n_subjects": 463,
           "n_pos_subjects": 351,
           "n_neg_subjects": 112,
           "n_datasets": 11,
-          "n_pos_datasets": 5,
-          "n_neg_datasets": 6,
-          "datasets_pos": [
+          "pos_datasets": [
             "aprigio21",
             "boari21",
             "laboissiere16",
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 9,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc",
+            "laboissiere16"
+          ],
+          "neg_labs": [
             "engel25",
             "hagio19",
             "leeuwis26",
@@ -1449,44 +2555,49 @@
           ],
           "models": {
             "logistic_l2": {
-              "lodo_subject_auc": 0.471,
-              "lodo_subject_bacc": 0.517,
-              "lodo_dataset_auc": 0.433,
-              "lodo_dataset_bacc": 0.467,
-              "naive5fold_subject_auc": 0.671,
-              "naive5fold_subject_bacc": 0.653,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.426,
-                "boari21": 0.274,
-                "engel25": 0.566,
-                "hagio19": 0.426,
-                "laboissiere16": 0.51,
-                "leeuwis26": 0.546,
-                "lions16": 0.643,
-                "santos16": 0.557,
-                "santos17": 0.584,
-                "streepey21": 0.572,
-                "wang20": 0.22
+              "lodo_subj_auc": 0.476,
+              "lodo_subj_bacc": 0.521,
+              "lodo_ds_auc": 0.433,
+              "lodo_ds_auc_p_exact": 0.7922,
+              "lodo_ds_bacc": 0.467,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.425,
+                "boari21": 0.275,
+                "engel25": 0.558,
+                "hagio19": 0.429,
+                "laboissiere16": 0.509,
+                "leeuwis26": 0.545,
+                "lions16": 0.642,
+                "santos16": 0.559,
+                "santos17": 0.583,
+                "streepey21": 0.571,
+                "wang20": 0.221
               },
-              "std_coefs": {
-                "cop_rms_ap": -0.24,
-                "cop_rms_ml": -0.002,
-                "cop_ml_ap_ratio": -0.107,
-                "cop_ellipse_area_95": 0.386,
-                "cop_mean_vel_2d": -0.039,
-                "cop_f_mean_ap": 0.425,
-                "cop_f_mean_ml": -0.595
+              "lolo_lab_auc": 0.278,
+              "lolo_lab_auc_p_exact": 0.381,
+              "lolo_subj_auc": 0.428,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.68,
+              "naive_5fold_subj_bacc": 0.655,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.22,
+                "cop_rms_ml": 0.022,
+                "cop_ml_ap_ratio": -0.093,
+                "cop_ellipse_area_95": 0.392,
+                "cop_mean_vel_2d": -0.081,
+                "cop_f_mean_ap": 0.418,
+                "cop_f_mean_ml": -0.728
               }
             },
             "cart_depth2": {
-              "lodo_subject_auc": 0.616,
-              "lodo_subject_bacc": 0.551,
-              "lodo_dataset_auc": 0.633,
-              "lodo_dataset_bacc": 0.467,
-              "naive5fold_subject_auc": 0.633,
-              "naive5fold_subject_bacc": 0.583,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.437,
+              "lodo_subj_auc": 0.616,
+              "lodo_subj_bacc": 0.551,
+              "lodo_ds_auc": 0.6,
+              "lodo_ds_auc_p_exact": 0.6623,
+              "lodo_ds_bacc": 0.467,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.425,
                 "boari21": 0.383,
                 "engel25": 0.435,
                 "hagio19": 0.548,
@@ -1498,7 +2609,13 @@
                 "streepey21": 0.465,
                 "wang20": 0.525
               },
-              "importances": {
+              "lolo_lab_auc": 0.389,
+              "lolo_lab_auc_p_exact": 0.7143,
+              "lolo_subj_auc": 0.383,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.643,
+              "naive_5fold_subj_bacc": 0.615,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.286,
                 "cop_rms_ml": 0.0,
                 "cop_ml_ap_ratio": 0.0,
@@ -1507,27 +2624,15 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.187
               },
-              "rules": [
-                "if cop_ellipse_area_95 <= 98.5 mm^2:",
-                "  if cop_f_mean_ml <= 0.402 Hz:",
-                "    -> P(class=1)=0.55 (n=57, pos=43)",
-                "  else (cop_f_mean_ml > 0.402 Hz):",
-                "    -> P(class=1)=0.25 (n=108, pos=56)",
-                "else (cop_ellipse_area_95 > 98.5 mm^2):",
-                "  if cop_rms_ap <= 4.32 mm:",
-                "    -> P(class=1)=0.82 (n=185, pos=172)",
-                "  else (cop_rms_ap > 4.32 mm):",
-                "    -> P(class=1)=0.48 (n=113, pos=80)"
-              ]
+              "rules_weighted_full_fit": "if cop_ellipse_area_95 <= 98.5 mm^2:\n  if cop_f_mean_ml <= 0.402 Hz:\n    -> weighted_P(class=1)=0.55 (raw n=57, raw_pos=43)\n  else (cop_f_mean_ml > 0.402 Hz):\n    -> weighted_P(class=1)=0.25 (raw n=108, raw_pos=56)\nelse (cop_ellipse_area_95 > 98.5 mm^2):\n  if cop_rms_ap <= 4.32 mm:\n    -> weighted_P(class=1)=0.82 (raw n=185, raw_pos=172)\n  else (cop_rms_ap > 4.32 mm):\n    -> weighted_P(class=1)=0.48 (raw n=113, raw_pos=80)"
             },
             "cart_depth3": {
-              "lodo_subject_auc": 0.51,
-              "lodo_subject_bacc": 0.586,
-              "lodo_dataset_auc": 0.5,
-              "lodo_dataset_bacc": 0.383,
-              "naive5fold_subject_auc": 0.646,
-              "naive5fold_subject_bacc": 0.619,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.51,
+              "lodo_subj_bacc": 0.586,
+              "lodo_ds_auc": 0.5,
+              "lodo_ds_auc_p_exact": 1.0,
+              "lodo_ds_bacc": 0.383,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.332,
                 "boari21": 0.338,
                 "engel25": 0.478,
@@ -1540,7 +2645,13 @@
                 "streepey21": 0.524,
                 "wang20": 0.568
               },
-              "importances": {
+              "lolo_lab_auc": 0.389,
+              "lolo_lab_auc_p_exact": 0.7143,
+              "lolo_subj_auc": 0.405,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.654,
+              "naive_5fold_subj_bacc": 0.622,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.183,
                 "cop_rms_ml": 0.085,
                 "cop_ml_ap_ratio": 0.0,
@@ -1549,42 +2660,308 @@
                 "cop_f_mean_ap": 0.101,
                 "cop_f_mean_ml": 0.12
               },
-              "rules": [
-                "if cop_ellipse_area_95 <= 98.5 mm^2:",
-                "  if cop_f_mean_ml <= 0.402 Hz:",
-                "    if cop_rms_ml <= 1.9 mm:",
-                "      -> P(class=1)=0.66 (n=46, pos=39)",
-                "    else (cop_rms_ml > 1.9 mm):",
-                "      -> P(class=1)=0.15 (n=11, pos=4)",
-                "  else (cop_f_mean_ml > 0.402 Hz):",
-                "    if cop_f_mean_ap <= 0.443 Hz:",
-                "      -> P(class=1)=0.18 (n=75, pos=30)",
-                "    else (cop_f_mean_ap > 0.443 Hz):",
-                "      -> P(class=1)=0.56 (n=33, pos=26)",
-                "else (cop_ellipse_area_95 > 98.5 mm^2):",
-                "  if cop_rms_ap <= 4.32 mm:",
-                "    if cop_mean_vel_2d <= 8.2 mm/s:",
-                "      -> P(class=1)=0.55 (n=25, pos=20)",
-                "    else (cop_mean_vel_2d > 8.2 mm/s):",
-                "      -> P(class=1)=0.88 (n=160, pos=152)",
-                "  else (cop_rms_ap > 4.32 mm):",
-                "    if cop_mean_vel_2d <= 17.2 mm/s:",
-                "      -> P(class=1)=0.59 (n=91, pos=71)",
-                "    else (cop_mean_vel_2d > 17.2 mm/s):",
-                "      -> P(class=1)=0.14 (n=22, pos=9)"
-              ]
+              "rules_weighted_full_fit": "if cop_ellipse_area_95 <= 98.5 mm^2:\n  if cop_f_mean_ml <= 0.402 Hz:\n    if cop_rms_ml <= 1.9 mm:\n      -> weighted_P(class=1)=0.66 (raw n=46, raw_pos=39)\n    else (cop_rms_ml > 1.9 mm):\n      -> weighted_P(class=1)=0.15 (raw n=11, raw_pos=4)\n  else (cop_f_mean_ml > 0.402 Hz):\n    if cop_f_mean_ap <= 0.443 Hz:\n      -> weighted_P(class=1)=0.18 (raw n=75, raw_pos=30)\n    else (cop_f_mean_ap > 0.443 Hz):\n      -> weighted_P(class=1)=0.56 (raw n=33, raw_pos=26)\nelse (cop_ellipse_area_95 > 98.5 mm^2):\n  if cop_rms_ap <= 4.32 mm:\n    if cop_mean_vel_2d <= 8.2 mm/s:\n      -> weighted_P(class=1)=0.55 (raw n=25, raw_pos=20)\n    else (cop_mean_vel_2d > 8.2 mm/s):\n      -> weighted_P(class=1)=0.88 (raw n=160, raw_pos=152)\n  else (cop_rms_ap > 4.32 mm):\n    if cop_mean_vel_2d <= 17.2 mm/s:\n      -> weighted_P(class=1)=0.59 (raw n=91, raw_pos=71)\n    else (cop_mean_vel_2d > 17.2 mm/s):\n      -> weighted_P(class=1)=0.14 (raw n=22, raw_pos=9)"
             }
           }
         },
         {
-          "task": "Foot control: standardized/together (1) vs. approx/free (0)",
+          "task": "stance_narrow_vs_wider_verified_axis",
+          "n_subjects": 396,
+          "n_pos_subjects": 284,
+          "n_neg_subjects": 112,
+          "n_datasets": 10,
+          "pos_datasets": [
+            "aprigio21",
+            "boari21",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 8,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc"
+          ],
+          "neg_labs": [
+            "engel25",
+            "hagio19",
+            "leeuwis26",
+            "lions16",
+            "streepey21",
+            "wang20"
+          ],
+          "models": {
+            "logistic_l2": {
+              "lodo_subj_auc": 0.438,
+              "lodo_subj_bacc": 0.5,
+              "lodo_ds_auc": 0.292,
+              "lodo_ds_auc_p_exact": 0.3524,
+              "lodo_ds_bacc": 0.417,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.449,
+                "boari21": 0.308,
+                "engel25": 0.537,
+                "hagio19": 0.46,
+                "leeuwis26": 0.549,
+                "lions16": 0.669,
+                "santos16": 0.537,
+                "santos17": 0.537,
+                "streepey21": 0.566,
+                "wang20": 0.191
+              },
+              "lolo_lab_auc": 0.25,
+              "lolo_lab_auc_p_exact": 0.4286,
+              "lolo_subj_auc": 0.185,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.662,
+              "naive_5fold_subj_bacc": 0.632,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.004,
+                "cop_rms_ml": 0.008,
+                "cop_ml_ap_ratio": -0.282,
+                "cop_ellipse_area_95": 0.422,
+                "cop_mean_vel_2d": -0.407,
+                "cop_f_mean_ap": 0.614,
+                "cop_f_mean_ml": -0.616
+              }
+            },
+            "cart_depth2": {
+              "lodo_subj_auc": 0.508,
+              "lodo_subj_bacc": 0.432,
+              "lodo_ds_auc": 0.208,
+              "lodo_ds_auc_p_exact": 0.1714,
+              "lodo_ds_bacc": 0.208,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.469,
+                "boari21": 0.321,
+                "engel25": 0.464,
+                "hagio19": 0.534,
+                "leeuwis26": 0.568,
+                "lions16": 0.803,
+                "santos16": 0.541,
+                "santos17": 0.491,
+                "streepey21": 0.529,
+                "wang20": 0.544
+              },
+              "lolo_lab_auc": 0.0,
+              "lolo_lab_auc_p_exact": 0.0714,
+              "lolo_subj_auc": 0.148,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.617,
+              "naive_5fold_subj_bacc": 0.591,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.0,
+                "cop_rms_ml": 0.0,
+                "cop_ml_ap_ratio": 0.0,
+                "cop_ellipse_area_95": 0.465,
+                "cop_mean_vel_2d": 0.252,
+                "cop_f_mean_ap": 0.0,
+                "cop_f_mean_ml": 0.283
+              },
+              "rules_weighted_full_fit": "if cop_ellipse_area_95 <= 98.6 mm^2:\n  if cop_f_mean_ml <= 0.402 Hz:\n    -> weighted_P(class=1)=0.59 (raw n=54, raw_pos=40)\n  else (cop_f_mean_ml > 0.402 Hz):\n    -> weighted_P(class=1)=0.27 (raw n=103, raw_pos=51)\nelse (cop_ellipse_area_95 > 98.6 mm^2):\n  if cop_mean_vel_2d <= 17.2 mm/s:\n    -> weighted_P(class=1)=0.70 (raw n=211, raw_pos=178)\n  else (cop_mean_vel_2d > 17.2 mm/s):\n    -> weighted_P(class=1)=0.30 (raw n=28, raw_pos=15)"
+            },
+            "cart_depth3": {
+              "lodo_subj_auc": 0.48,
+              "lodo_subj_bacc": 0.478,
+              "lodo_ds_auc": 0.333,
+              "lodo_ds_auc_p_exact": 0.4762,
+              "lodo_ds_bacc": 0.375,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.484,
+                "boari21": 0.264,
+                "engel25": 0.446,
+                "hagio19": 0.526,
+                "leeuwis26": 0.578,
+                "lions16": 0.744,
+                "santos16": 0.547,
+                "santos17": 0.491,
+                "streepey21": 0.493,
+                "wang20": 0.442
+              },
+              "lolo_lab_auc": 0.083,
+              "lolo_lab_auc_p_exact": 0.1429,
+              "lolo_subj_auc": 0.164,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.602,
+              "naive_5fold_subj_bacc": 0.578,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.0,
+                "cop_rms_ml": 0.156,
+                "cop_ml_ap_ratio": 0.0,
+                "cop_ellipse_area_95": 0.258,
+                "cop_mean_vel_2d": 0.14,
+                "cop_f_mean_ap": 0.29,
+                "cop_f_mean_ml": 0.157
+              },
+              "rules_weighted_full_fit": "if cop_ellipse_area_95 <= 98.6 mm^2:\n  if cop_f_mean_ml <= 0.402 Hz:\n    if cop_rms_ml <= 1.9 mm:\n      -> weighted_P(class=1)=0.71 (raw n=46, raw_pos=39)\n    else (cop_rms_ml > 1.9 mm):\n      -> weighted_P(class=1)=0.03 (raw n=8, raw_pos=1)\n  else (cop_f_mean_ml > 0.402 Hz):\n    if cop_f_mean_ap <= 0.465 Hz:\n      -> weighted_P(class=1)=0.21 (raw n=75, raw_pos=29)\n    else (cop_f_mean_ap > 0.465 Hz):\n      -> weighted_P(class=1)=0.63 (raw n=28, raw_pos=22)\nelse (cop_ellipse_area_95 > 98.6 mm^2):\n  if cop_mean_vel_2d <= 17.2 mm/s:\n    if cop_f_mean_ap <= 0.382 Hz:\n      -> weighted_P(class=1)=0.62 (raw n=123, raw_pos=94)\n    else (cop_f_mean_ap > 0.382 Hz):\n      -> weighted_P(class=1)=0.89 (raw n=88, raw_pos=84)\n  else (cop_mean_vel_2d > 17.2 mm/s):\n    if cop_f_mean_ap <= 0.447 Hz:\n      -> weighted_P(class=1)=0.06 (raw n=12, raw_pos=3)\n    else (cop_f_mean_ap > 0.447 Hz):\n      -> weighted_P(class=1)=0.62 (raw n=16, raw_pos=12)"
+            }
+          }
+        },
+        {
+          "task": "instruction_still_vs_non_still",
+          "n_subjects": 640,
+          "n_pos_subjects": 323,
+          "n_neg_subjects": 317,
+          "n_datasets": 12,
+          "pos_datasets": [
+            "boari21",
+            "laboissiere16",
+            "lions16",
+            "santos16",
+            "santos17"
+          ],
+          "neg_datasets": [
+            "aprigio21",
+            "audiffren16",
+            "bargiotas21",
+            "engel25",
+            "hagio19",
+            "streepey21",
+            "wang20"
+          ],
+          "n_labs": 9,
+          "pos_labs": [
+            "bmclab_ufabc",
+            "laboissiere16",
+            "lions16"
+          ],
+          "neg_labs": [
+            "aprigio21",
+            "engel25",
+            "hagio19",
+            "paris_cognac_g",
+            "streepey21",
+            "wang20"
+          ],
+          "models": {
+            "logistic_l2": {
+              "lodo_subj_auc": 0.623,
+              "lodo_subj_bacc": 0.606,
+              "lodo_ds_auc": 0.714,
+              "lodo_ds_auc_p_exact": 0.2677,
+              "lodo_ds_bacc": 0.686,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.685,
+                "audiffren16": 0.432,
+                "bargiotas21": 0.402,
+                "boari21": 0.369,
+                "engel25": 0.397,
+                "hagio19": 0.508,
+                "laboissiere16": 0.512,
+                "lions16": 0.632,
+                "santos16": 0.567,
+                "santos17": 0.547,
+                "streepey21": 0.508,
+                "wang20": 0.369
+              },
+              "lolo_lab_auc": 0.833,
+              "lolo_lab_auc_p_exact": 0.1667,
+              "lolo_subj_auc": 0.575,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.756,
+              "naive_5fold_subj_bacc": 0.704,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.773,
+                "cop_rms_ml": -0.178,
+                "cop_ml_ap_ratio": 0.191,
+                "cop_ellipse_area_95": 0.57,
+                "cop_mean_vel_2d": -0.501,
+                "cop_f_mean_ap": 0.527,
+                "cop_f_mean_ml": -0.241
+              }
+            },
+            "cart_depth2": {
+              "lodo_subj_auc": 0.617,
+              "lodo_subj_bacc": 0.593,
+              "lodo_ds_auc": 0.657,
+              "lodo_ds_auc_p_exact": 0.4318,
+              "lodo_ds_bacc": 0.657,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.564,
+                "audiffren16": 0.434,
+                "bargiotas21": 0.424,
+                "boari21": 0.331,
+                "engel25": 0.487,
+                "hagio19": 0.533,
+                "laboissiere16": 0.563,
+                "lions16": 0.444,
+                "santos16": 0.575,
+                "santos17": 0.568,
+                "streepey21": 0.472,
+                "wang20": 0.435
+              },
+              "lolo_lab_auc": 0.278,
+              "lolo_lab_auc_p_exact": 0.381,
+              "lolo_subj_auc": 0.429,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.705,
+              "naive_5fold_subj_bacc": 0.662,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.657,
+                "cop_rms_ml": 0.0,
+                "cop_ml_ap_ratio": 0.0,
+                "cop_ellipse_area_95": 0.0,
+                "cop_mean_vel_2d": 0.0,
+                "cop_f_mean_ap": 0.0,
+                "cop_f_mean_ml": 0.343
+              },
+              "rules_weighted_full_fit": "if cop_rms_ap <= 4.43 mm:\n  if cop_f_mean_ml <= 0.607 Hz:\n    -> weighted_P(class=1)=0.68 (raw n=355, raw_pos=240)\n  else (cop_f_mean_ml > 0.607 Hz):\n    -> weighted_P(class=1)=0.30 (raw n=48, raw_pos=22)\nelse (cop_rms_ap > 4.43 mm):\n  if cop_rms_ap <= 5.33 mm:\n    -> weighted_P(class=1)=0.39 (raw n=92, raw_pos=40)\n  else (cop_rms_ap > 5.33 mm):\n    -> weighted_P(class=1)=0.14 (raw n=145, raw_pos=21)"
+            },
+            "cart_depth3": {
+              "lodo_subj_auc": 0.556,
+              "lodo_subj_bacc": 0.555,
+              "lodo_ds_auc": 0.486,
+              "lodo_ds_auc_p_exact": 1.0,
+              "lodo_ds_bacc": 0.586,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.552,
+                "audiffren16": 0.437,
+                "bargiotas21": 0.46,
+                "boari21": 0.383,
+                "engel25": 0.522,
+                "hagio19": 0.495,
+                "laboissiere16": 0.535,
+                "lions16": 0.252,
+                "santos16": 0.55,
+                "santos17": 0.542,
+                "streepey21": 0.535,
+                "wang20": 0.412
+              },
+              "lolo_lab_auc": 0.5,
+              "lolo_lab_auc_p_exact": 1.0,
+              "lolo_subj_auc": 0.432,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.697,
+              "naive_5fold_subj_bacc": 0.65,
+              "importances_weighted_full_fit": {
+                "cop_rms_ap": 0.474,
+                "cop_rms_ml": 0.062,
+                "cop_ml_ap_ratio": 0.198,
+                "cop_ellipse_area_95": 0.0,
+                "cop_mean_vel_2d": 0.0,
+                "cop_f_mean_ap": 0.019,
+                "cop_f_mean_ml": 0.247
+              },
+              "rules_weighted_full_fit": "if cop_rms_ap <= 4.43 mm:\n  if cop_f_mean_ml <= 0.607 Hz:\n    if cop_ml_ap_ratio <= 1.02 ratio:\n      -> weighted_P(class=1)=0.63 (raw n=280, raw_pos=176)\n    else (cop_ml_ap_ratio > 1.02 ratio):\n      -> weighted_P(class=1)=0.90 (raw n=75, raw_pos=64)\n  else (cop_f_mean_ml > 0.607 Hz):\n    if cop_ml_ap_ratio <= 0.271 ratio:\n      -> weighted_P(class=1)=0.86 (raw n=8, raw_pos=5)\n    else (cop_ml_ap_ratio > 0.271 ratio):\n      -> weighted_P(class=1)=0.22 (raw n=40, raw_pos=17)\nelse (cop_rms_ap > 4.43 mm):\n  if cop_rms_ap <= 5.33 mm:\n    if cop_rms_ml <= 3.14 mm:\n      -> weighted_P(class=1)=0.30 (raw n=67, raw_pos=24)\n    else (cop_rms_ml > 3.14 mm):\n      -> weighted_P(class=1)=0.73 (raw n=25, raw_pos=16)\n  else (cop_rms_ap > 5.33 mm):\n    if cop_f_mean_ap <= 0.34 Hz:\n      -> weighted_P(class=1)=0.07 (raw n=74, raw_pos=8)\n    else (cop_f_mean_ap > 0.34 Hz):\n      -> weighted_P(class=1)=0.25 (raw n=71, raw_pos=13)"
+            }
+          }
+        },
+        {
+          "task": "foot_control_standardized_vs_unstandardized",
           "n_subjects": 585,
           "n_pos_subjects": 397,
           "n_neg_subjects": 188,
           "n_datasets": 13,
-          "n_pos_datasets": 8,
-          "n_neg_datasets": 5,
-          "datasets_pos": [
+          "pos_datasets": [
             "aprigio21",
             "boari21",
             "hagio19",
@@ -1594,54 +2971,75 @@
             "santos16",
             "santos17"
           ],
-          "datasets_neg": [
+          "neg_datasets": [
             "audiffren16",
             "engel25",
             "mangalam25",
             "streepey21",
             "wang20"
           ],
+          "n_labs": 11,
+          "pos_labs": [
+            "aprigio21",
+            "bmclab_ufabc",
+            "hagio19",
+            "laboissiere16",
+            "leeuwis26",
+            "lions16"
+          ],
+          "neg_labs": [
+            "engel25",
+            "mangalam25",
+            "paris_cognac_g",
+            "streepey21",
+            "wang20"
+          ],
           "models": {
             "logistic_l2": {
-              "lodo_subject_auc": 0.637,
-              "lodo_subject_bacc": 0.616,
-              "lodo_dataset_auc": 0.85,
-              "lodo_dataset_bacc": 0.675,
-              "naive5fold_subject_auc": 0.753,
-              "naive5fold_subject_bacc": 0.706,
-              "heldout_dataset_mean_prob1": {
-                "aprigio21": 0.728,
-                "audiffren16": 0.408,
-                "boari21": 0.438,
-                "engel25": 0.466,
-                "hagio19": 0.558,
-                "laboissiere16": 0.439,
-                "leeuwis26": 0.66,
-                "lions16": 0.846,
-                "mangalam25": 0.506,
-                "santos16": 0.57,
-                "santos17": 0.562,
+              "lodo_subj_auc": 0.642,
+              "lodo_subj_bacc": 0.62,
+              "lodo_ds_auc": 0.85,
+              "lodo_ds_auc_p_exact": 0.0451,
+              "lodo_ds_bacc": 0.775,
+              "lodo_per_ds_mean_prob": {
+                "aprigio21": 0.725,
+                "audiffren16": 0.41,
+                "boari21": 0.441,
+                "engel25": 0.464,
+                "hagio19": 0.557,
+                "laboissiere16": 0.444,
+                "leeuwis26": 0.658,
+                "lions16": 0.844,
+                "mangalam25": 0.496,
+                "santos16": 0.569,
+                "santos17": 0.561,
                 "streepey21": 0.52,
-                "wang20": 0.225
+                "wang20": 0.231
               },
-              "std_coefs": {
-                "cop_rms_ap": -0.34,
-                "cop_rms_ml": 0.046,
-                "cop_ml_ap_ratio": 0.26,
-                "cop_ellipse_area_95": 0.257,
-                "cop_mean_vel_2d": -1.231,
-                "cop_f_mean_ap": 0.357,
-                "cop_f_mean_ml": -0.09
+              "lolo_lab_auc": 0.9,
+              "lolo_lab_auc_p_exact": 0.0303,
+              "lolo_subj_auc": 0.616,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.752,
+              "naive_5fold_subj_bacc": 0.702,
+              "converged": true,
+              "std_coefs_weighted_full_fit": {
+                "cop_rms_ap": -0.349,
+                "cop_rms_ml": 0.044,
+                "cop_ml_ap_ratio": 0.275,
+                "cop_ellipse_area_95": 0.238,
+                "cop_mean_vel_2d": -1.319,
+                "cop_f_mean_ap": 0.335,
+                "cop_f_mean_ml": -0.15
               }
             },
             "cart_depth2": {
-              "lodo_subject_auc": 0.467,
-              "lodo_subject_bacc": 0.408,
-              "lodo_dataset_auc": 0.725,
-              "lodo_dataset_bacc": 0.775,
-              "naive5fold_subject_auc": 0.644,
-              "naive5fold_subject_bacc": 0.592,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.467,
+              "lodo_subj_bacc": 0.408,
+              "lodo_ds_auc": 0.725,
+              "lodo_ds_auc_p_exact": 0.2222,
+              "lodo_ds_bacc": 0.775,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.58,
                 "audiffren16": 0.453,
                 "boari21": 0.538,
@@ -1656,7 +3054,13 @@
                 "streepey21": 0.533,
                 "wang20": 0.437
               },
-              "importances": {
+              "lolo_lab_auc": 0.633,
+              "lolo_lab_auc_p_exact": 0.5368,
+              "lolo_subj_auc": 0.452,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.641,
+              "naive_5fold_subj_bacc": 0.587,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.0,
                 "cop_rms_ml": 0.0,
                 "cop_ml_ap_ratio": 0.159,
@@ -1665,27 +3069,15 @@
                 "cop_f_mean_ap": 0.0,
                 "cop_f_mean_ml": 0.0
               },
-              "rules": [
-                "if cop_mean_vel_2d <= 11.6 mm/s:",
-                "  if cop_mean_vel_2d <= 6.39 mm/s:",
-                "    -> P(class=1)=0.93 (n=74, pos=70)",
-                "  else (cop_mean_vel_2d > 6.39 mm/s):",
-                "    -> P(class=1)=0.57 (n=304, pos=218)",
-                "else (cop_mean_vel_2d > 11.6 mm/s):",
-                "  if cop_ml_ap_ratio <= 0.835 ratio:",
-                "    -> P(class=1)=0.15 (n=132, pos=53)",
-                "  else (cop_ml_ap_ratio > 0.835 ratio):",
-                "    -> P(class=1)=0.54 (n=75, pos=56)"
-              ]
+              "rules_weighted_full_fit": "if cop_mean_vel_2d <= 11.6 mm/s:\n  if cop_mean_vel_2d <= 6.39 mm/s:\n    -> weighted_P(class=1)=0.93 (raw n=74, raw_pos=70)\n  else (cop_mean_vel_2d > 6.39 mm/s):\n    -> weighted_P(class=1)=0.57 (raw n=304, raw_pos=218)\nelse (cop_mean_vel_2d > 11.6 mm/s):\n  if cop_ml_ap_ratio <= 0.835 ratio:\n    -> weighted_P(class=1)=0.15 (raw n=132, raw_pos=53)\n  else (cop_ml_ap_ratio > 0.835 ratio):\n    -> weighted_P(class=1)=0.54 (raw n=75, raw_pos=56)"
             },
             "cart_depth3": {
-              "lodo_subject_auc": 0.527,
-              "lodo_subject_bacc": 0.519,
-              "lodo_dataset_auc": 0.875,
-              "lodo_dataset_bacc": 0.838,
-              "naive5fold_subject_auc": 0.705,
-              "naive5fold_subject_bacc": 0.635,
-              "heldout_dataset_mean_prob1": {
+              "lodo_subj_auc": 0.527,
+              "lodo_subj_bacc": 0.519,
+              "lodo_ds_auc": 0.875,
+              "lodo_ds_auc_p_exact": 0.0295,
+              "lodo_ds_bacc": 0.838,
+              "lodo_per_ds_mean_prob": {
                 "aprigio21": 0.673,
                 "audiffren16": 0.437,
                 "boari21": 0.521,
@@ -1700,7 +3092,13 @@
                 "streepey21": 0.519,
                 "wang20": 0.381
               },
-              "importances": {
+              "lolo_lab_auc": 0.833,
+              "lolo_lab_auc_p_exact": 0.0823,
+              "lolo_subj_auc": 0.595,
+              "lolo_complete": true,
+              "naive_5fold_subj_auc": 0.703,
+              "naive_5fold_subj_bacc": 0.648,
+              "importances_weighted_full_fit": {
                 "cop_rms_ap": 0.125,
                 "cop_rms_ml": 0.0,
                 "cop_ml_ap_ratio": 0.208,
@@ -1709,30 +3107,7 @@
                 "cop_f_mean_ap": 0.054,
                 "cop_f_mean_ml": 0.0
               },
-              "rules": [
-                "if cop_mean_vel_2d <= 11.6 mm/s:",
-                "  if cop_mean_vel_2d <= 6.39 mm/s:",
-                "    if cop_mean_vel_2d <= 5.38 mm/s:",
-                "      -> P(class=1)=1.00 (n=34, pos=34)",
-                "    else (cop_mean_vel_2d > 5.38 mm/s):",
-                "      -> P(class=1)=0.85 (n=40, pos=36)",
-                "  else (cop_mean_vel_2d > 6.39 mm/s):",
-                "    if cop_ml_ap_ratio <= 0.735 ratio:",
-                "      -> P(class=1)=0.50 (n=214, pos=136)",
-                "    else (cop_ml_ap_ratio > 0.735 ratio):",
-                "      -> P(class=1)=0.83 (n=90, pos=82)",
-                "else (cop_mean_vel_2d > 11.6 mm/s):",
-                "  if cop_ml_ap_ratio <= 0.835 ratio:",
-                "    if cop_f_mean_ap <= 0.451 Hz:",
-                "      -> P(class=1)=0.08 (n=81, pos=20)",
-                "    else (cop_f_mean_ap > 0.451 Hz):",
-                "      -> P(class=1)=0.40 (n=51, pos=33)",
-                "  else (cop_ml_ap_ratio > 0.835 ratio):",
-                "    if cop_rms_ap <= 5.96 mm:",
-                "      -> P(class=1)=0.79 (n=61, pos=54)",
-                "    else (cop_rms_ap > 5.96 mm):",
-                "      -> P(class=1)=0.03 (n=14, pos=2)"
-              ]
+              "rules_weighted_full_fit": "if cop_mean_vel_2d <= 11.6 mm/s:\n  if cop_mean_vel_2d <= 6.39 mm/s:\n    if cop_mean_vel_2d <= 5.38 mm/s:\n      -> weighted_P(class=1)=1.00 (raw n=34, raw_pos=34)\n    else (cop_mean_vel_2d > 5.38 mm/s):\n      -> weighted_P(class=1)=0.85 (raw n=40, raw_pos=36)\n  else (cop_mean_vel_2d > 6.39 mm/s):\n    if cop_ml_ap_ratio <= 0.735 ratio:\n      -> weighted_P(class=1)=0.50 (raw n=214, raw_pos=136)\n    else (cop_ml_ap_ratio > 0.735 ratio):\n      -> weighted_P(class=1)=0.83 (raw n=90, raw_pos=82)\nelse (cop_mean_vel_2d > 11.6 mm/s):\n  if cop_ml_ap_ratio <= 0.835 ratio:\n    if cop_f_mean_ap <= 0.451 Hz:\n      -> weighted_P(class=1)=0.08 (raw n=81, raw_pos=20)\n    else (cop_f_mean_ap > 0.451 Hz):\n      -> weighted_P(class=1)=0.40 (raw n=51, raw_pos=33)\n  else (cop_ml_ap_ratio > 0.835 ratio):\n    if cop_rms_ap <= 5.96 mm:\n      -> weighted_P(class=1)=0.79 (raw n=61, raw_pos=54)\n    else (cop_rms_ap > 5.96 mm):\n      -> weighted_P(class=1)=0.03 (raw n=14, raw_pos=2)"
             }
           }
         }

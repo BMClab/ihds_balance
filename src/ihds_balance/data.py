@@ -955,14 +955,49 @@ def load_dataset(
     )
 
 
+_LIST_DATASETS_SCHEMA: dict[str, pl.DataType] = {
+    "dataset": pl.Utf8,
+    "in_harmonized": pl.Boolean,
+    "license_spdx": pl.Utf8,
+    "zenodo_record_id": pl.Utf8,
+    "zenodo_version_doi": pl.Utf8,
+    "zenodo_concept_doi": pl.Utf8,
+    "upstream_doi_data": pl.Utf8,
+    "upstream_doi_article": pl.Utf8,
+    "n_files": pl.Int64,
+    "size_mb": pl.Float64,
+    "protocol_scope": pl.Utf8,
+    "instruction_class": pl.Utf8,
+    "instruction_evidence": pl.Utf8,
+    "foot_placement_class": pl.Utf8,
+    "stance_width_category": pl.Utf8,
+    "arms_position": pl.Utf8,
+    "footwear": pl.Utf8,
+    "foot_heel_distance_cm": pl.Float64,
+    "foot_distance_landmark": pl.Utf8,
+    "foot_angle_deg": pl.Float64,
+    "foot_angle_reference": pl.Utf8,
+    "visual_target": pl.Utf8,
+    "instruction_summary": pl.Utf8,
+    "foot_placement_summary": pl.Utf8,
+    "condition_notes": pl.Utf8,
+    "primary_source": pl.Utf8,
+}
+
+
 def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = None) -> pl.DataFrame:
     """Return a Polars DataFrame summarizing all 26 published IHDS Balance datasets and protocol metadata."""
     cat = _load_catalog(repo_root)
     prod = _load_prod_releases(repo_root)
     hmap = _resources.read_registry_json("harmonization_map.json", repo_root=repo_root)
     harm_ids = set((hmap.get("harmonized_datasets") or {}).keys())
+    included_ids = [str(d["id"]) for d in cat["datasets"] if d.get("status") == "included"]
     pmeta_doc = _resources.read_registry_json("protocol_metadata.json", repo_root=repo_root)
-    pmeta_by_id = {str(r["dataset"]): r for r in (pmeta_doc.get("datasets") or [])}
+    pmeta_by_id = _resources.validate_protocol_metadata(
+        pmeta_doc,
+        expected_dataset_ids=included_ids,
+        harmonized_ids=harm_ids,
+    )
 
     rows: list[dict[str, Any]] = []
     for d in cat["datasets"]:
@@ -975,7 +1010,7 @@ def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = Non
         z = (prod.get("datasets") or {}).get(ds_id) or {}
         files = z.get("files") or {}
         total_mb = round(sum(int(fm.get("size", 0)) for fm in files.values()) / 1e6, 2)
-        pm = pmeta_by_id.get(ds_id) or {}
+        pm = pmeta_by_id[ds_id]
         rows.append(
             {
                 "dataset": ds_id,
@@ -988,21 +1023,29 @@ def list_datasets(*, harmonized_only: bool = False, repo_root: Path | None = Non
                 "upstream_doi_article": d.get("doi_article"),
                 "n_files": len(files),
                 "size_mb": total_mb,
-                "instruction_class": pm.get("instruction_class"),
-                "foot_placement_class": pm.get("foot_placement_class"),
-                "stance_width_category": pm.get("stance_width_category"),
-                "arms_position": pm.get("arms_position"),
-                "footwear": pm.get("footwear"),
-                "foot_heel_distance_cm": pm.get("foot_heel_distance_cm"),
-                "foot_angle_deg": pm.get("foot_angle_deg"),
-                "visual_target": pm.get("visual_target"),
-                "instruction_summary": pm.get("instruction_summary"),
-                "foot_placement_summary": pm.get("foot_placement_summary"),
+                "protocol_scope": pm["protocol_scope"],
+                "instruction_class": pm["instruction_class"],
+                "instruction_evidence": pm["instruction_evidence"],
+                "foot_placement_class": pm["foot_placement_class"],
+                "stance_width_category": pm["stance_width_category"],
+                "arms_position": pm["arms_position"],
+                "footwear": pm["footwear"],
+                "foot_heel_distance_cm": (
+                    float(pm["foot_heel_distance_cm"]) if pm["foot_heel_distance_cm"] is not None else None
+                ),
+                "foot_distance_landmark": pm["foot_distance_landmark"],
+                "foot_angle_deg": float(pm["foot_angle_deg"]) if pm["foot_angle_deg"] is not None else None,
+                "foot_angle_reference": pm["foot_angle_reference"],
+                "visual_target": pm["visual_target"],
+                "instruction_summary": pm["instruction_summary"],
+                "foot_placement_summary": pm["foot_placement_summary"],
+                "condition_notes": pm["condition_notes"],
+                "primary_source": pm["primary_source"],
             }
         )
     if not rows:
-        return pl.DataFrame({"dataset": pl.Series([], dtype=pl.Utf8)})
-    return pl.DataFrame(rows).sort("dataset")
+        return pl.DataFrame(schema=_LIST_DATASETS_SCHEMA)
+    return pl.DataFrame(rows, schema=_LIST_DATASETS_SCHEMA).sort("dataset")
 
 
 def to_frame(

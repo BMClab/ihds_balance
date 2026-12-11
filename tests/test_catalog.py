@@ -474,48 +474,65 @@ def test_h1_registries_qc_reasons_source_semantics_and_harmonization_map():
 
 
 def test_protocol_metadata_catalog_valid_and_in_sync():
-    """Verify catalog/protocol_metadata.json schema, vocabularies, and exact 26-dataset / 17-harmonized sync."""
+    """Verify catalog/protocol_metadata.json schema v1.1, shared validator, and source-backed spot checks."""
+    from ihds_balance import _resources
+
     pm_path = REPO / "catalog" / "protocol_metadata.json"
     assert pm_path.is_file(), f"Missing {pm_path}"
     pm = json.loads(pm_path.read_text(encoding="utf-8"))
     cat = _load_catalog()
     hmap = json.loads((REPO / "catalog" / "harmonization_map.json").read_text(encoding="utf-8"))
 
-    assert pm.get("schema_version") == "1.0"
-    voc = pm.get("controlled_vocabularies")
-    assert isinstance(voc, dict)
-    req_voc = {
-        "instruction_class",
-        "foot_placement_class",
-        "stance_width_category",
-        "arms_position",
-        "footwear",
-    }
-    assert req_voc <= set(voc.keys())
-    for k in req_voc:
-        assert isinstance(voc[k], list) and len(voc[k]) >= 3
-
+    assert pm.get("schema_version") == "1.1"
     included_ids = [d["id"] for d in cat["datasets"] if d["status"] == "included"]  # type: ignore[index]
     harmonized_ids = set(hmap["harmonized_datasets"].keys())
-    rows = pm.get("datasets")
-    assert isinstance(rows, list)
-    assert [r["dataset"] for r in rows] == included_ids, "protocol_metadata.json datasets must match catalog/datasets.json"
 
-    req_text_fields = ("instruction_summary", "visual_target", "foot_placement_summary", "primary_source")
-    for r in rows:
-        ds_id = r["dataset"]
-        expected_stage = "harmonized" if ds_id in harmonized_ids else "integrated_only"
-        assert r["stage"] == expected_stage, f"{ds_id}: stage={r['stage']!r}, expected {expected_stage!r}"
-        for k in req_voc:
-            assert r[k] in voc[k], f"{ds_id}.{k}={r[k]!r} not in controlled vocabulary {voc[k]}"
-        for tf in req_text_fields:
-            assert isinstance(r.get(tf), str) and len(r[tf].strip()) >= 5, f"{ds_id}.{tf} missing/empty"
-        hd = r.get("foot_heel_distance_cm")
-        if hd is not None:
-            assert isinstance(hd, (int, float)) and 0.0 <= float(hd) <= 60.0, f"{ds_id}: bad foot_heel_distance_cm={hd}"
-        ang = r.get("foot_angle_deg")
-        if ang is not None:
-            assert isinstance(ang, (int, float)) and 0.0 <= float(ang) <= 90.0, f"{ds_id}: bad foot_angle_deg={ang}"
+    # Shared strict validator enforces exact keys, vocabularies, types (rejecting bool), and landmark/reference invariants
+    by_id = _resources.validate_protocol_metadata(
+        pm,
+        expected_dataset_ids=included_ids,
+        harmonized_ids=harmonized_ids,
+    )
+    assert [r["dataset"] for r in pm["datasets"]] == included_ids, (
+        "protocol_metadata.json dataset order must match catalog/datasets.json"
+    )
 
+    # Source-backed regression checks from primary articles & reviews
+    assert by_id["priplata03"]["foot_placement_class"] == "standardized_template"
+    assert by_id["priplata03"]["foot_heel_distance_cm"] == 8.0
+    assert by_id["priplata03"]["foot_distance_landmark"] == "heels"
+    assert by_id["priplata03"]["foot_angle_deg"] == 40.0
+    assert by_id["priplata03"]["foot_angle_reference"] == "between_feet"
+    assert by_id["priplata03"]["footwear"] == "on_insoles"
 
+    assert by_id["aprigio21"]["foot_heel_distance_cm"] is None
+    assert by_id["aprigio21"]["foot_distance_landmark"] == "medial_malleoli"
+    assert by_id["aprigio21"]["instruction_class"] == "quiet_unspecified"
+
+    assert by_id["laboissiere16"]["foot_heel_distance_cm"] is None
+    assert by_id["laboissiere16"]["foot_distance_landmark"] == "qualitative_close_together"
+    assert by_id["maudsleybarton23"]["foot_heel_distance_cm"] is None
+    assert by_id["maudsleybarton23"]["protocol_scope"] == "quiet_standing_baseline_trials"
+
+    assert by_id["lau26"]["foot_angle_deg"] is None
+    assert by_id["lau26"]["foot_angle_reference"] == "toe_out_from_midline"
+    assert by_id["engel25"]["foot_angle_deg"] is None
+    assert by_id["engel25"]["foot_angle_reference"] == "qualitative_parallel"
+    assert by_id["engel25"]["instruction_class"] == "explicit_relaxed"
+    assert "22:29" in by_id["engel25"]["primary_source"]
+
+    assert by_id["hagio19"]["instruction_class"] == "explicit_relaxed"
+    assert by_id["wang20"]["instruction_class"] == "quiet_unspecified"
+    assert "12:1311" in by_id["mangalam25"]["primary_source"]
+
+    # Negative check: validator rejects bool numeric fields and wrong landmarks
+    bad_bool = json.loads(json.dumps(pm))
+    bad_bool["datasets"][0]["foot_heel_distance_cm"] = True
+    with pytest.raises(ValueError, match="float/int or null"):
+        _resources.validate_protocol_metadata(bad_bool)
+
+    bad_lm = json.loads(json.dumps(pm))
+    bad_lm["datasets"][0]["foot_distance_landmark"] = "medial_malleoli"
+    with pytest.raises(ValueError, match="foot_distance_landmark"):
+        _resources.validate_protocol_metadata(bad_lm)
 

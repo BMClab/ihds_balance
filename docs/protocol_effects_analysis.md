@@ -1,100 +1,135 @@
-# Quiet-Standing Protocol Metadata & Effect on Harmonized Postural Sway
+# Verbal Postural Instruction and Foot-Placement Control Across IHDS Balance
 
-*Generated: 2026-12-11 · Reproducible script: [benchmarks/analyze_protocol_effects.py](../benchmarks/analyze_protocol_effects.py) · Structured catalog: [catalog/protocol_metadata.json](../catalog/protocol_metadata.json)*
+This report compiles structured quiet-standing protocol metadata for all **26 included datasets** in IHDS Balance ([catalog/protocol_metadata.json](../catalog/protocol_metadata.json), schema `v1.1`) and evaluates **exploratory between-study associations** between these protocol factors and harmonized center-of-pressure (COP) sway features using equal-duration windowing, REML + modified HKSJ meta-regression (with Benjamini–Hochberg FDR adjustment and pre-specified sensitivity analyses), L2-regularized Logistic Regression, and shallow CART Decision Trees under Leave-One-Dataset-Out (LODO), Leave-One-Lab-Out (LOLO), and repeated naive 5-fold subject cross-validation.
 
----
-
-## 1. Protocol Compilation Across All 26 Datasets
-
-Two experimental factors known to influence quiet-standing posturography—(1) the **verbal postural instruction** given to participants and (2) **foot placement / stance-width control**—were extracted verbatim from the primary peer-reviewed articles, dataset documentation (`InformationData.pdf`), and official repository `README.md` files for all 26 included IHDS Balance datasets (`17` Harmonized, `9` Integrated only; `NR` = not explicitly reported in the primary source).
-
-| # | Dataset | Stage | Instruction class | Verbal instruction, arms, and visual target | Foot-placement class | Stance width & footwear details |
-|---:|---|---|---|---|---|---|
-| 1 | `priplata03` | Integrated | `relaxed_quiet` | Quiet standing, eyes closed, arms at sides; subsensory vibrating insoles. | `unreported` | **NR** (shod, wearing gel vibrating insoles). |
-| 2 | `audiffren16` | **Harmonized** | `relaxed_quiet` | Upright stance, arms at sides (25 s EO, 25 s EC); no stillness-maximization cue or visual target reported. | `self_selected` | Shoes removed; most comfortable position **not exceeding shoulder width** (Wii Balance Board). |
-| 3 | `funato16` | **Harmonized** | `relaxed_quiet` | Hold posture for 360 s, eyes closed, **arms crossed on chest**, ear protection (fixed or rotational floor). | `shoulder_width_approx` | Legs open to **shoulder width** (footwear **NR**). |
-| 4 | `laboissiere16` | **Harmonized** | `still_as_possible` | Stand **as still as possible**, arms relaxed at sides; EO fixating vertical line at **1.5 m** (also EC). | `feet_together` | **Barefoot**, **feet close together** (`0 cm`), aligned along AP axis. |
-| 5 | `lions16` | **Harmonized** | `still_as_possible` | Stand **as still as possible**, arms along body; PC screen at **60 cm** at eye height (free-viewing or visual search; static or mobile platform). | `standardized_template` | Marked footprints: **11 cm** between heels, **30°** angle (footwear **NR**). |
-| 6 | `santos16` | **Harmonized** | `still_as_possible` | Stand barefoot **as still as possible**, arms at sides; **5 cm** black circular target at eye height **3 m** ahead (EO/EC × rigid/foam). | `standardized_template` | **Barefoot**, marked lines: **10 cm** heels apart, **20°** angle. |
-| 7 | `santos17` | **Harmonized** | `still_as_possible` | Same protocol as `santos16`: barefoot, standing **as still as possible**, arms at sides; **5 cm** black target **4.35 m** ahead (EO/EC × rigid/foam). | `standardized_template` | **Barefoot**, marked lines: **10 cm** heels apart, **20°** angle. |
-| 8 | `kerkman18` | Integrated | `still_as_possible` | Instructed to **stand still** keeping COP inside base of support, knees flexed **10°**; no-pointing has arms at sides looking at **25 cm²** target **2.25 m** ahead (also laser pointing). | `standardized_template` | **Barefoot**, feet aligned with **hip joints** (rigid block or 1-DOF AP/ML balance board). |
-| 9 | `hagio19` | **Harmonized** | `relaxed_quiet` | QSt: asked to **relax and maintain an upright stance**, EO, arms at sides, target at eye level **1.5 m** ahead (MASt adds mental arithmetic). | `standardized_template` | **Barefoot**, feet **parallel** at **15 cm** inter-heel distance. |
-| 10 | `wang20` | **Harmonized** | `task_constrained` | **Arms crossed on chest**, horizontal eye-level target, keep balance without stepping and feel free to bend trunk (5 min quiet baseline `Q1` & `Q2`). | `shoulder_width_approx` | **Barefoot**, stance width similar to **shoulder width** (participants 3–8). |
-| 11 | `aprigio21` | **Harmonized** | `relaxed_quiet` | Stare at **5 cm** circle **3 m** ahead at eye level (120 s pre-/post-fatigue; no explicit stillness-maximization or arm instruction reported). | `standardized_template` | **Barefoot**, **15°** angle and **5 cm** between medial malleoli. |
-| 12 | `bargiotas21` | **Harmonized** | `relaxed_quiet` | Maintain upright position, arms at sides, EO (25 s) and EC (25 s); no stillness-maximization cue or target reported. | `unreported` | Shoes removed; foot width/angle **NR** in paper *(same clinical WBB protocol group as `audiffren16`)*. |
-| 13 | `boari21` | **Harmonized** | `still_as_possible` | Follows `santos16`: stand barefoot **as still as possible**, arms at sides; **5 cm** black target at eye height **3 m** ahead (EO/EC × rigid/foam, ON/OFF medication). | `standardized_template` | **Barefoot**, marked lines: **10 cm** heels apart, **20°** angle. |
-| 14 | `streepey21` | **Harmonized** | `relaxed_quiet` | Stand barefoot wearing Oculus Rift VR headset, head looking forward, hands by sides (static VR, moving VR, or EC × 4 audio conditions; no stillness-maximization cue reported). | `shoulder_width_approx` | **Barefoot**, feet **shoulder-width apart** in neutral position. |
-| 15 | `maudsleybarton23` | Integrated | `relaxed_quiet` | Quiet standing: *"Stand feet close together, eyes open/closed, and arms by your side"* (20 s, firm/foam; also semi-tandem, tandem, single-leg; target **NR**). | `feet_together` | **Feet close together** in quiet standing (footwear **NR**). |
-| 16 | `engel25` | **Harmonized** | `relaxed_quiet` | Stand quietly and **relaxed** with arms hanging loosely at sides (30 s, EO), fixating target at far end of static 3D VR tunnel. | `shoulder_width_approx` | No shoes; **about shoulder-width apart**, approximately **parallel**. |
-| 17 | `mangalam25` | **Harmonized** | `no_postural_instruction` | **Explicitly no specific postural instructions** (to avoid influencing attention/strategies); on wobble board only keep edges off force plate (5 min, with/without laser TMT). | `self_selected` | **Barefoot**, unconstrained self-selected foot placement. |
-| 18 | `oreilly25` | Integrated | `task_constrained` | Maintain frontal balance board parallel to floor as best as possible (30 s), focusing at eye-level dot on wall (< 5 m; arms **NR**). | `unreported` | **NR** (standing on Lafayette Model 16130 stability platform). |
-| 19 | `cherian26` | **Harmonized** | `unreported` | mCTSIB standing balance (EO/EC × firm/foam); exact verbal instruction, arms, and target **NR** in dataset README. | `unreported` | **NR** in dataset README. |
-| 20 | `copeland26` | Integrated | `task_constrained` | One-Legged Stand Test in yoga tree pose, **arms held overhead** throughout capture; reattempt if foot touches down. | `single_leg` | **Single-leg stance** starting with one foot per force plate (footwear **NR**). |
-| 21 | `fukuchi26` | Integrated | `unreported` | 10 s barefoot quiet standing on Zebris pressure platform; verbal instruction, arms, and target **NR** in public repository README. | `unreported` | **Barefoot**; foot-position control **NR** in public README. |
-| 22 | `jensenius26` | Integrated | `relaxed_quiet` | Verbatim script: *"stand ... in a relaxed, comfortable position with your arms at the sides ... Try to remain in this neutral position."* White cross at **3.4 m**; **explicitly no instruction to stand still**. | `self_selected` | Relaxed, comfortable self-selected placement on Wii Balance Board (footwear **NR** in text). |
-| 23 | `lau26` | **Harmonized** | `relaxed_quiet` | Stood quietly for 120 s (EO/EC) with **arms crossed over chest** (stillness cue and target **NR**). | `standardized_template` | Standardized per McIlroy & Maki (1997): heels at **11% of height**, **14°** outward angle (footwear **NR**). |
-| 24 | `leeuwis26` | **Harmonized** | `task_constrained` | Baseline (3 min): stood quietly with **even weight distribution**, enforced by an auditory warning if COP drifted beyond ±1/8 stance width (arms/target **NR**). | `standardized_template` | Ankle-joint centers aligned to **hip width** (**0.532 × inter-trochanteric distance**) on midline (footwear **NR**). |
-| 25 | `oslo_standstill26` | Integrated | `still_as_possible` | Competition with monetary prize: stand **as still as possible** (6–8 min, silence + music); free body posture, all facing same direction. | `edition_dependent` | Free posture on floor spots (2012, 2015, 2019, 2022, 2024); **standardized foot position** in **2017 & 2018** (footwear **NR**). |
-| 26 | `wang26` | Integrated | `unreported` | Static standing EO/EC in 5-task sequence starting seated; stillness, arm, and gaze instructions **NR**. | `self_selected` | Feet placed flat and **naturally** on plantar pressure mat (footwear **NR**). |
+> **Interpretive scope:** All statistical models below are **single-moderator observational between-study analyses** across a modest number of studies ($k = 6\text{–}13$). Because instruction, stance width, laboratory, hardware, age mix, and population co-vary across studies, these results quantify between-study associations and cross-dataset predictability rather than causal within-laboratory effects.
 
 ---
 
-## 2. Empirical Evaluation on the Harmonized Dataset
+## 1. Protocol Metadata Table Across All 26 Included Datasets
 
-To test whether verbal instruction and foot placement measurably alter postural sway—while controlling for recording duration, surface, vision, secondary tasks, and repeated trials—we restricted the harmonized 2D-COP datasets to **baseline quiet standing on a rigid surface with eyes open** (excluding fatigue, cognitive dual tasks, visual search, moving VR, music, and laser TMT), equalized all signals via `ihds.compute_windowed_features()`, deduplicated confirmed overlaps (`pool_include=True`), and aggregated to one median row per unique participant:
+All entries below are compiled directly from the primary articles and official dataset documentation (full citations, `condition_notes`, and controlled vocabulary definitions are stored in [catalog/protocol_metadata.json](../catalog/protocol_metadata.json) and exposed via `ihds_balance.list_datasets()`). Numerical fields enforce strict anatomical definitions: `foot_heel_distance_cm` records only explicit inter-heel spacing in cm (leaving qualitative `"feet close together"`, medial-malleoli spacing, and height-normalized rules as `—`), and `foot_angle_deg` records only explicit between-feet included angles (leaving qualitative `"about parallel"` and single-foot midline toe-out as `—`).
 
-- **Primary clean cohort (`healthy_community_30s`):** `11` datasets, `438` healthy/community adults (`clinical_group ∈ {healthy, community_adult}`), exact **`30 s`** window.
-- **Broad sensitivity cohort (`all_adults_20s`):** `14` datasets, `708` adults (adding elderly fallers/nonfallers and Parkinson's/Parkinsonian cohorts), exact **`20 s`** window.
-
-### 2.1 Dataset-level geometric means (`healthy_community_30s`, exact `30 s` EO rigid baseline)
-
-| Dataset | Instruction | Foot placement | Stance width | $n$ | `RMS_AP` (mm) | `RMS_ML` (mm) | `ML/AP` ratio | `Area95` (mm²) | `Vel2D` (mm/s) | `f_mean_AP` (Hz) | `f_mean_ML` (Hz) |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `laboissiere16` | `still_as_possible` | `feet_together` | `narrow` | 67 | 3.32 | **3.86** | **1.162** | 230.0 | 12.51 | 0.364 | 0.337 |
-| `santos16` | `still_as_possible` | `standardized_template` | `narrow` | 147 | 3.81 | 2.41 | 0.617 | 165.8 | 9.68 | 0.391 | 0.399 |
-| `santos17` | `still_as_possible` | `standardized_template` | `narrow` | 42 | 4.04 | 2.58 | 0.675 | 183.9 | 10.20 | 0.364 | 0.379 |
-| `aprigio21` | `relaxed_quiet` | `standardized_template` | `narrow` | 40 | 4.05 | 1.85 | 0.457 | 124.0 | 5.25 | 0.248 | 0.244 |
-| `lions16` | `still_as_possible` | `standardized_template` | `medium_std` | 12 | 2.79 | 1.32 | 0.479 | 56.9 | 4.98 | 0.321 | 0.351 |
-| `hagio19` | `relaxed_quiet` | `standardized_template` | `medium_std` | 14 | 4.13 | 1.58 | 0.385 | 105.2 | 7.96 | 0.306 | 0.520 |
-| `leeuwis26` | `task_constrained` | `standardized_template` | `medium_std` | 20 | 3.51 | 1.71 | 0.487 | 109.7 | 7.55 | 0.319 | 0.394 |
-| `engel25` | `relaxed_quiet` | `shoulder_width_approx` | `shoulder` | 15 | 3.79 | 1.80 | 0.480 | 93.9 | 9.61 | 0.317 | 0.419 |
-| `streepey21` | `relaxed_quiet` | `shoulder_width_approx` | `shoulder` | 28 | 4.27 | 2.18 | 0.512 | 164.8 | 11.47 | 0.369 | 0.453 |
-| `wang20` | `task_constrained` | `shoulder_width_approx` | `shoulder` | 5 | 3.37 | 1.19 | 0.355 | 70.9 | 17.72 | 0.317 | 1.557 |
-| `mangalam25` | `no_postural_instruction` | `self_selected` | `self_selected` | 48 | **6.43** | **3.81** | 0.595 | **457.0** | 12.06 | 0.295 | 0.356 |
-
-### 2.2 Dataset-level REML + HKSJ Meta-Regression
-
-| Cohort | Contrast | Feature | $k$ (pos vs. neg) | Geometric Mean Ratio [95% CI] | $p_{\text{HKSJ}}$ | Residual $I^2$ |
-|---|---|---|---:|---:|---:|---:|
-| `healthy_community_30s` | **Stance width:** `narrow` (≤10 cm / together) vs. `wider` (medium / shoulder) | `cop_rms_ml` | 10 (4 vs. 6) | **1.612 [1.111, 2.339]** | **0.0182** | 92.6% |
-| `healthy_community_30s` | **Stance width:** `narrow` vs. `wider` | `cop_ml_ap_ratio` | 10 (4 vs. 6) | **1.531 [1.015, 2.308]** | **0.0437** | 95.6% |
-| `healthy_community_30s` | **Stance width:** `narrow` vs. `wider` | `cop_ellipse_area_95` | 10 (4 vs. 6) | **1.825 [1.159, 2.873]** | **0.0157** | 80.5% |
-| `healthy_community_30s` | **Stance width:** `narrow` vs. `wider` | `cop_rms_ap` | 10 (4 vs. 6) | 1.032 [0.865, 1.232] | 0.6912 | 67.0% |
-| `healthy_community_30s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` | `cop_rms_ap` | 8 (4 vs. 4) | 0.888 [0.731, 1.078] | 0.1843 | 69.1% |
-| `healthy_community_30s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` | `cop_f_mean_ap` | 8 (4 vs. 4) | 1.187 [0.943, 1.495] | 0.1189 | 87.8% |
-| `all_adults_20s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` | `cop_rms_ap` | 11 (5 vs. 6) | 0.739 [0.579, 0.944] | 0.0208* | 89.7% |
-| `all_adults_20s` | **Foot control:** `standardized/together` vs. `approx/free` | `cop_rms_ap` | 13 (8 vs. 5) | 0.716 [0.577, 0.888] | 0.0057* | 80.2% |
-
-*\*Confounded in `all_adults_20s` by cohort age/pathology (`audiffren16` and `bargiotas21` are ~79–80 y clinical/elderly cohorts in the `relaxed_quiet` / `self_selected` group).*
-
-### 2.3 Logistic Regression & CART Decision Trees: LODO CV vs. Naive 5-Fold Subject CV
-
-Models used standardized log-features (`cop_rms_ap`, `cop_rms_ml`, `cop_ml_ap_ratio`, `cop_ellipse_area_95`, `cop_mean_vel_2d`, `cop_f_mean_ap`, `cop_f_mean_ml`) with equal dataset + class balancing.
-
-| Cohort | Task | Model | LODO Subject AUC (bAcc) | LODO Dataset AUC (bAcc) | Naive 5-Fold Subject AUC (bAcc) | Key Predictors |
-|---|---|---|---:|---:|---:|---|
-| `healthy_community_30s` | **Stance width:** `narrow` vs. `wider` ($k=10$, $n=390$) | Logistic L2 | **0.630** (0.577) | **0.792** (0.708) | 0.749 (0.694) | `+Area95`, `-f_mean_ML`, `+f_mean_AP`, `+ML/AP` |
-| `healthy_community_30s` | **Stance width:** `narrow` vs. `wider` | CART (depth 2) | 0.512 (0.591) | **0.708** (0.625) | 0.671 (0.628) | 100% ML features (`RMS_ML` 56%, `f_mean_ML` 31%, `ML/AP` 14%) |
-| `healthy_community_30s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` ($k=8$, $n=365$) | Logistic L2 | 0.519 (0.519) | 0.562 (0.625) | **0.765** (0.674) | Naive CV inflated by lab/stance confounding |
-| `healthy_community_30s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` | CART (depth 2) | 0.485 (0.451) | 0.562 (0.500) | **0.734** (0.689) | Split on `ML/AP` (95% importance = stance proxy) |
-| `all_adults_20s` | **Instruction:** `still_as_possible` vs. `relaxed_quiet` ($k=11$, $n=635$) | CART (depth 2) | 0.659 (0.686) | 0.833 (0.800) | 0.716 (0.680) | `RMS_AP ≤ 4.75 mm` (74%), `ML/AP` (26%) — age-confounded |
-| `all_adults_20s` | **Foot control:** `std/together` vs. `approx/free` ($k=13$, $n=585$) | Logistic L2 | 0.637 (0.616) | 0.850 (0.675) | 0.753 (0.706) | `-Vel2D`, `+f_mean_AP`, `-RMS_AP` |
+| Dataset | Stage | Scope | Instruction Class (Evidence) | Verbal Instruction / Posture Summary | Arms | Visual Target | Foot Placement / Stance Width | Heel Dist. / Angle | Footwear |
+|---|---|---|---|---|---|---|---|---|---|
+| `priplata03` | Integrated | All trials | `quiet_unspecified` (`inferred_absent`) | Stand quietly with eyes closed on vibrating gel insoles (subsensory noise vs. control) | At sides | Eyes closed | `standardized_template` / `narrow` | 8 cm (heels) / 40° (between feet) | On insoles |
+| `audiffren16` | Harmonized | All trials | `quiet_unspecified` (`inferred_absent`) | Stand upright for 25 s EO, then 25 s EC (no explicit stillness/relaxed cue reported) | At sides | Not reported (EO/EC) | `self_selected` / `self_selected` (comfortable, ≤ shoulder width) | — | No shoes |
+| `funato16` | Harmonized | All trials | `quiet_unspecified` (`inferred_absent`) | Hold posture for 360 s EC wearing ear protection (fixed & rotational floors) | Crossed on chest | Eyes closed | `shoulder_width_approx` / `shoulder_width` | — | Unreported |
+| `laboissiere16` | Harmonized | All trials | `still_as_possible` (`paraphrased`) | Stand as still as possible, 30 s EO/EC after 10 s stabilization *(COP AP/ML axes unverified)* | At sides | Vertical line at 1.5 m (EO) | `feet_together` / `narrow` (qualitative close together) | — | Barefoot |
+| `lions16` | Harmonized | Baseline | `still_as_possible` (`paraphrased`) | Stand as still as possible while free-viewing or searching images (stable/mobile platform) | At sides | PC screen at 60 cm (21° image) | `standardized_template` / `medium_standardized` | 11 cm (heels) / 30° (between feet) | Unreported |
+| `santos16` | Harmonized | All trials | `still_as_possible` (`paraphrased`) | Stand barefoot and as still as possible, 60 s (EO/EC × rigid/foam); no talking | At sides | 5 cm black circle at 3 m, eye level | `standardized_template` / `narrow` | 10 cm (heels) / 20° (between feet) | Barefoot |
+| `santos17` | Harmonized | All trials | `still_as_possible` (`paraphrased`) | Same BMClab protocol as `santos16` (dual force plates / foam, 60 s EO/EC) | At sides | 5 cm black circle at 4.35 m, eye level | `standardized_template` / `narrow` | 10 cm (heels) / 20° (between feet) | Barefoot |
+| `kerkman18` | Integrated | Baseline | `still_as_possible` (`paraphrased`) | Stand still keeping COP within BOS, knees flexed 10° (no-pointing & laser-pointing) | Task-dependent | 25 cm² square at 2.25 m, acromion height | `standardized_template` / `medium_standardized` (hip width) | — | Barefoot |
+| `hagio19` | Harmonized | Baseline | `explicit_relaxed` (`paraphrased`) | `QSt`: explicitly asked to relax and maintain upright stance (30 s EO; `MASt` adds counting) | At sides | Target at 1.5 m, eye level | `standardized_template` / `medium_standardized` | 15 cm (heels) / 0° (parallel) | Barefoot |
+| `wang20` | Harmonized | All trials | `quiet_unspecified` (`inferred_absent`) | Integrated `Q1`/`Q2` (5 min): stand looking at eye-height target *(no-step cue was for excluded `P1`/`P2`)* | Crossed on chest | Horizontal target at eye height | `shoulder_width_approx` / `shoulder_width` (Subj03–08) | — | Barefoot |
+| `aprigio21` | Harmonized | Baseline | `quiet_unspecified` (`inferred_absent`) | Stare at 5 cm circle during 120 s pre/post-fatigue quiet standing (no stillness/relaxed cue stated) | Unreported | 5 cm circle at 3 m, eye level | `standardized_template` / `narrow` (5 cm medial malleoli) | — / 15° (between feet) | Barefoot |
+| `bargiotas21` | Harmonized | All trials | `quiet_unspecified` (`inferred_absent`) | Maintain upright position for 25 s EO, then 25 s EC (no stillness/relaxed cue reported) | At sides | Not reported (EO/EC) | `unreported` / `unreported` (same WBB group as `audiffren16`) | — | No shoes |
+| `boari21` | Harmonized | All trials | `still_as_possible` (`paraphrased`) | Follows `santos16` protocol (30 s, PD ON/OFF medication, EO/EC × rigid/foam) | At sides | 5 cm black circle at 3 m, eye level | `standardized_template` / `narrow` | 10 cm (heels) / 20° (between feet) | Barefoot |
+| `streepey21` | Harmonized | Baseline | `quiet_unspecified` (`inferred_absent`) | Stand barefoot in Oculus Rift VR with head forward, hands by sides (60 s; static/moving VR, audio) | At sides | VR street scene ahead (or EC) | `shoulder_width_approx` / `shoulder_width` (neutral) | — | Barefoot |
+| `maudsleybarton23` | Integrated | Baseline | `quiet_unspecified` (`quoted`) | Quiet EO/EC: *"Stand feet close together, eyes open/closed, and arms by your side"* *(+83 semi-tandem, 77 tandem)* | At sides | Not reported (EO/EC) | `feet_together` / `narrow` (baseline quiet trials) | — | Unreported |
+| `engel25` | Harmonized | All trials | `explicit_relaxed` (`paraphrased`) | Explicitly instructed to stand quietly and relaxed, arms loose at sides, 30 s EO in static VR tunnel | At sides | Target at far end of VR tunnel | `shoulder_width_approx` / `shoulder_width` (about parallel) | — | No shoes |
+| `mangalam25` | Harmonized | Baseline | `no_postural_instruction` (`paraphrased`) | Rigid no-TMT baseline: explicitly NO postural instructions *(wobble board adds edge cue; TMT holds laser)* | Task-dependent | Projector screen (TMT displayed) | `self_selected` / `self_selected` (unconstrained) | — | Barefoot |
+| `oreilly25` | Integrated | All trials | `task_constrained` (`paraphrased`) | Maintain frontal-plane balance board parallel to floor as best as possible (30 s) | Unreported | Dot on wall at eye level (< 5 m) | `unreported` / `unreported` (stability platform) | — | Unreported |
+| `cherian26` | Harmonized | All trials | `unreported` (`unreported`) | mCTSIB standing (EO/EC × firm/foam); exact instructions not documented in README | Unreported | Not reported (EO/EC) | `unreported` / `unreported` | — | Unreported |
+| `copeland26` | Integrated | All trials | `task_constrained` (`paraphrased`) | One-Legged Stand Test in yoga tree pose (`Mountain-to-Tree` & `Tree-Long`); reattempt on touchdown | Overhead | Not reported (start/end cues) | `single_leg` / `single_leg` | — | Unreported |
+| `fukuchi26` | Integrated | All trials | `unreported` (`unreported`) | 10 s quiet standing on Zebris pressure platform; exact instructions not documented in README | Unreported | Not reported | `unreported` / `unreported` | — | Barefoot |
+| `jensenius26` | Integrated | All trials | `explicit_relaxed` (`quoted`) | Verbatim: *"stand ... in a relaxed, comfortable position ... remain in this neutral position"* (no still cue) | At sides | White cross at 3.4 m | `self_selected` / `self_selected` (relaxed, comfortable) | — | Unreported |
+| `lau26` | Harmonized | All trials | `quiet_unspecified` (`inferred_absent`) | Stood quietly 120 s EO/EC randomized (no explicit stillness/relaxed cue reported) | Crossed on chest | Not reported (EO/EC) | `standardized_template` / `medium_standardized` (11% height) | — *(14° toe-out/foot)* | Unreported |
+| `leeuwis26` | Harmonized | Baseline | `task_constrained` (`paraphrased`) | Baseline (3 min): stand quietly with weight centered; auditory warning if COP drifts > ±1/8 stance width | Unreported | Not reported | `standardized_template` / `medium_standardized` (hip width) | — | Unreported |
+| `oslo_standstill26` | Integrated | Edition-dep. | `still_as_possible` (`paraphrased`) | Public prize competition: stand as still as possible for 6–8 min (silence & music) | Free | Faced same direction | `edition_dependent` / `edition_dependent` (free 5 yrs; std 2 yrs) | — | Unreported |
+| `wang26` | Integrated | Baseline | `unreported` (`unreported`) | Static balance EO/EC within 5-task sequence starting seated; exact instructions not reported | Unreported | Not reported (EO/EC) | `self_selected` / `self_selected` (flat, naturally on mat) | — | Unreported |
 
 ---
 
-## 3. Key Scientific Takeaways
+## 2. Exploratory Statistical & Machine-Learning Investigation
 
-1. **Stance width produces a clear, biomechanically specific shift in mediolateral sway:** In healthy/community adults matched to exact `30 s` EO rigid trials ($k=10$, $n=390$), narrow stances (`feet_together` or `≤ 10 cm` heel spacing) exhibit **+61% higher `cop_rms_ml`** ($p_{\text{HKSJ}}=0.018$), **+53% higher `ML/AP` ratio** ($p_{\text{HKSJ}}=0.044$), and **+83% larger `cop_ellipse_area_95`** ($p_{\text{HKSJ}}=0.016$), while **`cop_rms_ap` is completely unchanged** (`GMR = 1.032`, $p_{\text{HKSJ}}=0.691$). A class-balanced L2 logistic regression ranks unseen laboratories by stance width with **LODO dataset AUC = `0.792`**, and a depth-2 CART tree splits exclusively on ML sway metrics (`cop_rms_ml`, `cop_f_mean_ml`, `cop_ml_ap_ratio`; **LODO dataset AUC = `0.708`**).
-2. **Omitting postural instructions dramatically amplifies sway (`mangalam25`), whereas `still_as_possible` vs. `relaxed_quiet` is subtler and easily confounded:** Healthy young adults in `mangalam25` (explicitly given *no* postural instructions and free foot placement) show a `30 s` geometric-mean ellipse area of **`457 mm²`** (`RMS_AP = 6.43 mm`), roughly **3–4× larger** than instructed healthy cohorts (`57–184 mm²`). Between `still_as_possible` and `relaxed_quiet` in healthy/community adults ($k=8$), directionality matches stiffening (`RMS_AP` `GMR = 0.888`, `f_mean_AP` `GMR = 1.187`), but does not reach dataset-level significance ($p > 0.11$) and fails to generalize across unseen labs under LODO CV (`AUC = 0.49–0.56`).
-3. **Why LODO CV is mandatory for protocol-effect classification:** For `still_as_possible` vs. `relaxed_quiet` in healthy adults, naive 5-fold subject CV achieved `AUC = 0.765` (logistic) and `0.734` (CART)—nearly **+0.25 AUC higher** than honest LODO CV (`0.519` and `0.485`)—because subject-level folds leaked laboratory and stance-width identity (`ML/AP` ratio took 94.6% of tree importance).
-4. **Large residual heterogeneity persists ($I^2_{\text{res}} = 67\%\text{–}98\%$):** Even after controlling for vision, surface, window length, clinical status, and stance width, large inter-study variance remains—underscoring the need for random-effects pooling (`assess_cohort_confidence`) and LODO validation (`leave_one_dataset_out`) in multi-dataset posturography.
+To test whether verbal instruction and foot placement are associated with systematic shifts in harmonized COP sway, [benchmarks/analyze_protocol_effects.py](../benchmarks/analyze_protocol_effects.py) constructs two strictly equal-duration, eyes-open, rigid-surface quiet-standing cohorts via `ihds_balance.compute_windowed_features(..., mode="first", preset="core")` (confirmed `audiffren16 ↔ bargiotas21` duplicates are removed via `pool_include=True`; dual-task, fatigue, visual search, moving VR, music, laser TMT, and post-perturbation trials are excluded):
+
+1. **Primary cohort (`healthy_community_30s`):** exact **`30 s`** opening windows across healthy/community cohorts (**11 datasets**, **438 unique subjects**; individual ages reported for 329/438 subjects — `aprigio21`, `engel25`, and `hagio19` omit per-subject age, and `lions16` spans ages 17.3–34.1 yr).
+2. **Broad cohort (`all_adults_20s`):** exact **`20 s`** opening windows across all eligible cohorts including Parkinson's disease and older fallers (**14 datasets**, **708 unique subjects**, adding `audiffren16`, `bargiotas21`, `boari21`, and `engel25` PD subjects; individual ages reported for 384/708 subjects).
+
+### 2.1 Dataset-Level Geometric Means (`healthy_community_30s`, exact `30 s` EO rigid)
+
+| Dataset | Lab Family | Axes Verified | Instruction (`Evidence`) | Stance Width | $n$ | `cop_rms_ap` (mm) | `cop_rms_ml` (mm) | `ML/AP` Ratio | `area_95` (mm²) | `vel_2d` (mm/s) | `f_mean_ap` (Hz) |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `laboissiere16` | `laboissiere16` | **No** | `still_as_possible` | `narrow` (`feet_together`) | 67 | 3.32 | **3.86** | **1.162** | 230.0 | 12.51 | 0.364 |
+| `santos17` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 49 | 3.83 | 2.58 | 0.675 | 183.9 | 10.20 | 0.409 |
+| `santos16` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 147 | 3.91 | 2.41 | 0.617 | 165.8 | 9.68 | 0.388 |
+| `aprigio21` | `aprigio21` | Yes | `quiet_unspecified` | `narrow` (5 cm mall. / 15°) | 40 | 4.05 | 1.85 | 0.457 | 124.0 | 5.25 | 0.248 |
+| `lions16` | `lions16` | Yes | `still_as_possible` | `medium_standardized` (11 cm) | 5 | 2.54 | 1.25 | 0.491 | 56.9 | 6.50 | 0.351 |
+| `leeuwis26` | `leeuwis26` | Yes | `task_constrained` | `medium_standardized` (hip) | 20 | 3.51 | 1.71 | 0.487 | 109.7 | 7.55 | 0.340 |
+| `hagio19` | `hagio19` | Yes | `explicit_relaxed` | `medium_standardized` (15 cm) | 14 | 4.13 | 1.58 | 0.385 | 105.2 | 7.96 | 0.306 |
+| `streepey21` | `streepey21` | Yes | `quiet_unspecified` | `shoulder_width` | 28 | 4.27 | 2.18 | 0.512 | 164.8 | 11.47 | 0.335 |
+| `engel25` | `engel25` | Yes | `explicit_relaxed` | `shoulder_width` | 15 | 3.79 | 1.80 | 0.480 | 93.9 | 9.61 | 0.317 |
+| `wang20` | `wang20` | Yes | `quiet_unspecified` | `shoulder_width` | 5 | 3.37 | 1.19 | 0.355 | 70.9 | 17.72 | 0.506 |
+| `mangalam25` | `mangalam25` | Yes | `no_postural_instruction` | `self_selected` | 48 | **6.43** | **3.81** | 0.595 | **457.0** | 12.06 | 0.233 |
+
+### 2.2 Dataset-Level REML + Modified HKSJ Meta-Regression (with BH-FDR & Sensitivities)
+
+Each model fits a single binary dataset-level moderator on log-transformed dataset geometric means (`log_vi = s² / n`), with exact scale-invariant REML $\tau^2 \ge 0$ (explicit $\tau^2 = 0$ boundary check), modified HKSJ $t$-tests ($\text{df} = k - 2$), Higgins-style residual $I^2 = \tau^2 / (\tau^2 + s^2)$, and Benjamini–Hochberg FDR $q$-values across the 7 tested outcomes per contrast.
+
+| Cohort & Contrast | $k$ ($+$ vs $-$) | $n$ | Feature | GMR (95% CI) | $p_{\text{HKSJ}}$ | $q_{\text{BH}}$ | $I^2_{\text{res}}$ |
+|---|---:|---:|---|---:|---:|---:|---:|
+| **30 s Primary:** Stance `narrow` vs. `wider` | 10 (4 vs 6) | 390 | `cop_rms_ml` | **1.612** [1.111, 2.339] | **0.0182** | 0.0638 | 92.4% |
+| | | | `cop_ellipse_area_95` | **1.825** [1.159, 2.873] | **0.0157** | 0.0638 | 85.7% |
+| | | | `cop_ml_ap_ratio` | **1.531** [1.015, 2.308] | **0.0437** | 0.1021 | 94.2% |
+| | | | `cop_rms_ap` | 1.032 [0.865, 1.232] | 0.6912 | 0.8467 | 69.4% |
+| **30 s S1 (Verified axes; excl. `laboissiere16`)** | 9 (3 vs 6) | 323 | `cop_rms_ml` | **1.409** [1.039, 1.911] | **0.0324** | 0.1421 | 81.2% |
+| | | | `cop_ellipse_area_95` | **1.658** [1.020, 2.695] | **0.0435** | 0.1421 | 80.9% |
+| | | | `cop_ml_ap_ratio` | 1.282 [0.985, 1.668] | 0.0609 | 0.1421 | 77.9% |
+| **30 s S2 (Uncued rigid; excl. `leeuwis26`)** | 9 (4 vs 5) | 370 | `cop_rms_ml` | **1.635** [1.068, 2.503] | **0.0292** | 0.1023 | 93.7% |
+| | | | `cop_ellipse_area_95` | **1.892** [1.125, 3.182] | **0.0230** | 0.1023 | 87.9% |
+| | | | `cop_ml_ap_ratio` | 1.557 [0.978, 2.477] | 0.0589 | 0.1375 | 95.2% |
+| **30 s S3 (Threshold: `lions16` 11 cm → narrow)** | 10 (5 vs 5) | 390 | `cop_rms_ml` | 1.383 [0.869, 2.200] | 0.1465 | 0.3419 | 95.2% |
+| | | | `cop_ml_ap_ratio` | 1.461 [0.949, 2.247] | 0.0771 | 0.3130 | 94.9% |
+| **20 s Broad:** Stance `narrow` vs. `wider` | 11 (5 vs 6) | 463 | `cop_rms_ml` | 1.313 [0.813, 2.121] | 0.2306 | 0.4445 | 95.9% |
+| | | | `cop_ml_ap_ratio` | 1.271 [0.815, 1.982] | 0.2540 | 0.4445 | 95.2% |
+| **30 s Instruction:** `still` vs. `explicit_relaxed + quiet_unspec.` | 9 (4 vs 5) | 370 | `cop_rms_ap` | 0.906 [0.756, 1.086] | 0.2389 | 0.4181 | 67.4% |
+| | | | `cop_ml_ap_ratio` | **1.619** [1.060, 2.473] | **0.0311** | 0.2180 | 94.0% |
+| | | | `cop_f_mean_ap` | 1.183 [0.961, 1.455] | 0.0972 | 0.3389 | 86.2% |
+| **30 s S4 (Explicit cues only):** `still` vs. `explicit_relaxed` | 6 (4 vs 2) | 297 | `cop_rms_ap` | 0.904 [0.642, 1.273] | 0.4590 | 0.5393 | 83.2% |
+| | | | `cop_f_mean_ap` | 1.183 [0.986, 1.419] | 0.0622 | 0.2178 | 52.5% |
+| **20 s Broad:** `still` vs. `explicit_relaxed + quiet_unspec.` | 12 (5 vs 7) | 640 | `cop_rms_ap` | **0.753** [0.597, 0.949] | **0.0212** | 0.1483 | 90.7% |
+| **20 s Broad:** Foot control `std/together` vs. `approx/free` | 13 (8 vs 5) | 585 | `cop_rms_ap` | **0.716** [0.577, 0.888] | **0.0057** | **0.0400** | 86.5% |
+| | | | `cop_mean_vel_2d` | **0.629** [0.441, 0.897] | **0.0151** | 0.0527 | 97.2% |
+
+*(Note: `bargiotas21` is coded `foot_placement_class = unreported` and is excluded from all stance-width and foot-control contrasts; its $n = 123$ subjects enter only the 20 s instruction contrast.)*
+
+### 2.3 Logistic Regression & CART Decision Trees (LODO vs. LOLO vs. Repeated 5-Fold CV)
+
+To separate genuine cross-dataset / cross-laboratory generalization from dataset/lab-identity leakage, all classifiers are trained on log-transformed COP features with dataset- and class-balanced weights and evaluated under:
+1. **LODO CV** (holding out one dataset ID at a time, with exact two-sided Mann–Whitney U $p$-values on held-out dataset mean probabilities),
+2. **LOLO CV** (holding out known same-laboratory families together: `santos16` + `santos17` + `boari21` as `bmclab_ufabc`, and `audiffren16` + `bargiotas21` as `paris_cognac_g`), and
+3. **Repeated (5×) naive 5-fold subject CV** (where subjects from the same dataset appear in both train and test folds).
+
+| Cohort & Task | $k_{\text{ds}}$ / $k_{\text{labs}}$ | $n$ | Model | LODO Ds AUC ($p_{\text{exact}}$) | LOLO Lab AUC ($p_{\text{exact}}$) | LODO Subj AUC | Naive 5-Fold (5×) Subj AUC |
+|---|---:|---:|---|---:|---:|---:|---:|
+| **30 s** Stance (`narrow` vs `wider`) | 10 / 9 | 390 | Logistic L2 | 0.792 (0.1714) | 0.667 (0.5476) | 0.633 | 0.759 |
+| | | | CART depth 2 | 0.708 (0.3524) | 0.500 (1.0000) | 0.512 | 0.681 |
+| **30 s S1** Stance (verified axes; no `laboissiere16`) | 9 / 8 | 323 | Logistic L2 | 0.722 (0.3810) | 0.333 (0.6429) | 0.581 | 0.734 |
+| | | | CART depth 2 | 0.389 (0.7143) | 0.167 (0.2857) | 0.459 | 0.612 |
+| **20 s** Stance (`narrow` vs `wider`) | 11 / 9 | 463 | Logistic L2 | 0.433 (0.7922) | 0.278 (0.3810) | 0.476 | 0.680 |
+| **30 s** Instruction (`still` vs `non-still`) | 9 / 8 | 370 | Logistic L2 | 0.650 (0.5556) | 0.600 (0.7857) | 0.560 | 0.766 |
+| | | | CART depth 2 | 0.650 (0.5556) | 0.267 (0.3929) | 0.454 | 0.722 |
+| **20 s** Foot control (`std/together` vs `approx/free`) | 13 / 11 | 585 | Logistic L2 | **0.850** (0.0451) | **0.900** (0.0303) | 0.642 | 0.752 |
+
+---
+
+## 3. Main Scientific Takeaways & Limitations
+
+1. **Stance-width associations in healthy/community 30 s trials are exploratory and sensitive to axis verification, cutpoints, and population mix.** Narrow-stance cohorts (`feet_together` / ≤ 10 cm heels / 5 cm malleoli) show nominally larger `cop_rms_ml` (`GMR = 1.612`, $p_{\text{HKSJ}} = 0.0182$, $q_{\text{BH}} = 0.0638$), `cop_ellipse_area_95` (`GMR = 1.825`, $p_{\text{HKSJ}} = 0.0157$, $q_{\text{BH}} = 0.0638$), and `cop_ml_ap_ratio` (`GMR = 1.531`, $p_{\text{HKSJ}} = 0.0437$, $q_{\text{BH}} = 0.1021$), while the AP interval (`GMR = 1.032 [0.865, 1.232]`, $p = 0.6912$) is wide and does not establish statistical equivalence. Crucially:
+   - None of the 7 outcomes survive Benjamini–Hochberg FDR $q < 0.05$.
+   - Excluding `laboissiere16` (whose COP AP/ML axis assignment is unverified in `harmonization_map.json`) leaves `cop_rms_ml` nominally associated (`GMR = 1.409`, $p = 0.0324$) and attenuates `cop_ml_ap_ratio` to `GMR = 1.282` ($p = 0.0609$).
+   - Moving `lions16` (11 cm heels) across the 10 cm boundary attenuates `cop_rms_ml` to `GMR = 1.383` ($p = 0.1465$).
+   - In the broader 20 s cohort (`k = 11`), the stance-width association does not replicate (`cop_rms_ml GMR = 1.313`, $p = 0.2306$; LODO AUC = `0.433`), in part because `boari21` (Parkinson's disease on the 10 cm BMClab template) exhibits low ML RMS (`1.13 mm`).
+2. **Same-laboratory clustering and small $k$ limit cross-lab classifier generalization.** On `healthy_community_30s` stance width, Logistic L2 achieves LODO dataset AUC = `0.792` ($p_{\text{exact}} = 0.1714$), which drops to **LOLO lab AUC = `0.667`** ($p_{\text{exact}} = 0.5476$) when `santos16` and `santos17` are held out together as one laboratory family, and to **`0.333`** when `laboissiere16` is also excluded. By contrast, repeated naive 5-fold subject CV remains inflated (`0.734–0.766` across tasks), confirming substantial dataset/laboratory-identity leakage under subject-level splitting.
+3. **Verbal instruction (`still_as_possible` vs. `explicit_relaxed` / `quiet_unspecified`) is largely confounded with stance and lab across studies.** The nominal `cop_ml_ap_ratio` difference (`GMR = 1.619`, $p = 0.0311$, $q_{\text{BH}} = 0.218$) reflects that 3 of 4 `still_as_possible` datasets also use narrow stance, and restricting to explicitly stated relaxed cues (`hagio19`, `engel25`, $k = 6$) leaves wide intervals (`cop_f_mean_ap GMR = 1.183 [0.986, 1.419]`, $p = 0.0622$). Descriptively, `mangalam25` — the sole study that explicitly withheld postural instructions (and also used unconstrained self-selected stance over 5-min trials) — shows `cop_ellipse_area_95 = 457.0 mm²`, which is **2.0–8.0×** the individual geometric means of instructed healthy/community studies (`56.9–230.0 mm²`), a striking single-study observation that cannot be disentangled from self-selected foot placement or lab protocol without within-study manipulation.
+4. **Substantial residual heterogeneity remains across laboratories ($I^2_{\text{res}} = 52\%\text{–}99\%$).** Even after matching trial duration (`30 s` opening window), vision (`open`), surface (`rigid`), and task baseline, laboratory/device/age differences dominate individual-level variance. Multi-dataset pooling should therefore always report random-effects intervals and sensitivity analyses (see `ihds_balance.assess_cohort_confidence()`).
+
+Reproduce all numbers with:
+
+```sh
+uv run python benchmarks/analyze_protocol_effects.py
+```
+
+Machine-readable summary (including provenance digests and all S1–S5 sensitivity tables): [benchmarks/results/protocol_effects_summary.json](../benchmarks/results/protocol_effects_summary.json). Interactive walkthrough with plots: [examples/06_protocol_instruction_and_foot_placement.py](../examples/06_protocol_instruction_and_foot_placement.py).
