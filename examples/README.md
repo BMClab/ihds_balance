@@ -2,11 +2,11 @@
 
 Interactive [marimo](https://marimo.io) notebooks demonstrating data access, cohort filtering, duration windowing, literature feature presets, multi-dataset IPD pooling, and an interactive standing-balance explorer.
 
-Each published page includes the executed cell outputs alongside the source code and three interactive options in the top navigation bar:
+Each published page includes the executed cell outputs alongside the source code (except app-style `05_interactive_balance_explorer.py`, which hides code by default) and interactive options in marimo's top banner:
 
 - **Edit in browser** opens an editable WebAssembly (Pyodide) notebook directly on GitHub Pages.
-- **Open in marimo** launches the notebook in the hosted [marimo.app](https://marimo.app) WebAssembly editor.
-- **Open in molab** opens the notebook in [molab](https://molab.marimo.io), where you can run it with cloud compute against the full Zenodo release.
+- **marimo.app** launches the notebook in the hosted [marimo.app](https://marimo.app) WebAssembly editor.
+- **Run or Edit** (or **molab** on app pages) opens local `uv` / `pip` / `conda` launch commands, download/copy actions, and [molab](https://molab.marimo.io) cloud execution against the full Zenodo release.
 
 To run locally from the repository root (`notebooks 03–06` require `uv sync --extra plot`):
 

@@ -3,12 +3,18 @@
 For every marimo notebook in ``examples/``, this script generates:
 
 1. A pre-executed static HTML page (``_site/notebooks/<name>.html``) containing
-   both the rendered output of every cell and the source code, decorated with a
-   top navigation bar offering **Edit in browser**, **Open in molab**, and
-   **Open in marimo.app**.
+   both the rendered output of every cell and (for tutorial notebooks) the
+   source code. Rather than stacking a second navigation bar above marimo's
+   built-in static banner, the page enhances marimo's native
+   ``[data-testid="static-notebook-banner"]`` with **Edit in browser**,
+   **marimo.app**, and a compact **GitHub** link alongside marimo's native
+   **Run or Edit** dialog (which provides local ``uv``/``pip``/``conda``
+   commands, **Open in molab**, **Copy code**, and **Download**). For
+   ``--no-include-code`` app pages (where marimo omits its static banner),
+   a matching marimo-styled sky banner provides the same actions.
 2. An editable WebAssembly (Pyodide) HTML page (``_site/edit/<name>.html``)
-   decorated with a top navigation bar linking back to **Saved output**,
-   **All examples**, and **Source on GitHub**.
+   decorated with a matching slim marimo-styled top bar linking back to
+   **Saved output**, **marimo.app**, and **GitHub**.
 3. Rendered HTML guide pages for ``README.md`` (``_site/index.html``) and
    ``examples/README.md`` (``_site/examples/index.html``) with rewritten links.
 """
@@ -16,6 +22,7 @@ For every marimo notebook in ``examples/``, this script generates:
 from __future__ import annotations
 
 import ast
+import json
 import os
 import re
 import shutil
@@ -38,8 +45,6 @@ CATALOG = Path("examples/README.md")
 CATALOG_URL = "https://bmclab.github.io/ihds_balance/examples/"
 SOURCE_URL = f"https://github.com/{REPO_SLUG}"
 SOURCE_LINK = f'<a href="{SOURCE_URL}">Source on GitHub</a>'
-MOLAB_BADGE = "https://marimo.io/molab-shield.svg"
-MARIMO_BADGE = "https://marimo.io/shield.svg"
 GUIDES = (
     Path("README.md"),
     CATALOG,
@@ -57,60 +62,60 @@ table { display: block; overflow-x: auto; border-collapse: collapse; }
 td, th { text-align: left; padding: .4rem .7rem; border-bottom: 1px solid GrayText; }
 pre { overflow-x: auto; padding: 1rem; border: 1px solid GrayText; border-radius: .3rem; }
 """
-NAV_STYLE = (
-    '<style id="ihds-nav-style">'
-    ".ihds-nav{--ihds-nav-h:28px;position:relative;z-index:1;flex:none;display:flex;flex-wrap:wrap;"
+BANNER_STYLE = (
+    '<style id="ihds-banner-style">'
+    '[data-testid="static-notebook-banner"]{flex-wrap:wrap;row-gap:.5rem}'
+    ".ihds-banner-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem}"
+    ".ihds-banner-inline-btn{display:inline-flex;align-items:center;gap:.3rem;text-decoration:none!important;"
+    "white-space:nowrap;cursor:pointer}"
+    ".ihds-banner-inline-btn svg,.ihds-banner-btn svg{flex:none;width:13px;height:13px}"
+    ".ihds-banner-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem}"
+    ".ihds-banner-link{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:2px}"
+    ".ihds-banner-link:hover{opacity:.8}"
+    ".ihds-banner-sep{opacity:.45;user-select:none}"
+    ".ihds-banner{position:relative;z-index:1;flex:none;display:flex;flex-wrap:wrap;"
     "align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.5rem 1rem;"
+    "background:var(--sky-2,#f1fafd);color:var(--sky-11,#00749e);"
+    "border-bottom:1px solid var(--sky-7,#8dcae3);"
+    "font:400 .875rem/1.25rem var(--marimo-text-font,var(--text-font,system-ui,sans-serif))}"
+    ".ihds-banner-btn{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;"
+    "box-sizing:border-box;height:1.75rem;padding:0 .5rem;border-radius:.375rem;"
+    "border:1px solid var(--border,color-mix(in srgb,currentColor 28%,transparent));"
     "background:var(--background,Canvas);color:var(--foreground,CanvasText);"
-    "border-bottom:1px solid var(--border,color-mix(in srgb,currentColor 18%,transparent));"
-    "font:500 .85rem/1 var(--marimo-text-font,var(--text-font,system-ui,sans-serif))}"
-    ".ihds-nav-group{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}"
-    ".ihds-nav-btn{display:inline-flex;align-items:center;gap:.35rem;box-sizing:border-box;"
-    "min-height:var(--ihds-nav-h);padding:0 .65rem;border-radius:5px;"
-    "border:1px solid var(--input,color-mix(in srgb,currentColor 25%,transparent));"
-    "background:var(--secondary,ButtonFace);color:var(--secondary-foreground,ButtonText);"
-    "text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}"
-    ".ihds-nav-btn:hover{background:var(--accent,color-mix(in srgb,CanvasText 10%,Canvas));"
-    "color:var(--accent-foreground,CanvasText)}"
-    ".ihds-nav-btn svg{flex:none;width:14px;height:14px}"
-    ".ihds-nav-badge{display:inline-flex;align-items:center;border-radius:4px;line-height:0;"
-    "text-decoration:none;transition:opacity .15s ease}"
-    ".ihds-nav-badge:hover{opacity:.88}"
-    ".ihds-nav-badge img{display:block;height:var(--ihds-nav-h);width:auto}"
-    ".ihds-nav a:focus-visible{outline:2px solid var(--ring,Highlight);outline-offset:2px}"
-    "@media print{.ihds-nav{display:none}}"
+    "font-size:.75rem;line-height:1rem;font-weight:500;text-decoration:none;white-space:nowrap;"
+    "box-shadow:0 1px 2px 0 rgb(0 0 0/.05);"
+    "transition:background-color .15s ease,border-color .15s ease,color .15s ease}"
+    ".ihds-banner-btn:hover{background:var(--accent,color-mix(in srgb,CanvasText 8%,Canvas));"
+    "color:var(--accent-foreground,CanvasText);border-color:var(--primary,currentColor)}"
+    ".ihds-banner a:focus-visible,[data-testid=\"static-notebook-banner\"] a:focus-visible{"
+    "outline:2px solid var(--ring,Highlight);outline-offset:2px}"
+    "@media (max-width:640px){"
+    ".ihds-banner,[data-testid=\"static-notebook-banner\"]{padding:.4rem .65rem;gap:.35rem .5rem;font-size:.8rem;line-height:1.15rem}"
+    ".ihds-banner-actions{gap:.35rem}"
+    "}"
+    "@media print{.ihds-banner{display:none}}"
     "</style>"
 )
-STATIC_LAYOUT = (
+FALLBACK_STATIC_LAYOUT = (
     "<style>body{display:flex;flex-direction:column;height:100dvh;margin:0}"
-    "#root{position:relative;flex:1;min-height:0;overflow:auto;transform:translateZ(0)}"
-    '[data-testid="static-notebook-banner"]{display:none!important}</style>'
+    "#root{position:relative;flex:1;min-height:0;overflow:auto;transform:translateZ(0)}</style>"
 )
 EDITOR_LAYOUT = (
     "<style>body{display:flex;flex-direction:column;height:100dvh;margin:0}"
     "#root{position:relative;flex:1;min-height:0}</style>"
 )
 NAV_ICONS = {
-    "examples": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
-        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>'
-        '<rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
-    ),
-    "github": (
-        '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">'
-        '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 '
-        "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 "
-        "1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 "
-        "0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 "
-        "2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 "
-        '1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>'
-    ),
     "edit": (
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
         '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>'
         '<path d="m18.5 2.5 3 3L12 15l-4 1 1-4Z"/></svg>'
+    ),
+    "external": (
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+        '<path d="M15 3h6v6"/><path d="M10 14 21 3"/>'
+        '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>'
     ),
     "saved": (
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -121,27 +126,73 @@ NAV_ICONS = {
 }
 
 
-def nav_button(href: str, label: str, icon: str = "", *, external: bool = False) -> str:
+def banner_button(href: str, label: str, icon: str = "", *, external: bool = False) -> str:
     attrs = f'href="{escape(href, quote=True)}"'
     if external:
         attrs += ' target="_blank" rel="noopener noreferrer"'
-    return f'<a {attrs} class="ihds-nav-btn">{NAV_ICONS.get(icon, "")}<span>{escape(label)}</span></a>'
+    return f'<a {attrs} class="ihds-banner-btn">{NAV_ICONS.get(icon, "")}<span>{escape(label)}</span></a>'
 
 
-def nav_badge(href: str, image_url: str, label: str) -> str:
-    escaped_label = escape(label, quote=True)
-    return (
-        f'<a href="{escape(href, quote=True)}" target="_blank" rel="noopener noreferrer" '
-        f'class="ihds-nav-badge" aria-label="{escaped_label}">'
-        f'<img src="{escape(image_url, quote=True)}" alt="{escaped_label}" height="28"></a>'
+def fallback_banner(status_html: str, actions: tuple[str, ...]) -> str:
+    nav_links = (
+        '<span class="ihds-banner-links">'
+        f'<a href="{escape(SOURCE_URL, quote=True)}" target="_blank" rel="noopener noreferrer" '
+        'class="ihds-banner-link">GitHub</a>'
+        '<span class="ihds-banner-sep" aria-hidden="true">|</span>'
+        f"<span>{status_html}</span>"
+        "</span>"
     )
+    action_group = f'<span class="ihds-banner-actions">{"".join(actions)}</span>'
+    return f'<nav class="ihds-banner" aria-label="Notebook navigation">{nav_links}{action_group}</nav>'
 
 
-def notebook_nav(primary: tuple[str, ...], actions: tuple[str, ...] = ()) -> str:
-    groups = [f'<div class="ihds-nav-group">{"".join(primary)}</div>']
-    if actions:
-        groups.append(f'<div class="ihds-nav-group">{"".join(actions)}</div>')
-    return f'<nav class="ihds-nav" aria-label="Notebook navigation">{"".join(groups)}</nav>'
+def enhance_static_banner_script(edit_href: str, marimo_app_href: str) -> str:
+    """Return an inline script that injects Edit in browser, marimo.app, and GitHub into marimo's native banner."""
+    cfg = json.dumps(
+        {
+            "editHref": edit_href,
+            "marimoAppHref": marimo_app_href,
+            "githubHref": SOURCE_URL,
+            "editIcon": NAV_ICONS["edit"],
+            "externalIcon": NAV_ICONS["external"],
+        }
+    ).replace("</", "<\\/")
+    return (
+        '<script id="ihds-banner-enhance">(function(){'
+        f"var C={cfg};"
+        "function makeLink(href,text,ext){"
+        'var a=document.createElement("a");a.href=href;a.textContent=text;a.className="ihds-banner-link";'
+        'if(ext){a.target="_blank";a.rel="noopener noreferrer";}return a;}'
+        "function makeSep(ch){"
+        'var s=document.createElement("span");s.className="ihds-banner-sep";'
+        's.setAttribute("aria-hidden","true");s.textContent=ch;return s;}'
+        "function makeBtn(cls,href,label,iconSvg,ext,tag){"
+        'var a=document.createElement("a");a.href=href;a.className=cls+" ihds-banner-inline-btn";'
+        'a.setAttribute("data-ihds",tag);'
+        'if(ext){a.target="_blank";a.rel="noopener noreferrer";}'
+        'a.innerHTML=iconSvg+"<span></span>";a.lastChild.textContent=label;return a;}'
+        "function enhance(){"
+        'var banner=document.querySelector(\'[data-testid="static-notebook-banner"]\');'
+        'if(!banner)return false;'
+        'var trigger=banner.querySelector(\'[data-testid="static-notebook-dialog-trigger"]\');'
+        "if(!trigger||!trigger.parentElement)return false;"
+        'var left=banner.firstElementChild;'
+        'if(left&&!banner.querySelector(\'[data-ihds="nav"]\')){'
+        'var wrap=document.createElement("span");wrap.className="ihds-banner-links";wrap.setAttribute("data-ihds","nav");'
+        'wrap.appendChild(makeLink(C.githubHref,"GitHub",true));'
+        'wrap.appendChild(makeSep("|"));'
+        'wrap.appendChild(document.createTextNode(" "));'
+        "left.insertBefore(wrap,left.firstChild);}"
+        'var box=trigger.parentElement;box.classList.add("ihds-banner-actions");'
+        'if(!box.querySelector(\'[data-ihds="edit"]\')){'
+        'box.insertBefore(makeBtn(trigger.className,C.editHref,"Edit in browser",C.editIcon,false,"edit"),trigger);}'
+        'if(!box.querySelector(\'[data-ihds="marimo-app"]\')){'
+        'box.insertBefore(makeBtn(trigger.className,C.marimoAppHref,"marimo.app",C.externalIcon,true,"marimo-app"),trigger);}'
+        "return true;}"
+        'if(!enhance()){var obs=new MutationObserver(function(){enhance();});'
+        'obs.observe(document.documentElement,{childList:true,subtree:true});}'
+        "})();</script>"
+    )
 
 
 def is_notebook(path: Path) -> bool:
@@ -345,14 +396,13 @@ def build(site: Path) -> None:
 
     (site / "notebooks").mkdir(parents=True, exist_ok=True)
     (site / "edit").mkdir(parents=True, exist_ok=True)
-    github_button = nav_button(SOURCE_URL, "Source on GitHub", "github", external=True)
-    examples_button = nav_button("../examples/index.html", "All examples", "examples")
     export_env = {**os.environ, "MPLBACKEND": os.environ.get("MPLBACKEND", "Agg")}
 
     for source in sorted(notebooks):
         page = site / pages[source]
         editor = site / "edit" / page.name
-        code_flag = "--no-include-code" if source in HIDE_CODE_NOTEBOOKS else "--include-code"
+        hide_code = source in HIDE_CODE_NOTEBOOKS
+        code_flag = "--no-include-code" if hide_code else "--include-code"
         print(f"Exporting {source.as_posix()} (static HTML [{code_flag}] + editable WASM)...", flush=True)
         subprocess.run(
             [
@@ -394,21 +444,38 @@ def build(site: Path) -> None:
         )
         shutil.copyfile(ROOT / source, page.with_suffix(".py"))
         blob = f"{REPO_SLUG}/blob/{revision}/{quote(source.as_posix())}"
-        nav = notebook_nav(
-            (github_button, examples_button),
+        edit_href = f"../edit/{quote(editor.name)}"
+        marimo_app_href = f"https://marimo.app/github.com/{blob}"
+        molab_href = f"https://molab.marimo.io/github/{blob}"
+        if hide_code:
+            # Marimo omits its native static banner under --no-include-code, so render a matching sky banner.
+            app_banner = fallback_banner(
+                'Static <a href="https://github.com/marimo-team/marimo" target="_blank" '
+                'rel="noopener noreferrer" class="ihds-banner-link">marimo</a> app',
+                (
+                    banner_button(edit_href, "Edit in browser", "edit"),
+                    banner_button(marimo_app_href, "marimo.app", "external", external=True),
+                    banner_button(molab_href, "molab", "external", external=True),
+                ),
+            )
+            add_navigation(page, app_banner, BANNER_STYLE + FALLBACK_STATIC_LAYOUT)
+        else:
+            # Keep marimo's native [data-testid="static-notebook-banner"] and inject Edit in browser + marimo.app.
+            add_navigation(
+                page,
+                "",
+                BANNER_STYLE + enhance_static_banner_script(edit_href, marimo_app_href),
+            )
+        editor_banner = fallback_banner(
+            'Interactive <a href="https://github.com/marimo-team/marimo" target="_blank" '
+            'rel="noopener noreferrer" class="ihds-banner-link">marimo</a> WASM editor',
             (
-                nav_button(f"../edit/{quote(editor.name)}", "Edit in browser", "edit"),
-                nav_badge(f"https://molab.marimo.io/github/{blob}", MOLAB_BADGE, "Open in molab"),
-                nav_badge(f"https://marimo.app/github.com/{blob}", MARIMO_BADGE, "Open in marimo"),
+                banner_button(f"../notebooks/{quote(page.name)}", "Saved output", "saved"),
+                banner_button(marimo_app_href, "marimo.app", "external", external=True),
             ),
         )
-        editor_nav = notebook_nav(
-            (github_button, examples_button),
-            (nav_button(f"../notebooks/{quote(page.name)}", "Saved output", "saved"),),
-        )
-        add_navigation(page, nav, NAV_STYLE + STATIC_LAYOUT)
-        # Fit the absolutely positioned editor beneath the site's navigation bar.
-        add_navigation(editor, editor_nav, NAV_STYLE + EDITOR_LAYOUT)
+        # Fit the absolutely positioned editor beneath the slim marimo-styled top bar.
+        add_navigation(editor, editor_banner, BANNER_STYLE + EDITOR_LAYOUT)
 
     print(f"Built {len(notebooks)} notebooks and {len(GUIDES)} guide pages in {site}.")
 

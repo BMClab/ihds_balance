@@ -17,12 +17,18 @@ with app.setup:
     from dataclasses import dataclass
 
     import marimo as mo
-    import matplotlib.pyplot as plt
     import numpy as np
     import polars as pl
     from scipy import optimize, stats
 
     import ihds_balance as ihds
+
+
+@app.cell(hide_code=True)
+def _():
+    import matplotlib.pyplot as plt
+
+    return (plt,)
 
 
 @app.cell(hide_code=True)
@@ -211,7 +217,7 @@ def _(protocol_df):
 
 
 @app.cell
-def _(df_hc30):
+def _(df_hc30, plt):
     # Figure 1: Stance-width biomechanical signature (ML vs AP RMS and ML/AP ratio across 11 datasets)
     _order_rank = {"narrow": 0, "medium_standardized": 1, "shoulder_width": 2, "self_selected": 3}
     _palette = {
@@ -307,7 +313,7 @@ def _(df_hc30):
 
 
 @app.cell
-def _(FEATURE_COLS, df_all20, df_hc30):
+def _(FEATURE_COLS, df_all20, df_hc30, plt):
     def reml_meta_regression(y: np.ndarray, vi: np.ndarray, x: np.ndarray) -> dict[str, float]:
         k = len(y)
         X = np.column_stack([np.ones(k), x])
@@ -459,7 +465,7 @@ def _(FEATURE_COLS, df_all20, df_hc30):
 
 
 @app.cell
-def _(FEATURE_COLS, FEATURE_UNITS, df_all20, df_hc30):
+def _(FEATURE_COLS, FEATURE_UNITS, df_all20, df_hc30, plt):
     def roc_auc_score(y_true: np.ndarray, y_score: np.ndarray) -> float:
         y = np.asarray(y_true, dtype=int)
         s = np.asarray(y_score, dtype=float)
