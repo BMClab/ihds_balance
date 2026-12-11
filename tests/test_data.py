@@ -6,6 +6,8 @@ import hashlib
 import io
 import json
 import socket
+import subprocess
+import sys
 import time
 from pathlib import Path
 from unittest import mock
@@ -222,6 +224,18 @@ def test_create_connection_fails_over_past_dead_addresses_quickly() -> None:
         with mock.patch("ihds_balance.data.socket.getaddrinfo", return_value=infos[1:2]):
             with pytest.raises(OSError):
                 ihds_data._create_connection_with_fallback(("zenodo.test", 443), 30.0, connect_timeout=0.5)
+
+
+def test_data_module_imports_without_ssl() -> None:
+    """Pyodide < 314 (browser notebooks) lacks ssl by default; importing must still work, without the HTTPS fallback."""
+    assert ihds_data._FALLBACK_HANDLERS, "HTTPS fallback should be active when ssl is available"
+    code = (
+        "import sys; sys.modules['ssl'] = None\n"
+        "import ihds_balance.data as d\n"
+        "assert d._FALLBACK_HANDLERS == (), d._FALLBACK_HANDLERS\n"
+    )
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, proc.stderr
 
 
 def test_download_reports_progress_on_stderr(

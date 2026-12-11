@@ -211,22 +211,29 @@ def _create_connection_with_fallback(
     raise OSError(f"getaddrinfo returned no addresses for {host!r}")
 
 
-class _FallbackHTTPSConnection(http.client.HTTPSConnection):
-    """HTTPS connection whose TCP connect uses :func:`_create_connection_with_fallback`."""
+# http.client.HTTPSConnection and urllib's HTTPSHandler exist only when the ssl module imports. Pyodide
+# before 314 does not load ssl by default, and the browser (WASM) example notebooks install this package
+# there, so the fallback is defined only when HTTPS support is present; importing must never fail.
+_FALLBACK_HANDLERS: tuple[type[urllib.request.BaseHandler], ...] = ()
+if hasattr(http.client, "HTTPSConnection"):
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self._create_connection = _create_connection_with_fallback
+    class _FallbackHTTPSConnection(http.client.HTTPSConnection):
+        """HTTPS connection whose TCP connect uses :func:`_create_connection_with_fallback`."""
 
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            super().__init__(*args, **kwargs)
+            self._create_connection = _create_connection_with_fallback
 
-class _FallbackHTTPSHandler(urllib.request.HTTPSHandler):
-    def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
-        return self.do_open(_FallbackHTTPSConnection, req, context=self._context)
+    class _FallbackHTTPSHandler(urllib.request.HTTPSHandler):
+        def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:
+            return self.do_open(_FallbackHTTPSConnection, req, context=self._context)
+
+    _FALLBACK_HANDLERS = (_FallbackHTTPSHandler,)
 
 
 def _urlopen(req: urllib.request.Request, *, timeout: float) -> Any:
     """Open ``req`` like ``urllib.request.urlopen`` (proxies, redirects) with fast address failover."""
-    return urllib.request.build_opener(_FallbackHTTPSHandler).open(req, timeout=timeout)
+    return urllib.request.build_opener(*_FALLBACK_HANDLERS).open(req, timeout=timeout)
 
 
 def _format_bytes(n: int | float) -> str:
