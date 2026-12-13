@@ -105,8 +105,9 @@ def run_benchmark(
     psd_scaling: str = "integrated",
     nfft: int | None = None,
     sda_fit_mode: str = "chiari_independent",
+    harmonized: ihds_data.HarmonizedDataset | None = None,
 ) -> pl.DataFrame:
-    h = ihds_data.load_harmonized()
+    h = harmonized if harmonized is not None else ihds_data.load_harmonized()
     sel = query.select_cohort(h, datasets="santos16", age_range=(60.0, None), vision="open", surface="rigid")
     rec_df = sel.df.select(["record_id", "subject_id", "duration_s", "harmonized_fs_hz"])
     # Strictly assert exact Quijoux Table 1 / Table 7 cohort invariants

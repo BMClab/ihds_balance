@@ -920,13 +920,36 @@ def _(SCRIPT_DIR, features, harmonized, hashlib, ib, json, mo, pl, records, repo
     _q_spec = _ilu.spec_from_file_location("_verify_quijoux21_santos16", _q_path)
     _q_mod = _ilu.module_from_spec(_q_spec)
     _q_spec.loader.exec_module(_q_mod)
-    _q_df = _q_mod.run_benchmark(psd_scaling="integrated", nfft=None, sda_fit_mode="chiari_independent")
+    _q_df = _q_mod.run_benchmark(
+        psd_scaling="integrated", nfft=None, sda_fit_mode="chiari_independent", harmonized=harmonized
+    )
     _q_with_sd = _q_df.filter(pl.col("std_diff_sd").is_not_null())
     _q_cohort = ib.select_cohort(
         harmonized, datasets="santos16", age_range=(60.0, None), vision="open", surface="rigid"
     ).df
 
+    # Variables outside 0.25 published SD, grouped by the estimator convention that explains them
+    _q_out = _q_with_sd.filter(pl.col("std_diff_sd").abs() > 0.25)
+    _q_spec = _q_out.filter(pl.col("column").str.contains("total_power|energy"))
+    _q_zc = _q_out.filter(pl.col("column").str.contains("zero_crossings"))
+    _q_fd = _q_out.filter(pl.col("column").str.contains("fractal_dim"))
+    _q_sda = _q_out.filter(pl.col("column").str.contains("sda_hs"))
+    # Text claims: these four groups account for every discrepancy, and the spectral variables differ by
+    # a near-constant scale factor (their SD ratios agree within a factor of two)
+    assert _q_spec.height + _q_zc.height + _q_fd.height + _q_sda.height == _q_out.height
+    assert (_q_zc.height, _q_fd.height) == (2, 1)
+    assert _q_spec["sd_ratio"].max() / _q_spec["sd_ratio"].min() < 2.0
+    _q_zc_abs = _q_zc["std_diff_sd"].abs()
+    _q_sda_abs = _q_sda["std_diff_sd"].abs()
+
     bench_stats = {
+        "quijoux_n_outside": int(_q_out.height),
+        "quijoux_n_spectral": int(_q_spec.height),
+        "quijoux_spectral_scale": f"{1.0 / float(_q_spec['sd_ratio'].median()):.0f}",
+        "quijoux_zc_sd_range": f"{_q_zc_abs.min():.1f}–{_q_zc_abs.max():.1f}",
+        "quijoux_fd_sd": f"{abs(float(_q_fd['std_diff_sd'][0])):.1f}",
+        "quijoux_n_sda": int(_q_sda.height),
+        "quijoux_sda_sd_range": f"{_q_sda_abs.min():.1f}–{_q_sda_abs.max():.1f}",
         "quijoux_n_subjects": int(_q_cohort["subject_id"].n_unique()),
         "quijoux_n_trials": int(_q_cohort.height),
         "quijoux_n_vars": int(_q_with_sd.height),
@@ -1020,6 +1043,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         .sort("dataset")
     )
     _mm_map = {r["dataset"]: r for r in mm_alignment.to_dicts()}
+    from ihds_balance.protocol import LAB_FAMILY_MAP as _ibp_labs
 
     # 2. Overlap-purged Leave-One-Dataset-Out (LODO) CV verification + explicit disjointness assertion
     _all_undup = ib.filter_records(harmonized, deduplicate_overlaps="none")
@@ -1058,6 +1082,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         _rq_base.filter(_rq_boari_mask),
         covariates=("medication_state",),
         repo_root=repo_root,
+        download=True,
     )
     _rq_boari_on = _rq_boari.filter(pl.col("medication_state") == "on")
     _rq_clean = pl.concat([_rq_other, _rq_boari_on], how="vertical_relaxed")
@@ -1089,6 +1114,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         _sr_base.filter(pl.col("dataset") == "boari21"),
         covariates=("medication_state",),
         repo_root=repo_root,
+        download=True,
     )
     _sr_boari_on = _sr_boari.filter(pl.col("medication_state") == "on")
     _sr_clean = pl.concat([_sr_other, _sr_boari_on], how="vertical_relaxed")
@@ -1110,50 +1136,26 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
     )
 
     # 4. Multi-dataset REML+HKSJ IPD pooling & matched 20 s duration windowing (+ window-position sensitivity)
-    _BASELINE_EO_RIGID = {
-        "aprigio21": ("pre_fatigue",),
-        "audiffren16": ("open_rigid",),
-        "engel25": ("static_vr_tunnel_eyes_open",),
-        "hagio19": ("QSt",),
-        "laboissiere16": ("open_rigid",),
-        "leeuwis26": ("baseline",),
-        "lions16": ("free_stable",),
-        "mangalam25": ("rigid_none",),
-        "santos16": ("open_rigid",),
-        "santos17": ("open_rigid",),
-        "streepey21": ("WON",),
-        "wang20": ("quiet_baseline_Q1", "quiet"),
-    }
-
-    def _select_baseline(df: pl.DataFrame) -> pl.DataFrame:
-        _mask = pl.lit(False)
-        for _ds, _conds in _BASELINE_EO_RIGID.items():
-            _mask = _mask | (
-                (pl.col("dataset") == _ds) & pl.col("condition_raw").is_in(list(_conds))
-            )
-        return df.filter(_mask)
-
-    eo_healthy_baseline = _select_baseline(
-        ib.filter_records(
-            harmonized,
-            health_status="healthy",
-            healthy_includes_community=False,
-            vision="open",
-            surface="rigid",
-            modalities=["cop_2d"],
-            deduplicate_overlaps="pool_include",
-        )
+    # Single-task baseline conditions come from the toolkit (ib.EO_RIGID_BASELINE_CONDITIONS)
+    eo_healthy_baseline = ib.filter_records(
+        harmonized,
+        health_status="healthy",
+        healthy_includes_community=False,
+        baseline_only=True,
+        vision="open",
+        surface="rigid",
+        modalities=["cop_2d"],
+        deduplicate_overlaps="pool_include",
     )
-    eo_comm_baseline = _select_baseline(
-        ib.filter_records(
-            harmonized,
-            health_status="healthy",
-            healthy_includes_community=True,
-            vision="open",
-            surface="rigid",
-            modalities=["cop_2d"],
-            deduplicate_overlaps="pool_include",
-        )
+    eo_comm_baseline = ib.filter_records(
+        harmonized,
+        health_status="healthy",
+        healthy_includes_community=True,
+        baseline_only=True,
+        vision="open",
+        surface="rigid",
+        modalities=["cop_2d"],
+        deduplicate_overlaps="pool_include",
     )
 
     rep_vel_healthy = ib.assess_cohort_confidence(
@@ -1287,8 +1289,14 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
     }
 
     # 6. Fig. 3e exact cohort composition counts (deterministic subject-level audit)
+    #    Reference (non-clinical) strata use single-task baseline conditions only
     _eo_fig3e = ib.filter_records(
-        harmonized, vision="open", surface="rigid", modalities=["cop_2d"], deduplicate_overlaps="pool_include"
+        harmonized,
+        baseline_only=True,
+        vision="open",
+        surface="rigid",
+        modalities=["cop_2d"],
+        deduplicate_overlaps="pool_include",
     )
     _f3e_young = (
         _eo_fig3e.filter(
@@ -1307,7 +1315,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         .agg(pl.col("age_years").first().alias("age"), pl.col("clinical_group").first().alias("cg"))
     )
 
-    # Cohort returned by the manuscript's Python example (before single-task baseline restriction)
+    # Same selection without the single-task baseline restriction (reported for comparison)
     _eo_healthy_broad = ib.filter_records(
         harmonized,
         health_status="healthy",
@@ -1338,6 +1346,14 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         "mm_engel25_r_ap": round(float(_mm_map["engel25"]["med_r_ap"]), 2),
         "mm_engel25_r_ml": round(float(_mm_map["engel25"]["med_r_ml"]), 2),
         "mm_engel25_lag_s": round(float(_mm_map["engel25"]["med_lag_s"]), 2),
+        # Records per dataset before the pipeline's COP-CoM quality control (denominators of the alignment summary)
+        **{
+            f"mm_{_ds}_total": int(records.filter(pl.col("dataset") == _ds).height)
+            for _ds in ("santos17", "mangalam25", "engel25")
+        },
+        # Independent laboratories behind the paired sensory contrasts (same-laboratory datasets count once)
+        "rq_n_labs": len({_ibp_labs.get(_d, _d) for _d in romberg_by_ds["dataset"].to_list()}),
+        "sr_n_labs": len({_ibp_labs.get(_d, _d) for _d in surface_ratio_by_ds["dataset"].to_list()}),
         "lodo_n_folds": len(lodo_folds),
         "lodo_purged_audiffren16": _lodo_purged_map.get("audiffren16", 0),
         "lodo_purged_bargiotas21": _lodo_purged_map.get("bargiotas21", 0),
@@ -1733,7 +1749,73 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     (TABLES_DIR / "tbl_supp_protocol.qmd").write_text(_tbl, encoding="utf-8")
 
-    # --- Statements made in the text, asserted so that a new release cannot silently contradict them ---
+    # --- Supplementary Table 3: leave-one-laboratory-out refits of the associations discussed in the text ---
+    # Datasets of the same laboratory are removed together (ihds_balance.protocol.LAB_FAMILY_MAP).
+    _lolo_specs = [
+        ("stance_ml", _hc, "Primary", _STANCE, "cop_rms_ml"),
+        ("stance_area", _hc, "Primary", _STANCE, "cop_ellipse_area_95"),
+        ("instr_mlap", _hc, "Primary", _INSTR, "cop_ml_ap_ratio"),
+        ("foot_vel", _hc, "Primary", _FOOT, "cop_mean_vel_2d"),
+        ("broad_foot_ap", _al, "Broad", _FOOT, "cop_rms_ap"),
+        ("broad_foot_vel", _al, "Broad", _FOOT, "cop_mean_vel_2d"),
+    ]
+    _lolo_feat_labels = {**_feat_labels, "cop_ml_ap_ratio": "ML/AP RMS ratio"}
+    _BMCLAB = "bmclab_ufabc"
+    _lolo = {}
+    _lolo_rows = []
+    for _key, _coh, _coh_label, _c, _feat in _lolo_specs:
+        _full = _f(_coh, _c, _feat)
+        _refits = {_lab: _r["features"][_feat] for _lab, _r in _coh["leave_one_lab_out"][_c].items()}
+        assert all(_x["gmr"] is not None for _x in _refits.values()), (_key, "non-estimable refit")
+        _gmrs = [_x["gmr"] for _x in _refits.values()]
+        _n_ci = sum(1 for _x in _refits.values() if (_x["gmr_lo"] > 1.0 or _x["gmr_hi"] < 1.0))
+        _n_q = sum(1 for _x in _refits.values() if _x["q_bh"] < 0.05)
+        _bm = _refits[_BMCLAB]
+        _lolo[_key] = {
+            "n_labs": len(_refits),
+            "range": f"{min(_gmrs):.2f}–{max(_gmrs):.2f}",
+            "n_ci": _n_ci,
+            "n_q": _n_q,
+            "same_direction": all((_g > 1.0) == (_full["gmr"] > 1.0) for _g in _gmrs),
+            "bmclab_ratio": _ratio(_bm),
+            "bmclab_ci": _ci(_bm),
+            "bmclab_q": _pfmt(_bm["q_bh"]),
+        }
+        _lolo_rows.append(
+            f"| {_contrast_labels[_c]} | {_lolo_feat_labels[_feat]} | {_coh_label} | {_ratio(_full)} ({_ci(_full)}) "
+            f"| {_lolo[_key]['range']} | {_n_ci} / {len(_refits)} | {_n_q} / {len(_refits)} "
+            f"| {_ratio(_bm)} ({_ci(_bm)}) |"
+        )
+    _lolo_tbl = "\n".join(
+        [
+            "<!-- AUTO-GENERATED BY paper/paper_analysis.py — DO NOT EDIT BY HAND -->",
+            "",
+            "| Contrast | Feature | Cohort | All laboratories | Range of ratios | CI excludes 1 | *q* < 0.05 | Without authors' laboratory |",
+            "|---|---|---|---:|---:|---:|---:|---:|",
+            *_lolo_rows,
+            "",
+            ": Leave-one-laboratory-out sensitivity of the protocol associations. Each model was refitted with one "
+            "laboratory removed at a time, datasets from the same laboratory being removed together. Columns give the "
+            "geometric mean ratio (95% CI) with all laboratories, the range of ratios across the refits, the number "
+            "of refits whose 95% CI excludes 1 and whose Benjamini–Hochberg *q* is below 0.05, and the estimate "
+            "without the datasets contributed by the authors' laboratory. Cohorts as in Supplementary Note 7. "
+            '{#tbl-supp-protocol-lolo tbl-colwidths="[22,12,8,15,11,9,8,15]"}',
+            "",
+        ]
+    )
+    (TABLES_DIR / "tbl_supp_protocol_lolo.qmd").write_text(_lolo_tbl, encoding="utf-8")
+    # Text claims: every association keeps its direction; the stance association loses its nominal
+    # support without the authors' laboratory; the one FDR-significant association is not robust to
+    # the removal of single laboratories.
+    assert all(_v["same_direction"] for _v in _lolo.values())
+    assert _lolo["stance_ml"]["n_ci"] == _lolo["stance_ml"]["n_labs"] - 1
+    assert _hc["leave_one_lab_out"][_STANCE][_BMCLAB]["features"]["cop_rms_ml"]["gmr_lo"] < 1.0
+    assert 0 < _lolo["broad_foot_ap"]["n_q"] < _lolo["broad_foot_ap"]["n_labs"]
+    assert _lolo["broad_foot_ap"]["n_ci"] == _lolo["broad_foot_ap"]["n_labs"]
+
+    # --- Statements made in the text, asserted so that a rerun cannot silently contradict the prose.
+    # These are consistency checks between this release's results and the manuscript wording, not
+    # computational invariants: if one fails, the text must be revised, not the analysis. ---
     _st_ml, _st_area = _f(_hc, _STANCE, "cop_rms_ml"), _f(_hc, _STANCE, "cop_ellipse_area_95")
     _ft_vel = _f(_hc, _FOOT, "cop_mean_vel_2d")
     _s1_ml = _f(_hc, "stance_narrow_vs_wider_verified_axis", "cop_rms_ml")
@@ -1806,9 +1888,9 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
                         assert abs(_val - _ref) <= 0.6 * 10.0**-_nd, (_lab, _name, _feat, _key, _val, _ref)
                     _n_checked += 1
     _clf = {_t["task"]: _t["models"]["logistic_l2"] for _t in _arch["cohorts"]["healthy_community_30s"]["classifiers"]}
-    _naive = [_m["naive_5fold_subj_auc"] for _m in _clf.values()]
-    assert _clf[_STANCE]["lolo_lab_auc"] < _clf[_STANCE]["lodo_ds_auc"]
-    assert _clf["stance_narrow_vs_wider_verified_axis"]["lolo_lab_auc"] < 0.5
+    # Participant-level AUCs of the same classifier under three validation schemes (comparable units)
+    _clf_st = _clf[_STANCE]
+    assert _clf_st["naive_5fold_subj_auc"] > _clf_st["lodo_subj_auc"] > _clf_st["lolo_subj_auc"] > 0.5
 
     _foot_br = _al["meta_regression"][_FOOT]
     _instr_ratio = _f(_hc, _INSTR, "cop_ml_ap_ratio")
@@ -1881,11 +1963,18 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
         "i2_range": f"{min(_all_i2):.0f}–{max(_all_i2):.0f}",
         "k_range": f"{min(_all_k)}–{max(_all_k)}",
         # Archived classifier results (regularized logistic regression, primary cohort)
-        "clf_stance_lodo_auc": f"{_clf[_STANCE]['lodo_ds_auc']:.2f}",
-        "clf_stance_lodo_p": f"{_clf[_STANCE]['lodo_ds_auc_p_exact']:.2f}",
-        "clf_stance_lolo_auc": f"{_clf[_STANCE]['lolo_lab_auc']:.2f}",
-        "clf_stance_verified_lolo_auc": f"{_clf['stance_narrow_vs_wider_verified_axis']['lolo_lab_auc']:.2f}",
-        "clf_naive_auc_range": f"{min(_naive):.2f}–{max(_naive):.2f}",
+        "clf_stance_naive_auc": f"{_clf_st['naive_5fold_subj_auc']:.2f}",
+        "clf_stance_lodo_auc": f"{_clf_st['lodo_subj_auc']:.2f}",
+        "clf_stance_lolo_auc": f"{_clf_st['lolo_subj_auc']:.2f}",
+        # Leave-one-laboratory-out refits (Supplementary Table 3)
+        "lolo_stance_n_labs": _lolo["stance_ml"]["n_labs"],
+        "lolo_stance_ml_range": _lolo["stance_ml"]["range"],
+        "lolo_stance_ml_n_ci": _lolo["stance_ml"]["n_ci"],
+        "lolo_stance_ml_bmclab_ratio": _lolo["stance_ml"]["bmclab_ratio"],
+        "lolo_stance_ml_bmclab_ci": _lolo["stance_ml"]["bmclab_ci"],
+        "lolo_broad_foot_n_labs": _lolo["broad_foot_ap"]["n_labs"],
+        "lolo_broad_foot_ap_range": _lolo["broad_foot_ap"]["range"],
+        "lolo_broad_foot_ap_n_q": _lolo["broad_foot_ap"]["n_q"],
     }
     assert sum(
         protocol_stats[_k]
@@ -1910,6 +1999,7 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
                     f"(harmonized v{_prov['harmonized_version']})."
                 ),
                 mo.md("\n".join(_tbl.splitlines()[2 : 4 + len(_rows)])),
+                mo.md("\n".join(_lolo_tbl.splitlines()[2 : 4 + len(_lolo_rows)])),
             ]
         )
     )
@@ -2911,16 +3001,26 @@ def _(
         _eo_all.filter(pl.col("dataset") == "boari21"),
         covariates=("medication_state",),
         repo_root=repo_root,
+        download=True,
+    )
+    # Non-clinical reference strata: single-task baseline conditions only (as in the pooled analyses)
+    _eo_ref = ib.filter_records(
+        harmonized,
+        baseline_only=True,
+        vision="open",
+        surface="rigid",
+        modalities=["cop_2d"],
+        deduplicate_overlaps="pool_include",
     )
     _strata_defs = [
         (
             "Young <40 y\n(healthy + comm.)",
-            _eo_all.filter((pl.col("clinical_group").is_in(["healthy", "community_adult"])) & (pl.col("age_years") < 40.0)),
+            _eo_ref.filter((pl.col("clinical_group").is_in(["healthy", "community_adult"])) & (pl.col("age_years") < 40.0)),
             "#2563eb",
         ),
         (
             "Older ≥60 y / non-fallers\n(non-clinical)",
-            _eo_all.filter(
+            _eo_ref.filter(
                 (pl.col("clinical_group").is_in(["healthy", "community_adult", "elderly_nonfaller"]))
                 & ((pl.col("age_years") >= 60.0) | (pl.col("clinical_group") == "elderly_nonfaller"))
             ),
@@ -3449,6 +3549,28 @@ def _(
             age_decade_summary["dec_60_69_n"] = int(_row["n_subjects"])
             age_decade_summary["dec_60_69_k"] = int(_row["k_datasets"])
 
+    # Laboratory support of each supported decade: qualifying datasets (>= 5 participants) and the
+    # number of independent laboratories behind them (same-laboratory datasets count once)
+    from ihds_balance.protocol import LAB_FAMILY_MAP as _lab_map
+
+    _dec_subj = (
+        eo_comm_baseline.filter(pl.col("age_years").is_not_null())
+        .group_by(["dataset", "subject_id"])
+        .agg(pl.col("age_years").first())
+        .with_columns((pl.col("age_years") // 10 * 10).cast(pl.Int64).alias("dec_lo"))
+        .group_by(["dec_lo", "dataset"])
+        .len()
+        .filter(pl.col("len") >= 5)
+    )
+    _dec_support = {}
+    for _d in _supported_decades:
+        _ds_q = sorted(_dec_subj.filter(pl.col("dec_lo") == int(_d.split("-")[0]))["dataset"].to_list())
+        _dec_support[_d] = (_ds_q, len({_lab_map.get(_x, _x) for _x in _ds_q}))
+    _single_lab = [_d for _d, (_ds_q, _n_labs) in _dec_support.items() if _n_labs == 1]
+    # Text claim: exactly one supported decade rests on a single laboratory (60-69: santos16, santos17)
+    assert _single_lab == ["60-69"] and _dec_support["60-69"][0] == ["santos16", "santos17"], _dec_support
+    age_decade_summary["dec_60_69_labs"] = _dec_support["60-69"][1]
+
     return age_decade_summary, age_decade_table, fig_pool_pdf, fig_pool_png
 
 
@@ -3698,6 +3820,13 @@ def _(
             "quijoux_n_trials": _b["quijoux_n_trials"],
             "quijoux_n_vars": _b["quijoux_n_vars"],
             "quijoux_n_within": _b["quijoux_n_within"],
+            **{
+                _k: _b[_k]
+                for _k in (
+                    "quijoux_n_outside", "quijoux_n_spectral", "quijoux_spectral_scale", "quijoux_zc_sd_range",
+                    "quijoux_fd_sd", "quijoux_n_sda", "quijoux_sda_sd_range",
+                )
+            },
             "santos16_int_trials_compared": f"{_b['santos16_int_trials_compared']:,}",
             "santos16_int_copvelo_max_rel_diff": _b["santos16_int_copvelo_max_rel_diff"],
             "santos16_harm_trials_compared": f"{_b['santos16_harm_trials_compared']:,}",
@@ -3732,6 +3861,14 @@ def _(
             "lodo_purged_audiffren16": _a["lodo_purged_audiffren16"],
             "lodo_purged_bargiotas21": _a["lodo_purged_bargiotas21"],
             "n_overlap_trial_pairs": _a["n_overlap_trial_pairs"],
+            "mm_santos17_n": f"{_a['mm_santos17_n']:,}",
+            "mm_santos17_total": f"{_a['mm_santos17_total']:,}",
+            "mm_mangalam25_n": f"{_a['mm_mangalam25_n']:,}",
+            "mm_mangalam25_total": f"{_a['mm_mangalam25_total']:,}",
+            "mm_engel25_n": f"{_a['mm_engel25_n']:,}",
+            "mm_engel25_total": f"{_a['mm_engel25_total']:,}",
+            "rq_n_labs": _a["rq_n_labs"],
+            "sr_n_labs": _a["sr_n_labs"],
             "rq_n_datasets": _a["rq_n_datasets"],
             "rq_n_subjects": f"{_a['rq_n_subjects']:,}",
             "rq_vel_median": f"{_a['rq_vel_median']:.2f}",
@@ -3779,6 +3916,7 @@ def _(
             "supported_decades": age_decade_summary["supported_decades_str"],
             "dec_20_29_est": age_decade_summary.get("dec_20_29_est", "n/a"),
             "dec_60_69_est": age_decade_summary.get("dec_60_69_est", "n/a"),
+            "dec_60_69_labs": age_decade_summary["dec_60_69_labs"],
             "sample_subject_id": sample_pair_meta["subject_id"],
             "sample_rid_eo_rigid": sample_pair_meta["rid_eo_rigid"],
             "sample_rid_ec_foam": sample_pair_meta["rid_ec_foam"],

@@ -53,16 +53,16 @@ To test whether verbal instruction and foot placement are associated with system
 | Dataset | Lab Family | Axes Verified | Instruction (`Evidence`) | Stance Width | $n$ | `cop_rms_ap` (mm) | `cop_rms_ml` (mm) | `ML/AP` Ratio | `area_95` (mm²) | `vel_2d` (mm/s) | `f_mean_ap` (Hz) |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | `laboissiere16` | `laboissiere16` | **No** | `still_as_possible` | `narrow` (`feet_together`) | 67 | 3.32 | **3.86** | **1.162** | 230.0 | 12.51 | 0.364 |
-| `santos17` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 49 | 3.83 | 2.58 | 0.675 | 183.9 | 10.20 | 0.409 |
-| `santos16` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 147 | 3.91 | 2.41 | 0.617 | 165.8 | 9.68 | 0.388 |
-| `aprigio21` | `aprigio21` | Yes | `quiet_unspecified` | `narrow` (5 cm mall. / 15°) | 40 | 4.05 | 1.85 | 0.457 | 124.0 | 5.25 | 0.248 |
-| `lions16` | `lions16` | Yes | `still_as_possible` | `medium_standardized` (11 cm) | 5 | 2.54 | 1.25 | 0.491 | 56.9 | 6.50 | 0.351 |
-| `leeuwis26` | `leeuwis26` | Yes | `task_constrained` | `medium_standardized` (hip) | 20 | 3.51 | 1.71 | 0.487 | 109.7 | 7.55 | 0.340 |
+| `santos17` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 42 | 4.04 | 2.58 | 0.675 | 183.9 | 10.20 | 0.364 |
+| `santos16` | `bmclab_ufabc` | Yes | `still_as_possible` | `narrow` (10 cm / 20°) | 147 | 3.81 | 2.41 | 0.617 | 165.8 | 9.68 | 0.391 |
+| `aprigio21` | `aprigio21` | Yes | `quiet_unspecified` | `narrow` (5 cm mall. / 15°) | 40 | 4.04 | 1.85 | 0.457 | 124.0 | 5.25 | 0.248 |
+| `lions16` | `lions16` | Yes | `still_as_possible` | `medium_standardized` (11 cm) | 12 | 2.79 | 1.31 | 0.479 | 56.9 | 4.98 | 0.321 |
+| `leeuwis26` | `leeuwis26` | Yes | `task_constrained` | `medium_standardized` (hip) | 20 | 3.51 | 1.71 | 0.487 | 109.7 | 7.55 | 0.319 |
 | `hagio19` | `hagio19` | Yes | `explicit_relaxed` | `medium_standardized` (15 cm) | 14 | 4.13 | 1.58 | 0.385 | 105.2 | 7.96 | 0.306 |
-| `streepey21` | `streepey21` | Yes | `quiet_unspecified` | `shoulder_width` | 28 | 4.27 | 2.18 | 0.512 | 164.8 | 11.47 | 0.335 |
+| `streepey21` | `streepey21` | Yes | `quiet_unspecified` | `shoulder_width` | 28 | 4.26 | 2.18 | 0.512 | 164.8 | 11.47 | 0.369 |
 | `engel25` | `engel25` | Yes | `explicit_relaxed` | `shoulder_width` | 15 | 3.79 | 1.80 | 0.480 | 93.9 | 9.61 | 0.317 |
-| `wang20` | `wang20` | Yes | `quiet_unspecified` | `shoulder_width` | 5 | 3.37 | 1.19 | 0.355 | 70.9 | 17.72 | 0.506 |
-| `mangalam25` | `mangalam25` | Yes | `no_postural_instruction` | `self_selected` | 48 | **6.43** | **3.81** | 0.595 | **457.0** | 12.06 | 0.233 |
+| `wang20` | `wang20` | Yes | `quiet_unspecified` | `shoulder_width` | 5 | 3.37 | 1.19 | 0.355 | 70.9 | 17.72 | 0.317 |
+| `mangalam25` | `mangalam25` | Yes | `no_postural_instruction` | `self_selected` | 48 | **6.43** | **3.81** | 0.595 | **457.0** | 12.06 | 0.295 |
 
 ### 2.2 Dataset-Level REML + Modified HKSJ Meta-Regression (with BH-FDR & Sensitivities)
 

@@ -553,3 +553,44 @@ def test_claude_a1_a3_a8_a9_a11_surface_vocab_age_bins_missing_and_guards() -> N
     with pytest.raises(ValueError, match="target_col='typo' not found"):
         query.leave_one_dataset_out(df, target_col="typo")
 
+
+
+def test_baseline_only_keeps_single_task_baseline_conditions() -> None:
+    df = pl.DataFrame(
+        {
+            "record_id": ["r1", "r2", "r3", "r4"],
+            "dataset": ["mangalam25", "mangalam25", "santos16", "unlisted_ds"],
+            "subject_id": ["s1", "s1", "s2", "s3"],
+            "condition_raw": ["rigid_none", "rigid_dual_task", "open_rigid", "open_rigid"],
+            "pool_include": [True, True, True, True],
+        }
+    )
+    kept = query.select_cohort(df, baseline_only=True, deduplicate_overlaps="none").df
+    assert kept["record_id"].to_list() == ["r1", "r3"]
+    assert query.select_cohort(df, deduplicate_overlaps="none").df.height == 4
+    with pytest.raises(ValueError, match="baseline_only"):
+        query.select_cohort(df.drop("condition_raw"), baseline_only=True, deduplicate_overlaps="none")
+
+
+def test_covariate_donor_prefers_local_copy_and_downloads_only_requested_tables(monkeypatch) -> None:
+    calls: list[dict] = []
+
+    def fake_load(dataset, source="auto", **kw):
+        calls.append({"dataset": dataset, "source": source, **kw})
+        if source == "local":
+            raise FileNotFoundError("no local export")
+        return "donor"
+
+    monkeypatch.setattr(query.ihds_data, "load_dataset", fake_load)
+    out = query._load_covariate_donor(
+        "boari21", source="auto", tables=("trials", "subjects"), cache_dir=None, repo_root=None, download=True
+    )
+    assert out == "donor"
+    assert [c["source"] for c in calls] == ["local", "auto"]
+    assert calls[1]["download"] is True and calls[1]["tables"] == ("trials", "subjects")
+
+    calls.clear()
+    query._load_covariate_donor(
+        "boari21", source="auto", tables=("trials",), cache_dir=None, repo_root=None, download=False
+    )
+    assert len(calls) == 1 and "download" not in calls[0]

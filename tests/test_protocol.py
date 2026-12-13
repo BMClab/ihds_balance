@@ -186,3 +186,20 @@ def test_analyze_protocol_effects_reproduces_archived_benchmark() -> None:
             for feat, vals in got["features"].items():
                 for key, val in vals.items():
                     assert val == pytest.approx(exp["features"][feat][key], abs=2e-3), (label, name, feat, key)
+
+
+def test_leave_one_lab_out_removes_same_laboratory_datasets_together() -> None:
+    subj = _synthetic_subjects().with_columns(
+        pl.col("dataset").replace({"a": "lab_x", "b": "lab_x"}).alias("lab_family")
+    )
+    ds_tbl = protocol.summarize_by_dataset(subj)
+    refits = protocol.leave_one_lab_out(ds_tbl, "stance_narrow_vs_wider")
+    # 'f' (self-selected stance) is not part of the contrast, so it is never a left-out laboratory
+    assert sorted(refits) == ["c", "d", "e", "lab_x"]
+    assert refits["lab_x"]["excluded_datasets"] == ["a", "b"]
+    assert refits["lab_x"]["pos_datasets"] == ["c"]
+    assert refits["d"]["neg_datasets"] == ["e"]
+    for res in refits.values():
+        assert res["k_total"] == 5 - len(res["excluded_datasets"])
+    with pytest.raises(KeyError):
+        protocol.leave_one_lab_out(ds_tbl, "no_such_contrast")

@@ -542,6 +542,7 @@ def select_cohort(
     health_status: str | Sequence[str] | None = None,
     healthy_includes_community: bool = False,
     conditions: str | Sequence[str] | None = None,
+    baseline_only: bool = False,
     vision: str | Sequence[str] | None = None,
     surface: str | Sequence[str] | None = None,
     modalities: Sequence[Literal["cop", "cop_2d", "com", "grf", "grf_3d"]] | None = None,
@@ -551,7 +552,12 @@ def select_cohort(
     deduplicate_overlaps: Literal["pool_include", "within_selection", "none"] = "pool_include",
     missing: Literal["exclude", "include", "raise"] = "exclude",
 ) -> CohortSelection:
-    """Filter harmonized records/features with explicit missingness handling and coverage diagnostics."""
+    """Filter harmonized records/features with explicit missingness handling and coverage diagnostics.
+
+    ``baseline_only=True`` keeps only each dataset's single-task eyes-open, rigid-surface quiet-standing
+    baseline condition (:data:`EO_RIGID_BASELINE_CONDITIONS`), dropping secondary-task, post-fatigue,
+    post-perturbation, and visual-search recordings that share the same ``vision``/``surface`` labels.
+    """
     if deduplicate_overlaps not in ("pool_include", "within_selection", "none"):
         raise ValueError(f"Unknown deduplicate_overlaps {deduplicate_overlaps!r}")
     if missing not in ("exclude", "include", "raise"):
@@ -622,6 +628,14 @@ def select_cohort(
         hs_vals = [h.lower() for h in _as_list(health_status)]
         _warn_unknown_values("health_status", hs_vals, {"healthy", "community", "clinical", "conflict", "unknown"})
         df = _apply_nullable_filter(df, "health_status", pl.col("health_status").is_in(hs_vals), missing=missing)
+
+    if baseline_only:
+        if "condition_raw" not in df.columns or "dataset" not in df.columns:
+            raise ValueError("baseline_only requires 'dataset' and 'condition_raw'.")
+        base_pred = pl.lit(False)
+        for ds_name, ds_conds in EO_RIGID_BASELINE_CONDITIONS.items():
+            base_pred = base_pred | ((pl.col("dataset") == ds_name) & pl.col("condition_raw").is_in(sorted(ds_conds)))
+        df = df.filter(base_pred)
 
     if conditions is not None:
         if "clinical_group" not in df.columns:
@@ -820,6 +834,26 @@ def filter_records(
     return select_cohort(data_or_df, **kwargs).df
 
 
+# Single-task quiet-standing baseline conditions per dataset (eyes open, rigid surface; no secondary task,
+# fatigue, perturbation, or visual-search condition). Used by ``select_cohort(..., baseline_only=True)``.
+EO_RIGID_BASELINE_CONDITIONS: dict[str, set[str]] = {
+    "aprigio21": {"pre_fatigue"},
+    "audiffren16": {"open_rigid"},
+    "bargiotas21": {"open_rigid"},
+    "boari21": {"med_on_rigid_open"},
+    "engel25": {"static_vr_tunnel_eyes_open"},
+    "hagio19": {"QSt"},
+    "laboissiere16": {"open_rigid"},
+    "leeuwis26": {"baseline"},
+    "lions16": {"free_stable"},
+    "mangalam25": {"rigid_none"},
+    "santos16": {"open_rigid"},
+    "santos17": {"open_rigid"},
+    "streepey21": {"WON"},
+    "wang20": {"quiet_baseline_Q1"},
+}
+
+
 def _resolve_covariate_source(source: str | Path | Mapping[str, str | Path], dataset: str) -> str | Path:
     """Resolve per-dataset source specification for ``attach_integrated_covariates``."""
     if isinstance(source, Mapping):
@@ -835,6 +869,26 @@ def _resolve_covariate_source(source: str | Path | Mapping[str, str | Path], dat
     if (p / dataset / "metadata.json").is_file():
         return p / dataset
     return p
+
+
+def _load_covariate_donor(
+    dataset: str,
+    *,
+    source: str | Path,
+    tables: Sequence[str],
+    cache_dir: Path | None,
+    repo_root: Path | None,
+    download: bool,
+) -> ihds_data.IntegratedDataset:
+    """Open a donor dataset, preferring a verified local copy and downloading only ``tables`` if asked."""
+    if download and source == "auto":
+        try:
+            return ihds_data.load_dataset(dataset, source="local", cache_dir=cache_dir, repo_root=repo_root)
+        except FileNotFoundError:
+            return ihds_data.load_dataset(
+                dataset, source="auto", cache_dir=cache_dir, repo_root=repo_root, download=True, tables=tables
+            )
+    return ihds_data.load_dataset(dataset, source=source, cache_dir=cache_dir, repo_root=repo_root)
 
 
 def attach_integrated_covariates(
@@ -860,8 +914,13 @@ def attach_integrated_covariates(
     source: str | Path | Mapping[str, str | Path] = "auto",
     cache_dir: Path | None = None,
     repo_root: Path | None = None,
+    download: bool = False,
 ) -> tuple[pl.DataFrame, dict[str, dict[str, int]]]:
     """Join dataset-specific clinical & physical-activity covariates from public integrated releases.
+
+    With ``download=True`` the few small donor tables (``trials``/``subjects``, tens of kB) are
+    downloaded once into the checksum-verified cache and reused offline afterwards, instead of
+    being read remotely from Zenodo on every call.
 
     Enforces validated many-to-one joins (``validate="m:1"``), rejects colliding columns, accepts
     either ``"auto"``/``"local"``/``"zenodo"``, a root directory containing per-dataset folders,
@@ -892,11 +951,13 @@ def attach_integrated_covariates(
         "disability": "disability",
     }
     if "santos16" in present_ds and (wanted_set & set(s16_cols_map.values())):
-        ds16 = ihds_data.load_dataset(
+        ds16 = _load_covariate_donor(
             "santos16",
             source=_resolve_covariate_source(source, "santos16"),
+            tables=("trials",),
             cache_dir=cache_dir,
             repo_root=repo_root,
+            download=download,
         )
         t16 = ds16.table("trials", lazy=False)
         assert isinstance(t16, pl.DataFrame)
@@ -915,11 +976,13 @@ def attach_integrated_covariates(
         "disability": "disability",
     }
     if "santos17" in present_ds and (wanted_set & set(s17_cols_map.values())):
-        ds17 = ihds_data.load_dataset(
+        ds17 = _load_covariate_donor(
             "santos17",
             source=_resolve_covariate_source(source, "santos17"),
+            tables=("trials",),
             cache_dir=cache_dir,
             repo_root=repo_root,
+            download=download,
         )
         t17 = ds17.table("trials", lazy=False)
         assert isinstance(t17, pl.DataFrame)
@@ -939,11 +1002,13 @@ def attach_integrated_covariates(
         "off_updrs_iii",
     ]
     if "boari21" in present_ds and (wanted_set & ({"medication_state"} | set(b21_subj_cols))):
-        ds21 = ihds_data.load_dataset(
+        ds21 = _load_covariate_donor(
             "boari21",
             source=_resolve_covariate_source(source, "boari21"),
+            tables=("trials", "subjects"),
             cache_dir=cache_dir,
             repo_root=repo_root,
+            download=download,
         )
         t21 = ds21.table("trials", lazy=False)
         s21 = ds21.table("subjects", lazy=False)

@@ -29,6 +29,7 @@ import polars as pl
 from scipy import optimize, stats
 
 from ihds_balance import _resources
+from ihds_balance.query import EO_RIGID_BASELINE_CONDITIONS
 from ihds_balance.windowing import compute_windowed_features
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -49,26 +50,10 @@ __all__ = [
     "summarize_by_dataset",
     "run_meta_contrast",
     "run_meta_contrasts",
+    "PRIMARY_CONTRASTS",
+    "leave_one_lab_out",
     "analyze_protocol_effects",
 ]
-
-# Strict baseline quiet-standing conditions (eyes open, rigid surface, no secondary tasks)
-EO_RIGID_BASELINE_CONDITIONS: dict[str, set[str]] = {
-    "aprigio21": {"pre_fatigue"},
-    "audiffren16": {"open_rigid"},
-    "bargiotas21": {"open_rigid"},
-    "boari21": {"med_on_rigid_open"},
-    "engel25": {"static_vr_tunnel_eyes_open"},
-    "hagio19": {"QSt"},
-    "laboissiere16": {"open_rigid"},
-    "leeuwis26": {"baseline"},
-    "lions16": {"free_stable"},
-    "mangalam25": {"rigid_none"},
-    "santos16": {"open_rigid"},
-    "santos17": {"open_rigid"},
-    "streepey21": {"WON"},
-    "wang20": {"quiet_baseline_Q1"},
-}
 
 # Known same-laboratory dataset families for Leave-One-Lab-Out (LOLO) sensitivity
 LAB_FAMILY_MAP: dict[str, str] = {
@@ -154,6 +139,14 @@ META_CONTRASTS: tuple[dict[str, Any], ...] = (
         "pos_vals": frozenset({"standardized_template", "feet_together"}),
         "neg_vals": frozenset({"shoulder_width_approx", "self_selected"}),
     },
+)
+
+
+#: Primary contrasts, each refitted with one laboratory family left out at a time.
+PRIMARY_CONTRASTS: tuple[str, ...] = (
+    "stance_narrow_vs_wider",
+    "instruction_still_vs_non_still",
+    "foot_control_standardized_vs_unstandardized",
 )
 
 
@@ -504,6 +497,45 @@ def run_meta_contrasts(ds_tbl: pl.DataFrame, *, round_output: bool = True) -> di
     return out
 
 
+def _contrast_kwargs(name: str) -> dict[str, Any]:
+    for spec in META_CONTRASTS:
+        if spec["name"] == name:
+            return {
+                "name": name,
+                "col": spec["col"],
+                "pos_vals": set(spec["pos_vals"]),
+                "neg_vals": set(spec["neg_vals"]),
+                "exclude_datasets": set(spec.get("exclude_datasets") or ()),
+                "override_pos_datasets": set(spec.get("override_pos_datasets") or ()) or None,
+            }
+    raise KeyError(f"Unknown contrast {name!r}; available: {[s['name'] for s in META_CONTRASTS]}")
+
+
+def leave_one_lab_out(
+    ds_tbl: pl.DataFrame, contrast: str, *, round_output: bool = True
+) -> dict[str, dict[str, Any]]:
+    """Refit one pre-specified contrast with each laboratory family left out in turn.
+
+    Datasets from the same laboratory (:data:`LAB_FAMILY_MAP`) are removed together, so the refits
+    show how far an association depends on any single laboratory. Returns
+    ``{lab_family: run_meta_contrast result + "excluded_datasets"}`` for every laboratory that
+    contributes to the contrast. A refit that leaves one arm empty returns non-estimable (``None``)
+    values.
+    """
+    kw = _contrast_kwargs(contrast)
+    full = run_meta_contrast(ds_tbl, **kw, round_output=round_output)
+    used = set(full["pos_datasets"]) | set(full["neg_datasets"])
+    labs = ds_tbl.filter(pl.col("dataset").is_in(sorted(used))).select(["dataset", "lab_family"])
+    out: dict[str, dict[str, Any]] = {}
+    for lab in sorted(labs["lab_family"].unique().to_list()):
+        dropped = sorted(labs.filter(pl.col("lab_family") == lab)["dataset"].to_list())
+        kw_lab = {**kw, "exclude_datasets": kw["exclude_datasets"] | set(dropped)}
+        res = run_meta_contrast(ds_tbl, **kw_lab, round_output=round_output)
+        res["excluded_datasets"] = dropped
+        out[lab] = res
+    return out
+
+
 def analyze_protocol_effects(
     h: HarmonizedDataset,
     *,
@@ -515,8 +547,9 @@ def analyze_protocol_effects(
     """Build each cohort in ``cohorts`` (default :data:`COHORTS`) and run all pre-specified meta-regressions.
 
     Returns ``{cohort_label: {"window_s", "n_subjects", "n_age_known", "n_datasets", "subjects",
-    "datasets", "meta_regression"}}`` where ``subjects`` and ``datasets`` are Polars frames and
-    ``meta_regression`` maps contrast name to the :func:`run_meta_contrast` result.
+    "datasets", "meta_regression", "leave_one_lab_out"}}`` where ``subjects`` and ``datasets`` are Polars
+    frames, ``meta_regression`` maps contrast name to the :func:`run_meta_contrast` result, and
+    ``leave_one_lab_out`` maps each of :data:`PRIMARY_CONTRASTS` to its :func:`leave_one_lab_out` refits.
     """
     if protocol_df is None:
         protocol_df = protocol_table()
@@ -536,5 +569,8 @@ def analyze_protocol_effects(
             "subjects": subj_df,
             "datasets": ds_tbl,
             "meta_regression": run_meta_contrasts(ds_tbl, round_output=round_output),
+            "leave_one_lab_out": {
+                name: leave_one_lab_out(ds_tbl, name, round_output=round_output) for name in PRIMARY_CONTRASTS
+            },
         }
     return out
