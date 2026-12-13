@@ -1718,7 +1718,7 @@ class InvenioRDMClient:
         base_url: str,
         *,
         token: str | None = None,
-        user_agent: str = "ihds_balance/0.2.0",
+        user_agent: str = "ihds_balance/0.3.0",
         timeout: float = 60.0,
         upload_timeout: float = 900.0,
         max_retries: int = 5,

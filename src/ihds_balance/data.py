@@ -254,7 +254,7 @@ def _download_zenodo_file(
     dest: Path,
     *,
     expected_meta: Mapping[str, Any] | None = None,
-    user_agent: str = "ihds_balance/0.2.0",
+    user_agent: str = "ihds_balance/0.3.0",
     progress: bool = True,
 ) -> Path:
     """Atomically download one file from production Zenodo and verify MD5 + SHA-256.

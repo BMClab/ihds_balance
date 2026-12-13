@@ -7,7 +7,7 @@ from importlib.metadata import PackageNotFoundError, version as _pkg_version
 try:
     __version__ = _pkg_version("ihds_balance")
 except PackageNotFoundError:  # pragma: no cover - editable/uninstalled source fallback
-    __version__ = "0.2.0"
+    __version__ = "0.3.0"
 
 from ihds_balance.confidence import (
     CohortConfidenceReport,

@@ -32,7 +32,7 @@ from pathlib import Path
 
 ZENODO_BASE = "https://zenodo.org"
 _FALLBACK_RECORD = "25021565"  # IHDS Balance — Harmonized, v1.1.0 (pinned version)
-USER_AGENT = "ihds_balance/0.2.0"
+USER_AGENT = "ihds_balance/0.3.0"
 MAX_RETRIES = 4
 CHUNK = 1 << 20  # 1 MiB
 _MD5_HEX_RE = re.compile(r"^[0-9a-f]{32}$")

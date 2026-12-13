@@ -1,6 +1,6 @@
 [project]
 name = "ihds_balance"
-version = "0.2.0"
+version = "0.3.0"
 description = "Integrated and harmonized open datasets and analysis toolkit for human quiet-standing balance"
 readme = "README.md"
 license = "MIT"
@@ -69,6 +69,11 @@ dev = [
     "pytest-xdist>=3.6",
     "ruff>=0.9",
 ]
+paper = [
+    "ihds-balance[plot]",
+    "marimo>=0.26.0",
+    "pyyaml>=6.0",
+]
 notebook = [
     "ihds-balance[ingest]",
     "marimo>=0.26.0",
@@ -98,3 +103,4 @@ ignore = ["E501"]
 [tool.ruff.lint.per-file-ignores]
 "notebooks/*.py" = ["B018", "B905", "E741"]
 "examples/*.py" = ["B018", "B905", "E741"]
+"paper/*.py" = ["B018", "B905", "E741"]

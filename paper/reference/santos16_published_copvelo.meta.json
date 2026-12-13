@@ -1,0 +1,14 @@
+{
+  "source_dataset": "santos16",
+  "source_doi": "10.6084/m9.figshare.3394432.v2",
+  "source_license": "CC-BY-4.0",
+  "source_file": "BDSinfoCOP.txt",
+  "source_file_bytes": 821924,
+  "source_file_sha256": "735f96325a75240ac7015b6fd580d8c3698788e868747e68da31ed0179988e45",
+  "columns": {
+    "trial": "Trial identifier (BDS00001..BDS01930)",
+    "cop_velo_cm_s": "Published 2D COP mean velocity in cm/s (COPvelo)"
+  },
+  "n_trials": 1930,
+  "csv_sha256": "400d2b8faf2d041c4195d64eae871fd4f5d787b23de48898b5cb59004e6d1960"
+}

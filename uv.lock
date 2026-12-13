@@ -659,7 +659,7 @@ wheels = [
 
 [[package]]
 name = "ihds-balance"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 default-groups = ["dev", "notebook"]
 dependencies = [
@@ -696,6 +696,11 @@ notebook = [
     { name = "marimo" },
     { name = "markdown" },
 ]
+paper = [
+    { name = "ihds-balance", extra = ["plot"] },
+    { name = "marimo" },
+    { name = "pyyaml" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -726,6 +731,11 @@ notebook = [
     { name = "ihds-balance", extras = ["ingest"] },
     { name = "marimo", specifier = ">=0.26.0" },
     { name = "markdown", specifier = ">=3.6" },
+]
+paper = [
+    { name = "ihds-balance", extras = ["plot"] },
+    { name = "marimo", specifier = ">=0.26.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
 ]
 
 [[package]]

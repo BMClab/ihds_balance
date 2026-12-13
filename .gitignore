@@ -5,6 +5,9 @@
 # Downloaded harmonized dataset (default output of scripts/download_harmonized.py)
 /ihds_harmonized/
 
+# Outputs of the manuscript analysis notebook (paper/paper_analysis.py)
+/paper/output/
+
 # Generated GitHub Pages site (built locally or in Actions by scripts/build_pages.py)
 /_site/
 .pages-build-*

@@ -5,7 +5,8 @@
 [![Zenodo Community](https://img.shields.io/badge/Zenodo-ihds--balance-blue?logo=zenodo)](https://zenodo.org/communities/ihds-balance)
 [![Harmonized Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021565.svg)](https://doi.org/10.5281/zenodo.25021565)
 [![Catalog Index DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021970.svg)](https://doi.org/10.5281/zenodo.25021970)
-[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25022884.svg)](https://doi.org/10.5281/zenodo.25022884)
+<!-- Concept DOI (resolves to the latest version); add the v0.3.0 version DOI once Zenodo archives the release -->
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25022883.svg)](https://doi.org/10.5281/zenodo.25022883)
 [![CI](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml/badge.svg)](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white)](pyproject.toml)
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
@@ -44,7 +45,7 @@ All data releases (`v1.0.0` / `v1.1.0`) are publicly archived under the **[`ihds
 | **Harmonized Standing Balance Dataset** (`v1.1.0`) | 17 datasets, 747 subject rows (`745` with retained records, `736` known unique canonical participants), 5,313 records (`5,295` `pool_include`), `features.parquet` + `features.csv` (101 columns) + `100 Hz` COP/GRF/CoM signals (`0.67 GB`) | `CC-BY-4.0` (compilation; original licenses retained) | [10.5281/zenodo.25021565](https://doi.org/10.5281/zenodo.25021565) | [10.5281/zenodo.24983198](https://doi.org/10.5281/zenodo.24983198) |
 | **Catalog & Release Index** (`v1.1.0`) | `catalog.json` (all 27 child DOIs & SHA-256s), `datasets.json`, `references.bib`, `participant_overlap.json`, `public_privacy_policy.json` | `CC-BY-4.0` | [10.5281/zenodo.25021970](https://doi.org/10.5281/zenodo.25021970) | [10.5281/zenodo.24983930](https://doi.org/10.5281/zenodo.24983930) |
 | **26 Integrated Public Datasets** (`v1.0.0` / `v1.1.0`) | One flat Zenodo record per dataset (`15.65 GB`, `197` files), preserving native sampling rates and auxiliary modalities | Original (`17 CC-BY-4.0`, `7 CC0-1.0`, `2 ODC-BY-1.0`) | See [Included datasets](#included-datasets) | See [zenodo_releases.json](catalog/zenodo_releases.json) |
-| **Software & Pipeline Repository** (`v0.2.0`) | `ihds_balance` Python package, 26 integration notebooks, harmonization pipeline, benchmarks, tests, and tutorial notebooks | `MIT` | [10.5281/zenodo.25022884](https://doi.org/10.5281/zenodo.25022884) | [10.5281/zenodo.25022883](https://doi.org/10.5281/zenodo.25022883) |
+| **Software & Pipeline Repository** (`v0.3.0`) | `ihds_balance` Python package, 26 integration notebooks, harmonization pipeline, benchmarks, tests, tutorial notebooks, and the manuscript analysis notebook | `MIT` | *Pending Zenodo archive* | [10.5281/zenodo.25022883](https://doi.org/10.5281/zenodo.25022883) |
 
 ---
 
@@ -196,6 +197,7 @@ Beyond data loading, `ihds_balance` provides a tested, zero-`pandas` analysis to
 | **Duration Windowing** ([windowing.py](src/ihds_balance/windowing.py)) | `slice_signals`, `compute_windowed_features` | Clock-validated equal-duration window extraction (`start`/`center`/`end` anchors, exact sample count) to remove recording-length bias in sway area, range, and path length |
 | **Sway Features & Presets** ([features.py](src/ihds_balance/features.py)) | `compute_features`, `FEATURE_METADATA`, `romberg_quotient`, `surface_ratio`, `anthropometric_normalize`, `convert_feature_units`, plus 40+ flat single-feature functions | Literature presets (`core`, `prieto96` [Welch adaptation with optional `prieto_band_strict=True` for Prieto's 0.15–5 Hz band], `quijoux21` benchmarked against Quijoux Table 7 on `santos16`, `yamamoto15`, `nonlinear` SDA/DFA/SampEn/MSE, `all`), variant parameters, paired ratios, and complete metadata dictionary |
 | **IPD Confidence Assessment** ([confidence.py](src/ihds_balance/confidence.py)) | `dataset_confidence_table`, `assess_cohort_confidence` | CINeMA/GRADE-inspired multi-dataset pooling diagnostics: REML + modified HKSJ 95% CI, 95% dataset-mean prediction interval, I², τ/σ_within, dominance, LODO sensitivity, indirectness, and direct-vs-indirect coherence |
+| **Protocol Effects** ([protocol.py](src/ihds_balance/protocol.py)) | `protocol_table`, `build_subject_cohort`, `summarize_by_dataset`, `run_meta_contrast`, `analyze_protocol_effects` | Joins the 26-dataset protocol registry (instruction, foot placement, stance width) to equal-duration subject-level COP features and fits pre-specified single-moderator REML + modified HKSJ meta-regressions with Benjamini–Hochberg adjustment (exploratory between-study associations) |
 | **Optional Plotting** ([plotting.py](src/ihds_balance/plotting.py)) | `plot_stabilogram`, `plot_sway_timeseries_psd`, `plot_sway_density`, `plot_sda`, `plot_cohort_forest`, `plot_normative_by_age` | Optional `matplotlib` visualizers (`[plot]` extra; never imported by core modules) |
 
 ### Interactive Tutorial Notebooks
@@ -232,7 +234,7 @@ IHDS Balance follows a **"Cite Both"** attribution policy: if you use the datase
 
 ### 2. Software Repository (Zenodo archive)
 
-> Duarte, M., & Watanabe, R. (2026). *IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit* (Version 0.2.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25022884> (Concept DOI: <https://doi.org/10.5281/zenodo.25022883>) · <https://github.com/BMClab/ihds_balance>
+> Duarte, M., & Watanabe, R. (2026). *IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit* (Version 0.3.0) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25022883> · <https://github.com/BMClab/ihds_balance>
 
 *(BibLaTeX `@software` / `@dataset` entries are shown below; for classic BibTeX, replace the entry type with `@misc`.)*
 
@@ -240,11 +242,11 @@ IHDS Balance follows a **"Cite Both"** attribution policy: if you use the datase
 @software{ihds_balance_code,
   author    = {Duarte, Marcos and Watanabe, Renato},
   title     = {{IHDS Balance}: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit},
-  version   = {0.2.0},
+  version   = {0.3.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25022884},
-  url       = {https://doi.org/10.5281/zenodo.25022884}
+  doi       = {10.5281/zenodo.25022883},
+  url       = {https://doi.org/10.5281/zenodo.25022883}
 }
 ```
 
@@ -358,13 +360,14 @@ Status legend: **Integrated** = standardized into typed Parquet tables and publi
 
 | Path | Content |
 |---|---|
-| [src/ihds_balance/](src/ihds_balance/) | Analysis toolkit (`data.py`, `query.py`, `confidence.py`, `windowing.py`, `features.py`, `plotting.py`) and curation pipeline (`integration.py`, `public_export.py`, `signal_processing.py`, `harmonization.py`, `zenodo_publish.py`, `cli.py`) |
+| [src/ihds_balance/](src/ihds_balance/) | Analysis toolkit (`data.py`, `query.py`, `confidence.py`, `windowing.py`, `features.py`, `protocol.py`, `plotting.py`) and curation pipeline (`integration.py`, `public_export.py`, `signal_processing.py`, `harmonization.py`, `zenodo_publish.py`, `cli.py`) |
 | [examples/](examples/) | 7 runnable [marimo](https://marimo.io) tutorial notebooks (`00_polars_for_pandas_users.py` – `06_protocol_instruction_and_foot_placement.py`) |
 | [notebooks/](notebooks/) | 26 [marimo](https://marimo.io) integration notebooks (`*_integration.py`), one per included dataset |
 | [catalog/](catalog/) | Machine-readable registries: [datasets.json](catalog/datasets.json), [protocol_metadata.json](catalog/protocol_metadata.json), [source_semantics.json](catalog/source_semantics.json), [qc_reasons.json](catalog/qc_reasons.json), [harmonization_map.json](catalog/harmonization_map.json), [participant_overlap.json](catalog/participant_overlap.json), [public_privacy_policy.json](catalog/public_privacy_policy.json), [zenodo_config.json](catalog/zenodo_config.json), [zenodo_releases.json](catalog/zenodo_releases.json) |
 | [scripts/download_harmonized.py](scripts/download_harmonized.py) & [scripts/build_pages.py](scripts/build_pages.py) | Standard-library Zenodo downloader with MD5 verification and GitHub Pages HTML/WASM notebook exporter |
 | [notebook-assets/](notebook-assets/) | Pure-Python wheel used by browser WASM (**Edit in browser** / **marimo.app**) and **molab** example sessions |
 | [tests/](tests/) | Unit, packaging, catalog-policy, privacy, and release-verification test suites |
+| [paper/](paper/) | Manuscript analysis notebook ([paper_analysis.py](paper/paper_analysis.py)) that regenerates every quantity, table, and figure reported in the IHDS Balance paper from the pinned harmonized release |
 | [benchmarks/](benchmarks/) | Storage, layout, cross-language interop (`R`, `MATLAB`), Quijoux Table 7 verification, and quiet-standing protocol-effects analysis ([analyze_protocol_effects.py](benchmarks/analyze_protocol_effects.py)) |
 | [docs/](docs/) | Design and methodology documentation: [harmonization_plan.md](docs/harmonization_plan.md), [technical_choices.md](docs/technical_choices.md), [privacy_review.md](docs/privacy_review.md), [zenodo_publishing_plan.md](docs/zenodo_publishing_plan.md), [toolkit_roadmap.md](docs/toolkit_roadmap.md), [protocol_effects_analysis.md](docs/protocol_effects_analysis.md) |
 | [references.bib](references.bib) | Complete BibTeX bibliography of all 26 included datasets and accompanying articles (`47 entries`, CrossRef/DataCite-verified) |

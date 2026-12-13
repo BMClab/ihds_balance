@@ -29,7 +29,7 @@ jobs:
       - name: Install dev dependencies and run ruff check
         run: |
           uv sync --python 3.12 --locked
-          uv run --python 3.12 ruff check src tests scripts notebooks examples benchmarks
+          uv run --python 3.12 ruff check src tests scripts notebooks examples benchmarks paper
 
   test:
     runs-on: ${{ matrix.os }}
@@ -70,7 +70,7 @@ jobs:
           MPLBACKEND=Agg uv run --python ${{ matrix.python-version }} pytest -q -rs tests/test_plotting.py tests/test_ci_fixture_e2e.py
       - name: Validate all marimo notebooks (examples and integrations)
         if: matrix.os == 'ubuntu-latest'
-        run: uv run --python ${{ matrix.python-version }} marimo check examples/*.py notebooks/*_integration.py
+        run: uv run --python ${{ matrix.python-version }} marimo check examples/*.py notebooks/*_integration.py paper/paper_analysis.py
       - name: Build wheel and smoke-test isolated install outside checkout
         shell: bash
         run: |

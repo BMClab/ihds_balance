@@ -3,7 +3,7 @@
 # dependencies = [
 #     "marimo>=0.26.0",
 #     "matplotlib>=3.9",
-#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/ihds_balance-0.2.0-py3-none-any.whl",
+#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/ihds_balance-0.3.0-py3-none-any.whl",
 # ]
 # ///
 
@@ -22,7 +22,7 @@ with app.setup:
     from scipy import optimize, stats
 
     import ihds_balance as ihds
-    from ihds_balance import _resources as ihds_resources
+    from ihds_balance import protocol as ihds_protocol
 
 
 @app.cell(hide_code=True)
@@ -110,39 +110,11 @@ def _():
 def _(protocol_df):
     h = ihds.load_harmonized()
 
-    # Strict baseline quiet-standing conditions (EO rigid, no secondary task / perturbation)
-    EO_RIGID_BASELINE = {
-        "aprigio21": {"pre_fatigue"},
-        "audiffren16": {"open_rigid"},
-        "bargiotas21": {"open_rigid"},
-        "boari21": {"med_on_rigid_open"},
-        "engel25": {"static_vr_tunnel_eyes_open"},
-        "hagio19": {"QSt"},
-        "laboissiere16": {"open_rigid"},
-        "leeuwis26": {"baseline"},
-        "lions16": {"free_stable"},
-        "mangalam25": {"rigid_none"},
-        "santos16": {"open_rigid"},
-        "santos17": {"open_rigid"},
-        "streepey21": {"WON"},
-        "wang20": {"quiet_baseline_Q1"},
-    }
-    LAB_FAMILY_MAP = {
-        "santos16": "bmclab_ufabc",
-        "santos17": "bmclab_ufabc",
-        "boari21": "bmclab_ufabc",
-        "audiffren16": "paris_cognac_g",
-        "bargiotas21": "paris_cognac_g",
-    }
-    FEATURE_COLS = (
-        "cop_rms_ap",
-        "cop_rms_ml",
-        "cop_ml_ap_ratio",
-        "cop_ellipse_area_95",
-        "cop_mean_vel_2d",
-        "cop_f_mean_ap",
-        "cop_f_mean_ml",
-    )
+    # Cohort definition, features, and statistics come from the toolkit (`ihds_balance.protocol`), the same
+    # code used by benchmarks/analyze_protocol_effects.py:
+    # - EO_RIGID_BASELINE_CONDITIONS: strict baseline conditions (EO rigid, no secondary task / perturbation)
+    # - LAB_FAMILY_MAP: known same-laboratory dataset families (leave-one-lab-out grouping)
+    FEATURE_COLS = ihds_protocol.FEATURE_COLS
     FEATURE_UNITS = {
         "cop_rms_ap": "mm",
         "cop_rms_ml": "mm",
@@ -153,68 +125,10 @@ def _(protocol_df):
         "cop_f_mean_ml": "Hz",
     }
 
-    hmap = ihds_resources.read_registry_json("harmonization_map.json")
-    axis_conf_df = pl.DataFrame(
-        [
-            {
-                "dataset": ds_id,
-                "cop_axis_verified": (
-                    ((cfg.get("cop") or {}).get("ml") or {}).get("axis_confidence") == "verified"
-                    and ((cfg.get("cop") or {}).get("ap") or {}).get("axis_confidence") == "verified"
-                ),
-            }
-            for ds_id, cfg in (hmap.get("harmonized_datasets") or {}).items()
-        ]
-    )
-
     def build_cohort(window_s: float, *, healthy_community_only: bool) -> pl.DataFrame:
-        cond_df = pl.DataFrame(
-            [{"dataset": ds, "condition_raw": c} for ds, cs in EO_RIGID_BASELINE.items() for c in cs]
-        )
-        rec = (
-            h.records.join(cond_df, on=["dataset", "condition_raw"], how="inner")
-            .join(h.subjects.select(["subject_id", "clinical_group", "age_years", "sex"]), on="subject_id", how="left")
-            .filter(
-                (pl.col("vision") == "open")
-                & (pl.col("surface") == "rigid")
-                & pl.col("pool_include")
-                & pl.col("has_cop_2d")
-                & (pl.col("duration_s") >= window_s - 0.05)
-            )
-        )
-        if healthy_community_only:
-            rec = rec.filter(pl.col("clinical_group").is_in(["healthy", "community_adult"]))
-
-        # Filter COP signals to selected record IDs BEFORE materialization (avoids loading all 37.8M rows)
-        cop_lf = h.signals("cop", record_ids=rec["record_id"].to_list())
-        win_df = ihds.compute_windowed_features(
-            rec,
-            cop_lf,
-            window_s=window_s,
-            mode="first",
-            preset="core",
-            on_error="skip",
-        )
-        trial_df = (
-            win_df.join(
-                rec.select(["record_id", "dataset", "subject_id", "clinical_group", "age_years", "sex"]),
-                on="record_id",
-                how="inner",
-            )
-            .with_columns((pl.col("cop_rms_ml") / pl.col("cop_rms_ap")).alias("cop_ml_ap_ratio"))
-            .drop_nulls(list(FEATURE_COLS))
-        )
-        return (
-            trial_df.group_by(["dataset", "subject_id", "clinical_group", "age_years", "sex"])
-            .agg([pl.col(c).median().alias(c) for c in FEATURE_COLS] + [pl.len().alias("n_trials")])
-            .join(protocol_df, on="dataset", how="left")
-            .join(axis_conf_df, on="dataset", how="left")
-            .with_columns(
-                pl.col("dataset")
-                .replace_strict(LAB_FAMILY_MAP, default=pl.col("dataset"))
-                .alias("lab_family")
-            )
-            .sort(["dataset", "subject_id"])
+        # One row per participant: median over eligible trials of each feature on the first `window_s` seconds
+        return ihds_protocol.build_subject_cohort(
+            h, protocol_df, window_s=window_s, healthy_community_only=healthy_community_only
         )
 
     df_hc30 = build_cohort(30.0, healthy_community_only=True)
@@ -387,79 +301,9 @@ def _(df_hc30, plt):
 
 @app.cell
 def _(FEATURE_COLS, df_all20, df_hc30, plt):
-    def bh_adjust(pvals: list[float | None]) -> list[float | None]:
-        idx = [i for i, p in enumerate(pvals) if p is not None and math.isfinite(p)]
-        m = len(idx)
-        out: list[float | None] = [None] * len(pvals)
-        if m == 0:
-            return out
-        ordered = sorted(idx, key=lambda i: float(pvals[i]))  # type: ignore[arg-type]
-        running = 1.0
-        for r_rev, i in enumerate(reversed(ordered)):
-            running = min(running, float(pvals[i]) * m / (m - r_rev))  # type: ignore[arg-type]
-            out[i] = min(1.0, running)
-        return out
-
-    def reml_hksj(y: np.ndarray, vi: np.ndarray, x: np.ndarray) -> dict[str, float]:
-        k = len(y)
-        X = np.column_stack([np.ones(k), x])
-        p = X.shape[1]
-        if k <= p or float(np.std(x)) < 1e-12 or np.linalg.matrix_rank(X) < p:
-            return {
-                "gmr": float("nan"),
-                "gmr_lo": float("nan"),
-                "gmr_hi": float("nan"),
-                "p_hksj": float("nan"),
-                "i2_res_pct": float("nan"),
-            }
-        scale_ref = float(np.var(y, ddof=1)) + float(np.mean(vi))
-        if scale_ref <= 0.0:
-            scale_ref = 1.0
-        yn = (y - float(np.mean(y))) / math.sqrt(scale_ref)
-        vn = vi / scale_ref
-
-        def neg_ll(tau2_n: float) -> float:
-            w = 1.0 / (vn + tau2_n)
-            XtWX = X.T @ (w[:, None] * X)
-            sign, logdet = np.linalg.slogdet(XtWX)
-            if sign <= 0:
-                return 1e12
-            b = np.linalg.solve(XtWX, X.T @ (w * yn))
-            r = yn - X @ b
-            return 0.5 * (float(np.sum(np.log(vn + tau2_n))) + float(logdet) + float(np.sum(w * r * r)))
-
-        res = optimize.minimize_scalar(neg_ll, bounds=(0.0, 100.0), method="bounded", options={"xatol": 1e-12})
-        if not res.success:
-            return {
-                "gmr": float("nan"),
-                "gmr_lo": float("nan"),
-                "gmr_hi": float("nan"),
-                "p_hksj": float("nan"),
-                "i2_res_pct": float("nan"),
-            }
-        tau2_n = float(res.x)
-        tau2 = 0.0 if neg_ll(0.0) <= neg_ll(tau2_n) else max(0.0, tau2_n) * scale_ref
-        w = 1.0 / (vi + tau2)
-        cov = np.linalg.inv(X.T @ (w[:, None] * X))
-        b = cov @ (X.T @ (w * y))
-        r = y - X @ b
-        df = k - p
-        q_res = float(np.sum(w * r * r))
-        se = math.sqrt(max(1.0, q_res / df) * float(cov[1, 1]))
-        t_stat = float(b[1]) / se if se > 0 else float("nan")
-        t_crit = float(stats.t.ppf(0.975, df))
-        w_fe = 1.0 / vi
-        P_fe = np.diag(w_fe) - (w_fe[:, None] * X) @ np.linalg.inv(X.T @ (w_fe[:, None] * X)) @ (X.T * w_fe[None, :])
-        tr_p = float(np.trace(P_fe))
-        s2_typ = df / tr_p if tr_p > 0 else float(np.mean(vi))
-        i2_res = 100.0 * tau2 / (tau2 + s2_typ) if (tau2 + s2_typ) > 0 else 0.0
-        return {
-            "gmr": math.exp(float(b[1])),
-            "gmr_lo": math.exp(float(b[1]) - t_crit * se),
-            "gmr_hi": math.exp(float(b[1]) + t_crit * se),
-            "p_hksj": float(2.0 * stats.t.sf(abs(t_stat), df)) if math.isfinite(t_stat) else float("nan"),
-            "i2_res_pct": i2_res,
-        }
+    # REML random-effects meta-regression with modified HKSJ t-test, and Benjamini-Hochberg adjustment
+    bh_adjust = ihds_protocol.bh_adjust
+    reml_hksj = ihds_protocol.reml_meta_regression
 
     def run_meta(
         df: pl.DataFrame,

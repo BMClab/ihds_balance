@@ -74,8 +74,10 @@ def test_invalid_ihds_repo_root_and_partial_checkout_raise(monkeypatch: pytest.M
         _resources.read_registry_text("harmonization_map.json")
 
 
-def test_public_api_and_cli_help_work_without_repo_checkout() -> None:
+def test_public_api_and_cli_help_work_without_repo_checkout(tmp_path, monkeypatch) -> None:
     """Simulate a standalone wheel install outside any git checkout."""
+    # Isolate from a harmonized release cached on this machine (signal-domain checks are then "not_assessed")
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "empty-cache"))
     with mock.patch.object(_resources, "optional_repo_root", return_value=None):
         ds_all = data.list_datasets()
         assert ds_all.height == 26
