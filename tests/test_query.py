@@ -572,6 +572,11 @@ def test_baseline_only_keeps_single_task_baseline_conditions() -> None:
         query.select_cohort(df.drop("condition_raw"), baseline_only=True, deduplicate_overlaps="none")
 
 
+class _FakeDonor:
+    def __init__(self, verified: bool, location: str = "somewhere") -> None:
+        self.info = type("Info", (), {"content_verified": verified, "location": location})()
+
+
 def test_covariate_donor_prefers_local_copy_and_downloads_only_requested_tables(monkeypatch) -> None:
     calls: list[dict] = []
 
@@ -579,13 +584,13 @@ def test_covariate_donor_prefers_local_copy_and_downloads_only_requested_tables(
         calls.append({"dataset": dataset, "source": source, **kw})
         if source == "local":
             raise FileNotFoundError("no local export")
-        return "donor"
+        return _FakeDonor(True)
 
     monkeypatch.setattr(query.ihds_data, "load_dataset", fake_load)
     out = query._load_covariate_donor(
         "boari21", source="auto", tables=("trials", "subjects"), cache_dir=None, repo_root=None, download=True
     )
-    assert out == "donor"
+    assert out.info.content_verified
     assert [c["source"] for c in calls] == ["local", "auto"]
     assert calls[1]["download"] is True and calls[1]["tables"] == ("trials", "subjects")
 
@@ -594,3 +599,26 @@ def test_covariate_donor_prefers_local_copy_and_downloads_only_requested_tables(
         "boari21", source="auto", tables=("trials",), cache_dir=None, repo_root=None, download=False
     )
     assert len(calls) == 1 and "download" not in calls[0]
+
+
+def test_covariate_donor_never_uses_modified_local_copy_for_verified_runs(monkeypatch) -> None:
+    """A local donor that differs from the pinned release must not feed a verified run."""
+    calls: list[dict] = []
+
+    def fake_load(dataset, source="auto", **kw):
+        calls.append({"source": source, **kw})
+        # The local export exists but does not match the pinned checksums; the cache download does
+        return _FakeDonor(verified=bool(kw.get("download")), location=f"{source}")
+
+    monkeypatch.setattr(query.ihds_data, "load_dataset", fake_load)
+    kw = {"tables": ("trials",), "cache_dir": None, "repo_root": None}
+
+    ds = query._load_covariate_donor("boari21", source="auto", download=True, require_verified=True, **kw)
+    assert ds.info.content_verified
+    assert [c["source"] for c in calls] == ["local", "auto"] and calls[1]["download"] is True
+
+    # Without download the modified copy is the only candidate: publication runs must stop
+    with pytest.raises(ValueError, match="not checksum-verified"):
+        query._load_covariate_donor("boari21", source="auto", download=False, require_verified=True, **kw)
+    # Exploratory use is unchanged
+    assert not query._load_covariate_donor("boari21", source="auto", download=False, **kw).info.content_verified

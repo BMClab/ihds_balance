@@ -945,7 +945,9 @@ def _(SCRIPT_DIR, features, harmonized, hashlib, ib, json, mo, pl, records, repo
     bench_stats = {
         "quijoux_n_outside": int(_q_out.height),
         "quijoux_n_spectral": int(_q_spec.height),
-        "quijoux_spectral_scale": f"{1.0 / float(_q_spec['sd_ratio'].median()):.0f}",
+        # Published-to-computed SD ratio from unrounded values, reported to the nearest ten ("about 60-fold")
+        "quijoux_spectral_scale": f"{round(float((_q_spec['pub_sd'] / _q_spec['obs_sd']).median()), -1):.0f}",
+        "quijoux_n_reference": int(_q_df.height),
         "quijoux_zc_sd_range": f"{_q_zc_abs.min():.1f}–{_q_zc_abs.max():.1f}",
         "quijoux_fd_sd": f"{abs(float(_q_fd['std_diff_sd'][0])):.1f}",
         "quijoux_n_sda": int(_q_sda.height),
@@ -1083,6 +1085,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         covariates=("medication_state",),
         repo_root=repo_root,
         download=True,
+        require_verified=True,
     )
     _rq_boari_on = _rq_boari.filter(pl.col("medication_state") == "on")
     _rq_clean = pl.concat([_rq_other, _rq_boari_on], how="vertical_relaxed")
@@ -1115,6 +1118,7 @@ def _(features, harmonized, ib, mo, overlap_registry, pl, records, repo_root):
         covariates=("medication_state",),
         repo_root=repo_root,
         download=True,
+        require_verified=True,
     )
     _sr_boari_on = _sr_boari.filter(pl.col("medication_state") == "on")
     _sr_clean = pl.concat([_sr_other, _sr_boari_on], how="vertical_relaxed")
@@ -1738,7 +1742,7 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
             *_rows,
             "",
             ": Exploratory univariable meta-regressions of COP features on dataset-level protocol factors in the "
-            "primary cohort (healthy and community adults, first 30 s, eyes open, rigid surface). Ratios are "
+            "primary cohort (healthy and community participants, first 30 s, eyes open, rigid surface). Ratios are "
             "geometric mean ratios of the first level to the second; *P* values use the modified Knapp–Hartung "
             "adjustment and *q* values the Benjamini–Hochberg adjustment across the seven features tested per "
             "contrast (four shown). RMS, root-mean-square displacement. "
@@ -1916,6 +1920,7 @@ def _(TABLES_DIR, harmonized, hashlib, json, mo, pl, repo_root):
         # Cohorts
         "hc_k": _hc["n_datasets"],
         "hc_n": _hc["n_subjects"],
+        "hc_n_age_missing": _hc["n_subjects"] - _hc["n_age_known"],
         "all_k": _al["n_datasets"],
         "all_n": _al["n_subjects"],
         # Primary cohort
@@ -3002,6 +3007,7 @@ def _(
         covariates=("medication_state",),
         repo_root=repo_root,
         download=True,
+        require_verified=True,
     )
     # Non-clinical reference strata: single-task baseline conditions only (as in the pooled analyses)
     _eo_ref = ib.filter_records(
@@ -3674,7 +3680,7 @@ def _(
         f"| Paired Romberg quotient (EC / EO, rigid `cop_mean_vel_2d`) | {_a['rq_n_datasets']} / N = {_a['rq_n_subjects']:,} | Median {_a['rq_vel_median']:.2f} (IQR {_a['rq_vel_q25']:.2f}–{_a['rq_vel_q75']:.2f}) | Consistent visual-removal destabilization |",
         f"| Paired surface ratio (foam / rigid, EO `cop_mean_vel_2d`) | {_a['sr_n_datasets']} / N = {_a['sr_n_subjects']:,} | Median {_a['sr_vel_median']:.2f} (IQR {_a['sr_vel_q25']:.2f}–{_a['sr_vel_q75']:.2f}) | Consistent compliant-surface destabilization |",
         f"| Baseline EO rigid `cop_mean_vel_2d` (REML+HKSJ, full $T$) | {_a['pool_vel_k']} / N = {_a['pool_vel_n']:,} | {_a['pool_vel_est']:.2f} mm/s (95% CI {_a['pool_vel_ci_lo']:.2f}–{_a['pool_vel_ci_hi']:.2f}; PI {_a['pool_vel_pi_lo']:.2f}–{_a['pool_vel_pi_hi']:.2f}) | $I^2$ = {_a['pool_vel_i2']:.1f}%, $\\tau/\\sigma$ = {_a['pool_vel_tau_ratio']:.2f} (high lab heterogeneity) |",
-        f"| Meta-regression of baseline velocity on acquisition descriptors | {_a['pool_vel_k']} / N = {_a['pool_vel_n']:,} | $R^2$ = {metareg_stats['vel']['fs']['r2']:.0f}% (sampling frequency), {metareg_stats['vel']['lpf']['r2']:.0f}% (upstream filter), {metareg_stats['vel']['dur']['r2']:.0f}% (duration), all $P \\ge$ {metareg_stats['vel']['min_p_str']} | Recorded acquisition descriptors do not explain velocity heterogeneity |",
+        f"| Meta-regression of baseline velocity on acquisition descriptors | {_a['pool_vel_k']} / N = {_a['pool_vel_n']:,} | $R^2$ = {metareg_stats['vel']['fs']['r2']:.0f}% (sampling frequency), {metareg_stats['vel']['lpf']['r2']:.0f}% (upstream filter), {metareg_stats['vel']['dur']['r2']:.0f}% (duration), all $P \\ge$ {metareg_stats['vel']['min_p_str']} | No clear association detected with the recorded acquisition descriptors |",
         f"| Baseline EO rigid `cop_ellipse_area_95` (unmatched 30–310 s) | {_a['pool_vel_k']} / N = {_a['pool_vel_n']:,} | {_a['pool_area_unmatched_est']:.1f} mm² (95% CI {_a['pool_area_unmatched_ci_lo']:.1f}–{_a['pool_area_unmatched_ci_hi']:.1f}) | $\\tau/\\sigma$ = {_a['pool_area_unmatched_tau']:.2f}; indirectness: major concerns |",
         f"| Baseline EO rigid `cop_ellipse_area_95` (matched first 20 s) | {_a['pool_vel_k']} / N = {_a['pool_vel_n']:,} | {_a['pool_area_matched_est']:.1f} mm² (95% CI {_a['pool_area_matched_ci_lo']:.1f}–{_a['pool_area_matched_ci_hi']:.1f}) | $\\tau/\\sigma$ = {_a['pool_area_matched_tau']:.2f}; center 20 s {_a['pool_area_center_est']:.1f}, end 20 s {_a['pool_area_end_est']:.1f} mm² |",
     ]
@@ -3823,7 +3829,8 @@ def _(
             **{
                 _k: _b[_k]
                 for _k in (
-                    "quijoux_n_outside", "quijoux_n_spectral", "quijoux_spectral_scale", "quijoux_zc_sd_range",
+                    "quijoux_n_reference", "quijoux_n_outside", "quijoux_n_spectral", "quijoux_spectral_scale",
+                    "quijoux_zc_sd_range",
                     "quijoux_fd_sd", "quijoux_n_sda", "quijoux_sda_sd_range",
                 )
             },

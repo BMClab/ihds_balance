@@ -643,7 +643,7 @@ def _(FEATURE_COLS, FEATURE_UNITS, df_all20, df_hc30, plt):
             ("CART (depth 3)", lambda: SimpleCART(3, 8)),
         ):
             lodo_ds_auc, lodo_p, lodo_subj_auc = run_group_cv(factory, X, y, ds)
-            lolo_lab_auc, lolo_p, _ = run_group_cv(factory, X, y, labs)
+            lolo_lab_auc, lolo_p, lolo_subj_auc = run_group_cv(factory, X, y, labs)
 
             # Repeated (5x) naive 5-fold subject CV
             naive_aucs = []
@@ -677,6 +677,7 @@ def _(FEATURE_COLS, FEATURE_UNITS, df_all20, df_hc30, plt):
                     "lolo_lab_auc": round(lolo_lab_auc, 3) if lolo_lab_auc is not None else None,
                     "lolo_p_exact": round(lolo_p, 4) if lolo_p is not None else None,
                     "lodo_subj_auc": round(lodo_subj_auc, 3) if lodo_subj_auc is not None else None,
+                    "lolo_subj_auc": round(lolo_subj_auc, 3) if lolo_subj_auc is not None else None,
                     "naive5fold_5x_auc": round(float(np.mean(naive_aucs)), 3) if naive_aucs else None,
                 }
             )
@@ -741,8 +742,13 @@ def _(FEATURE_COLS, FEATURE_UNITS, df_all20, df_hc30, plt):
             mo.md(
                 "## 4. Logistic Regression & CART Decision Trees: LODO vs. LOLO vs. Naive 5-Fold CV\n\n"
                 "Grouping known same-laboratory studies (`santos16` + `santos17` + `boari21` as `bmclab_ufabc`) "
-                "shows that apparent LODO dataset AUC drops under Leave-One-Lab-Out (LOLO) and verified-axis "
-                "sensitivity, whereas naive 5-fold subject CV remains inflated (`0.73–0.77`) via dataset-identity leakage."
+                "lowers the apparent LODO dataset AUC under Leave-One-Lab-Out (LOLO). The dataset-level and "
+                "laboratory-level AUCs are computed over held-out group means and are not directly comparable with "
+                "the participant-level AUC of naive 5-fold subject CV; compare the participant-level columns "
+                "(`naive5fold_5x_auc`, `lodo_subj_auc`, `lolo_subj_auc`) instead. Discrimination falls toward chance "
+                "as the held-out unit grows from participants to datasets to laboratories, which is what reliance "
+                "on dataset-specific characteristics would produce, although the comparison alone does not "
+                "establish it. The exact *p*-values treat cross-validated scores as independent and are descriptive only."
             ),
             cv_df,
             fig3,

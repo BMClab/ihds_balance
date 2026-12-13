@@ -879,16 +879,32 @@ def _load_covariate_donor(
     cache_dir: Path | None,
     repo_root: Path | None,
     download: bool,
+    require_verified: bool = False,
 ) -> ihds_data.IntegratedDataset:
-    """Open a donor dataset, preferring a verified local copy and downloading only ``tables`` if asked."""
+    """Open a donor dataset, preferring a checksum-verified local copy and downloading only ``tables`` if asked.
+
+    With ``download=True`` a local copy that does not match the pinned release is never used: the
+    requested tables are fetched into the checksum-verified cache instead. With
+    ``require_verified=True`` a donor whose content is not checksum-verified raises ``ValueError``.
+    """
+    ds: ihds_data.IntegratedDataset | None = None
     if download and source == "auto":
         try:
-            return ihds_data.load_dataset(dataset, source="local", cache_dir=cache_dir, repo_root=repo_root)
+            ds = ihds_data.load_dataset(dataset, source="local", cache_dir=cache_dir, repo_root=repo_root)
         except FileNotFoundError:
-            return ihds_data.load_dataset(
+            ds = None
+        if ds is None or not ds.info.content_verified:
+            ds = ihds_data.load_dataset(
                 dataset, source="auto", cache_dir=cache_dir, repo_root=repo_root, download=True, tables=tables
             )
-    return ihds_data.load_dataset(dataset, source=source, cache_dir=cache_dir, repo_root=repo_root)
+    else:
+        ds = ihds_data.load_dataset(dataset, source=source, cache_dir=cache_dir, repo_root=repo_root)
+    if require_verified and not ds.info.content_verified:
+        raise ValueError(
+            f"Covariate donor {dataset!r} at {ds.info.location!r} is not checksum-verified against the pinned "
+            "release. Pass download=True to use the verified cache, or drop require_verified for exploratory work."
+        )
+    return ds
 
 
 def attach_integrated_covariates(
@@ -915,12 +931,15 @@ def attach_integrated_covariates(
     cache_dir: Path | None = None,
     repo_root: Path | None = None,
     download: bool = False,
+    require_verified: bool = False,
 ) -> tuple[pl.DataFrame, dict[str, dict[str, int]]]:
     """Join dataset-specific clinical & physical-activity covariates from public integrated releases.
 
     With ``download=True`` the few small donor tables (``trials``/``subjects``, tens of kB) are
     downloaded once into the checksum-verified cache and reused offline afterwards, instead of
-    being read remotely from Zenodo on every call.
+    being read remotely from Zenodo on every call; a local copy that differs from the pinned release
+    is then ignored in favour of that cache. ``require_verified=True`` raises ``ValueError`` if any
+    donor table is not checksum-verified (use it together with ``download=True`` for publication runs).
 
     Enforces validated many-to-one joins (``validate="m:1"``), rejects colliding columns, accepts
     either ``"auto"``/``"local"``/``"zenodo"``, a root directory containing per-dataset folders,
@@ -958,6 +977,7 @@ def attach_integrated_covariates(
             cache_dir=cache_dir,
             repo_root=repo_root,
             download=download,
+            require_verified=require_verified,
         )
         t16 = ds16.table("trials", lazy=False)
         assert isinstance(t16, pl.DataFrame)
@@ -983,6 +1003,7 @@ def attach_integrated_covariates(
             cache_dir=cache_dir,
             repo_root=repo_root,
             download=download,
+            require_verified=require_verified,
         )
         t17 = ds17.table("trials", lazy=False)
         assert isinstance(t17, pl.DataFrame)
@@ -1009,6 +1030,7 @@ def attach_integrated_covariates(
             cache_dir=cache_dir,
             repo_root=repo_root,
             download=download,
+            require_verified=require_verified,
         )
         t21 = ds21.table("trials", lazy=False)
         s21 = ds21.table("subjects", lazy=False)
