@@ -5,9 +5,8 @@ message: >-
   (see ihds_balance.cite() and ihds_balance.export_bibtex()).
 title: "IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Analysis Toolkit"
 type: software
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-14
-doi: 10.5281/zenodo.25175991
 license: MIT
 repository-code: "https://github.com/BMClab/ihds_balance"
 url: "https://zenodo.org/communities/ihds-balance"

@@ -1,6 +1,6 @@
 [project]
 name = "ihds_balance"
-version = "0.3.0"
+version = "0.3.1"
 description = "Integrated and harmonized open datasets and analysis toolkit for human quiet-standing balance"
 readme = "README.md"
 license = "MIT"

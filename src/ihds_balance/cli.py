@@ -205,7 +205,7 @@ def _cmd_sync_zenodo(argv: list[str], root: Path) -> int:
         client = zp.InvenioRDMClient(
             base_url=str(config["environments"][args.env]["base_url"]),
             token=token,
-            user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+            user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
         )
 
     failures = 0
@@ -346,7 +346,7 @@ def _cmd_publish_zenodo(argv: list[str], root: Path) -> int:
     client = zp.InvenioRDMClient(
         base_url=str(config["environments"][args.env]["base_url"]),
         token=token,
-        user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+        user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
     )
 
     failures = 0
@@ -472,7 +472,7 @@ def _cmd_publish_index(argv: list[str], root: Path) -> int:
             client = zp.InvenioRDMClient(
                 base_url=str(config["environments"][args.env]["base_url"]),
                 token=token,
-                user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+                user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
             )
 
         sync_res = zp.sync_record(
@@ -574,7 +574,7 @@ def _cmd_backfill_ispartof(argv: list[str], root: Path) -> int:
     client = zp.InvenioRDMClient(
         base_url=str(config["environments"][args.env]["base_url"]),
         token=token,
-        user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+        user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
     )
 
     failures = 0
@@ -683,7 +683,7 @@ def _cmd_attach_community(argv: list[str], root: Path) -> int:
     client = zp.InvenioRDMClient(
         base_url=str(config["environments"][args.env]["base_url"]),
         token=token,
-        user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+        user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
     )
     failures = 0
     for kind, target, entry in targets:
@@ -794,7 +794,7 @@ def _cmd_audit_zenodo(argv: list[str], root: Path) -> int:
     client = zp.InvenioRDMClient(
         base_url=str(config["environments"][args.env]["base_url"]),
         token=None,
-        user_agent=str(config.get("user_agent", "ihds_balance/0.3.0")),
+        user_agent=str(config.get("user_agent", "ihds_balance/0.3.1")),
         min_request_interval_s=1.1,
     )
 

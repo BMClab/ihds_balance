@@ -3,7 +3,7 @@
   "project_name": "IHDS Balance",
   "project_subtitle": "Integrated and Harmonized Dataset of Standing Balance",
   "community_slug": "ihds-balance",
-  "user_agent": "ihds_balance/0.3.0 (BMClab; https://github.com/BMClab/ihds_balance)",
+  "user_agent": "ihds_balance/0.3.1 (BMClab; https://github.com/BMClab/ihds_balance)",
   "creators": [
     {
       "person_or_org": {
