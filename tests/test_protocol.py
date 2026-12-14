@@ -162,6 +162,9 @@ def test_analyze_protocol_effects_reproduces_archived_benchmark() -> None:
         h = ihds.load_harmonized()
     except Exception as exc:  # pragma: no cover - offline CI without cached release
         pytest.skip(f"Pinned harmonized release unavailable: {exc}")
+    if str(h.info.location).startswith(("http://", "https://")):
+        # Streaming the signal tables from Zenodo exceeds its request rate limit on CI runners
+        pytest.skip("Pinned harmonized release is not available locally or in the cache")
     archived = json.loads(ARCHIVED.read_text(encoding="utf-8"))
     if archived["provenance"]["harmonized_version"] != h.info.version:  # pragma: no cover
         pytest.skip("Archived benchmark was computed on a different harmonized release")
