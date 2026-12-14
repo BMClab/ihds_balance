@@ -7,6 +7,7 @@ title: "IHDS Balance: Integrated and Harmonized Standing Balance Dataset and Ana
 type: software
 version: 0.3.1
 date-released: 2026-12-14
+doi: 10.5281/zenodo.25180361
 license: MIT
 repository-code: "https://github.com/BMClab/ihds_balance"
 url: "https://zenodo.org/communities/ihds-balance"
