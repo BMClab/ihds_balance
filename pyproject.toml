@@ -56,7 +56,7 @@ Repository = "https://github.com/BMClab/ihds_balance"
 Issues = "https://github.com/BMClab/ihds_balance/issues"
 ZenodoCommunity = "https://zenodo.org/communities/ihds-balance"
 HarmonizedDataset = "https://doi.org/10.5281/zenodo.25021565"
-DatasetIndex = "https://doi.org/10.5281/zenodo.25021970"
+DatasetIndex = "https://doi.org/10.5281/zenodo.25175215"
 
 [dependency-groups]
 bench = [

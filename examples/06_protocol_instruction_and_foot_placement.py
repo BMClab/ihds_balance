@@ -3,7 +3,7 @@
 # dependencies = [
 #     "marimo>=0.26.0",
 #     "matplotlib>=3.9",
-#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/ihds_balance-0.3.0-py3-none-any.whl",
+#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/sha256/2b9f55da9623e3b51951b5956a805f95f8825fb74f1d1d4b45a66e1a834570c2/ihds_balance-0.3.0-py3-none-any.whl#sha256=2b9f55da9623e3b51951b5956a805f95f8825fb74f1d1d4b45a66e1a834570c2",
 # ]
 # ///
 
@@ -313,14 +313,12 @@ def _(FEATURE_COLS, df_all20, df_hc30, plt):
         col: str,
         pos_vals: set[str],
         neg_vals: set[str],
-        exclude_ds: set[str] | None = None,
     ) -> list[dict]:
-        sub_df = df.filter(~pl.col("dataset").is_in(sorted(exclude_ds))) if exclude_ds else df
         agg = [pl.len().alias("n")]
         for c in FEATURE_COLS:
             agg.extend([pl.col(c).log().mean().alias(f"{c}_m"), (pl.col(c).log().var(ddof=1) / pl.len()).alias(f"{c}_v")])
         ds = (
-            sub_df.group_by(["dataset", col])
+            df.group_by(["dataset", col])
             .agg(agg)
             .with_columns(
                 pl.when(pl.col(col).is_in(sorted(pos_vals)))
@@ -365,13 +363,12 @@ def _(FEATURE_COLS, df_all20, df_hc30, plt):
             neg_vals={"medium_standardized", "shoulder_width"},
         )
         + run_meta(
-            df_hc30,
+            df_hc30.filter(pl.col("cop_axis_verified")),
             cohort="healthy_community_30s",
             contrast="Stance S1: verified axes (no laboissiere16)",
             col="stance_width_category",
             pos_vals={"narrow"},
             neg_vals={"medium_standardized", "shoulder_width"},
-            exclude_ds={"laboissiere16"},
         )
         + run_meta(
             df_hc30,

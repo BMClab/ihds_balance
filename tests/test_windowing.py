@@ -342,8 +342,8 @@ def test_tk05_windowed_quijoux21_uses_scalar_mean_for_absolute_angle() -> None:
     assert math.isfinite(ang) and math.isclose(ang, 45.0, abs_tol=2.0)
 
 
-def test_claude_a3_a6_a7_lazy_slice_mode_validation_and_dup_records() -> None:
-    """Claude A-3 (lazy slice_signals with record_ids), A-6 (eager mode validation), A-7 (duplicate record_id dedup)."""
+def test_a3_a6_a7_lazy_slice_mode_validation_and_dup_records() -> None:
+    """A-3 (lazy slice_signals with record_ids), A-6 (eager mode validation), A-7 (duplicate record_id dedup)."""
     fs = 100.0
     n = 2500
     t = np.arange(n, dtype=np.float64) / fs

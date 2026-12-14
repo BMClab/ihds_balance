@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.resources as importlib_resources
+import json
 import tomllib
 from pathlib import Path
 from unittest import mock
@@ -119,6 +121,16 @@ def test_notebook_assets_wheel_in_sync_with_src_and_registry() -> None:
     whl_path = root / "notebook-assets" / f"ihds_balance-{ver}-py3-none-any.whl"
     assert whl_path.is_file(), f"Missing committed notebook wheel: {whl_path}"
 
+    digest = hashlib.sha256(whl_path.read_bytes()).hexdigest()
+    asset = Path("notebook-assets", "sha256", digest, whl_path.name)
+    assert (root / asset).read_bytes() == whl_path.read_bytes()
+    url = f"https://raw.githubusercontent.com/BMClab/ihds_balance/main/{asset.as_posix()}#sha256={digest}"
+    for example in (root / "examples").glob("0*.py"):
+        header = example.read_text(encoding="utf-8").split("# ///\n", 1)[0]
+        assert f'"ihds_balance @ {url}"' in header, example
+    for version in ("0.2.0", "0.3.0"):
+        assert (root / "notebook-assets" / f"ihds_balance-{version}-py3-none-any.whl").is_file()
+
     src_root = root / "src" / "ihds_balance"
     expected_members: dict[str, bytes] = {}
     for p in sorted(src_root.rglob("*")):
@@ -128,6 +140,9 @@ def test_notebook_assets_wheel_in_sync_with_src_and_registry() -> None:
         expected_members[rel] = p.read_bytes()
 
     with zipfile.ZipFile(whl_path) as zf:
+        prod = json.loads((root / "catalog" / "zenodo_releases.json").read_text(encoding="utf-8"))["prod"]
+        metadata = zf.read(f"ihds_balance-{ver}.dist-info/METADATA").decode()
+        assert f"Project-URL: DatasetIndex, https://doi.org/{prod['index']['version_doi']}" in metadata.splitlines()
         wheel_members = {
             name: zf.read(name)
             for name in zf.namelist()

@@ -572,7 +572,7 @@ def test_full_inveniordm_lifecycle_draft_publish_noop_meta_edit_new_version_inde
     oreilly_pub = next(d for d in pub_ds_json["datasets"] if d["id"] == "oreilly25")
     oreilly_dump = json.dumps(oreilly_pub)
     assert zp.public_export._OREILLY_UNMAPPED_PREFIX_RE.search(oreilly_dump) is None and "oreilly25_s01" in oreilly_dump
-    # Claude B3 / Codex B02: clinical label stripped from public Index participant_overlap.json
+    # Findings B3 and B02 from LLMs: clinical label stripped from public Index participant_overlap.json
     ov_pub_text = (idx_dir / "participant_overlap.json").read_text(encoding="utf-8")
     assert "parkinsonism" not in ov_pub_text.lower()
     assert "bargiotas21_disease" not in ov_pub_text
@@ -1414,8 +1414,8 @@ def test_codex_4_14_15_16_17_18_publish_and_validation_guards(tmp_path: Path) ->
         assert "Option-A public export" in caveat_blob and "dropped" in caveat_blob
 
 
-def test_claude_c1_c3_c4_c8_fingerprint_reexport_index_privacy_and_retries(tmp_path: Path):
-    """Regression tests for Claude C-1, C-3, C-4, and C-8."""
+def test_c1_c3_c4_c8_fingerprint_reexport_index_privacy_and_retries(tmp_path: Path):
+    """Regression tests for C-1, C-3, C-4, and C-8."""
     # --- C-3: Re-exported metadata.json (new exported_utc only) still passes constituent verification via content_fingerprint ---
     pub_root = tmp_path / "pub_c3"
     ds_dir = pub_root / "santos16"

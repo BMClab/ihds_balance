@@ -56,7 +56,7 @@ def test_select_cohort_missingness_and_post_filter_within_selection() -> None:
     sel_aud_within = query.select_cohort(h, datasets="audiffren16", deduplicate_overlaps="within_selection")
     assert sel_aud_within.coverage["n_matched_subjects"] > sel_aud_pool.coverage["n_matched_subjects"]
 
-    # Regression for Codex M1 / Claude M9: selecting fallers across audiffren16 & bargiotas21
+    # Regression for findings M1 and M9 from LLMs: selecting fallers across audiffren16 & bargiotas21
     # must deduplicate AFTER clinical filter so surviving audiffren16 fallers (whose bargiotas21
     # copies are labeled parkinsonian_syndrome, NOT elderly_faller) are NOT dropped!
     sel_fall_within = query.select_cohort(
@@ -490,8 +490,8 @@ def test_codex_1_2_3_23_overlap_cherian_and_local_covariates(monkeypatch: pytest
         )
 
 
-def test_claude_a4_a9_a10_a11_citation_year_age_bins_vocab_warning_and_bibtex_escape() -> None:
-    """Claude A-4 (publication_date before updated_utc), A-9 (stale age_group), A-10 (categorical warnings), A-11 (BibTeX path escape)."""
+def test_a4_a9_a10_a11_citation_year_age_bins_vocab_warning_and_bibtex_escape() -> None:
+    """A-4 (publication_date before updated_utc), A-9 (stale age_group), A-10 (categorical warnings), A-11 (BibTeX path escape)."""
     # A-4: publication_date takes precedence over updated_utc
     assert query._release_year({"publication_date": "2026-12-08", "updated_utc": "2028-01-05"}) == 2026
 
@@ -519,7 +519,7 @@ def test_claude_a4_a9_a10_a11_citation_year_age_bins_vocab_warning_and_bibtex_es
     assert query._bibtex_safe_path("/tmp/my_dir/100%/a{b}") == r"\detokenize{/tmp/my_dir/100%/a(b)}"
 
 
-def test_claude_a1_a3_a8_a9_a11_surface_vocab_age_bins_missing_and_guards() -> None:
+def test_a1_a3_a8_a9_a11_surface_vocab_age_bins_missing_and_guards() -> None:
     """A-1 (real surface vocab), A-3 (custom age_bins missingness), A-9 (n_dropped_overlap), A-11 (null subject / bad target_col)."""
     df = pl.DataFrame(
         {

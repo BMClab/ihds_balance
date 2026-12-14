@@ -23,7 +23,7 @@ def test_dataset_confidence_table_catalog_prefilter_ap_only_and_no_data() -> Non
     assert by_ds["bargiotas21"]["independence_domain_concern"] == "major_concerns"
     assert by_ds["santos16"]["independence_domain_concern"] == "some_concerns"
 
-    # Regression for Claude C3 / Codex M14: AP-only unverified polarity dataset (funato16) gets major_concerns!
+    # Regression for findings C3 and M14 from LLMs: AP-only unverified polarity dataset (funato16) gets major_concerns!
     assert by_ds["funato16"]["polarity_confidence"] == "ap_only:unverified"
     assert by_ds["funato16"]["coordinate_domain_concern"] == "major_concerns"
 
@@ -92,14 +92,14 @@ def test_assess_cohort_confidence_guards_reml_hksj_and_scale_invariance() -> Non
         assert math.isclose(r1.i2_pct, r2.i2_pct, abs_tol=1e-7)
         assert math.isclose(r1.tau_over_within_sd, r2.tau_over_within_sd, rel_tol=1e-7)
 
-    # 3. Regression for Claude C1: mixed EO/EC strata MUST raise by default!
+    # 3. Regression for C1: mixed EO/EC strata MUST raise by default!
     df_mixed = df_hom.with_columns(
         pl.when(pl.col("dataset") == "ds_0").then(pl.lit("closed")).otherwise(pl.lit("open")).alias("vision")
     )
     with pytest.raises(ValueError, match="mixes multiple 'vision' levels"):
         confidence.assess_cohort_confidence(df_mixed, "cop_mean_vel_2d")
 
-    # 4. Regression for Claude C2 / Codex C2: shared person across two datasets MUST raise by default!
+    # 4. Regression for finding C2 from both LLMs: shared person across two datasets MUST raise by default!
     df_dup = df_hom.with_columns(
         pl.when(pl.col("subject_id").is_in(["ds_0_s0", "ds_1_s0"]))
         .then(pl.lit("OV_1"))
@@ -311,7 +311,7 @@ def test_codex_3_8_13_null_person_registry_counts_and_cherian(monkeypatch: pytes
     assert ch["unknown_health_pct"] == 100.0
 
 
-def test_claude_a10_c5_reml_validation_determinism_and_excluded_datasets() -> None:
+def test_a10_c5_reml_validation_determinism_and_excluded_datasets() -> None:
     """A-10 & C-5: validate agg/tau2_method/contrast_levels up front, record excluded_datasets, and pin REML output."""
     # Exact symmetric k=3 known-answer problem: y = [10, 12, 14], equal within-study variance v_i = 1 -> mu == 12.0, tau2 == 3.0
     pooled = confidence._random_effects_pool(

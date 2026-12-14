@@ -175,20 +175,22 @@ def test_harmonized_release_manifest_schema_and_physics():
     assert "community_adult_with_disability" in cgroups["santos16"]
     assert "elderly_faller_label_conflict" in cgroups["audiffren16"]
 
-    # Direct santos16 harmonized features.parquet COPvelo parity against BDSinfoCOP.txt
-    bds_info = REPO / "datasets" / "Santos16" / "data" / "BDSinfoCOP.txt"
-    if bds_info.is_file():
-        import csv
 
-        with bds_info.open("r", encoding="utf-8-sig", newline="") as fh:
-            ref = {f"santos16__{r['Trial']}": float(r["COPvelo"]) for r in csv.DictReader(fh, delimiter="\t")}
-        obs = con.sql(
-            f"SELECT record_id, cop_mean_vel_2d / 10.0 FROM read_parquet('{hdir}/features.parquet') "
-            f"WHERE dataset = 'santos16'"
-        ).fetchall()
-        assert len(obs) == 1929
-        max_rel = max(abs(v - ref[rid]) / ref[rid] for rid, v in obs)
-        assert max_rel < 1e-12, f"Harmonized santos16 COPvelo parity drift: {max_rel:.3e}"
+
+def test_santos16_harmonized_velocity_reference(santos16_reference: Path) -> None:
+    import csv
+
+    hdir = _harmonized_dir()
+    con = duckdb.connect()
+    with santos16_reference.open("r", encoding="utf-8-sig", newline="") as fh:
+        ref = {f"santos16__{r['Trial']}": float(r["COPvelo"]) for r in csv.DictReader(fh, delimiter="\t")}
+    obs = con.sql(
+        f"SELECT record_id, cop_mean_vel_2d / 10.0 FROM read_parquet('{hdir}/features.parquet') "
+        f"WHERE dataset = 'santos16'"
+    ).fetchall()
+    assert len(obs) == 1929
+    max_rel = max(abs(v - ref[rid]) / ref[rid] for rid, v in obs)
+    assert max_rel < 1e-12, f"Harmonized santos16 COPvelo parity drift: {max_rel:.3e}"
 
 
 def _write_synthetic_public_export(
@@ -640,7 +642,7 @@ def test_codex_6_12_wang20_phase_labels_and_per_modality_min_fs(tmp_path: Path) 
     assert summary_m["physics_summary"]["mangalam25"]["skip_reasons"].get("com_below_min_fs") == 1
 
 
-def test_claude_c2_c9_mangalam_align_demean_and_strict_surface_height(tmp_path: Path):
+def test_c2_c9_mangalam_align_demean_and_strict_surface_height(tmp_path: Path):
     """C-2: Staggered COP/CoM clocks align to lag 0 and re-demean COP; C-9: unknown surface/height unit never silently defaults."""
     import math
 

@@ -1,6 +1,6 @@
 # Zenodo Publishing Architecture Decision (`ihds_balance`)
 
-*Status: **Adopted & Published in Production (`v1.0.0` 2026-12-08; `v1.1.0` update 2026-12-09)** · All 28 production records (`26` integrated datasets + `1` harmonized dataset [`10.5281/zenodo.25021565`] + `1` Catalog/Index [`10.5281/zenodo.25021970`]) are live under the [`ihds-balance` Zenodo Community](https://zenodo.org/communities/ihds-balance) ([catalog/zenodo_releases.json](../catalog/zenodo_releases.json)).*
+*Status: **Adopted & Published in Production (`v1.0.0` 2026-12-08; `v1.1.0` update 2026-12-09; Index `v1.2.0` 2026-12-14)** · All 28 production records (`26` integrated datasets + `1` harmonized dataset [`10.5281/zenodo.25021565`] + `1` Catalog/Index [`10.5281/zenodo.25175215`]) are live under the [`ihds-balance` Zenodo Community](https://zenodo.org/communities/ihds-balance) ([catalog/zenodo_releases.json](../catalog/zenodo_releases.json)).*
 
 ## 1. Decision Summary
 

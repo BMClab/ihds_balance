@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = [
 #     "marimo>=0.26.0",
-#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/ihds_balance-0.3.0-py3-none-any.whl",
+#     "ihds_balance @ https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/sha256/2b9f55da9623e3b51951b5956a805f95f8825fb74f1d1d4b45a66e1a834570c2/ihds_balance-0.3.0-py3-none-any.whl#sha256=2b9f55da9623e3b51951b5956a805f95f8825fb74f1d1d4b45a66e1a834570c2",
 # ]
 # ///
 

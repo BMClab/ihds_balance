@@ -431,8 +431,8 @@ def test_emscripten_remote_parquet_and_signals_pushdown(monkeypatch: pytest.Monk
     assert empty_cop.columns == expected_cop.columns
 
 
-def test_claude_a1_a2_local_download_rejection_and_symlink_support(tmp_path: Path) -> None:
-    """Claude A-1 (source='local' + download=True raises ValueError) & A-2 (symlinked Parquet files allowed)."""
+def test_a1_a2_local_download_rejection_and_symlink_support(tmp_path: Path) -> None:
+    """A-1 (source='local' + download=True raises ValueError) & A-2 (symlinked Parquet files allowed)."""
     with pytest.raises(ValueError, match="source='local' cannot be combined with download=True"):
         ihds_data.load_harmonized(source="local", download=True)
     with pytest.raises(ValueError, match="source='local' cannot be combined with download=True"):
@@ -456,7 +456,7 @@ def test_claude_a1_a2_local_download_rejection_and_symlink_support(tmp_path: Pat
         ihds_data._safe_local_resource_path(rel_dir, "C:records.parquet")
 
 
-def test_claude_a2_a6_chained_to_frame_and_scalar_record_id() -> None:
+def test_a2_a6_chained_to_frame_and_scalar_record_id() -> None:
     """A-2: Chained to_frame respects existing frame column; A-6: bare string record_ids works."""
     sig = pl.DataFrame({"record_id": ["r1", "r2"], "cop_ml": [3.5, -1.0], "cop_ap": [23.5, 4.0]})
     direct = ihds_data.to_frame(sig, "ap_ml_down_rhs", modality="cop")

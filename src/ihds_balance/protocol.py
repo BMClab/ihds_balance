@@ -105,7 +105,7 @@ META_CONTRASTS: tuple[dict[str, Any], ...] = (
         "col": "stance_width_category",
         "pos_vals": frozenset({"narrow"}),
         "neg_vals": _WIDER_STANCE,
-        "exclude_datasets": frozenset({"laboissiere16"}),
+        "require_verified_axis": True,
     },
     {
         "name": "stance_narrow_vs_wider_uncued",
@@ -266,8 +266,12 @@ def reml_meta_regression(y: np.ndarray, vi: np.ndarray, x: np.ndarray) -> dict[s
     tr_p = float(np.trace(P_fe))
     s2_typ = df / tr_p if tr_p > 0 else float(np.mean(vi))
     i2_res = 100.0 * tau2_res / (tau2_res + s2_typ) if (tau2_res + s2_typ) > 0 else 0.0
-    i2_q_res = max(0.0, 100.0 * (q_res - df) / q_res) if q_res > 0 else 0.0
-    r2_pct = max(0.0, 100.0 * (tau2_null - tau2_res) / tau2_null) if tau2_null > 1e-12 else 0.0
+    # Residual Q under the null of no between-study variance. Centering improves precision.
+    centered = y - y0
+    q_fixed = float(centered @ P_fe @ centered)
+    i2_q_res = max(0.0, 100.0 * (q_fixed - df) / q_fixed) if q_fixed > 0 else 0.0
+    # A null model on the zero-variance boundary has no heterogeneity to explain.
+    r2_pct = max(0.0, 100.0 * (tau2_null - tau2_res) / tau2_null) if tau2_null > 0.0 else 0.0
 
     return {
         "beta": beta1,
@@ -419,6 +423,7 @@ def run_meta_contrast(
     neg_vals: set[str],
     exclude_datasets: set[str] | None = None,
     override_pos_datasets: set[str] | None = None,
+    require_verified_axis: bool = False,
     round_output: bool = True,
 ) -> dict[str, Any]:
     """Run REML + HKSJ meta-regression across all 7 COP features with BH-FDR adjustment.
@@ -431,7 +436,7 @@ def run_meta_contrast(
     def _r(val: float | None, ndigits: int) -> float | None:
         return _finite_round(val, ndigits if round_output else 15)
 
-    sub = ds_tbl
+    sub = ds_tbl.filter(pl.col("cop_axis_verified")) if require_verified_axis else ds_tbl
     if exclude_datasets:
         sub = sub.filter(~pl.col("dataset").is_in(sorted(exclude_datasets)))
 
@@ -482,32 +487,16 @@ def run_meta_contrast(
 
 def run_meta_contrasts(ds_tbl: pl.DataFrame, *, round_output: bool = True) -> dict[str, dict[str, Any]]:
     """Run every contrast in :data:`META_CONTRASTS` on a dataset-level table, keyed by contrast name."""
-    out: dict[str, dict[str, Any]] = {}
-    for spec in META_CONTRASTS:
-        out[spec["name"]] = run_meta_contrast(
-            ds_tbl,
-            name=spec["name"],
-            col=spec["col"],
-            pos_vals=set(spec["pos_vals"]),
-            neg_vals=set(spec["neg_vals"]),
-            exclude_datasets=set(spec.get("exclude_datasets") or ()) or None,
-            override_pos_datasets=set(spec.get("override_pos_datasets") or ()) or None,
-            round_output=round_output,
-        )
-    return out
+    return {
+        spec["name"]: run_meta_contrast(ds_tbl, **spec, round_output=round_output)
+        for spec in META_CONTRASTS
+    }
 
 
 def _contrast_kwargs(name: str) -> dict[str, Any]:
     for spec in META_CONTRASTS:
         if spec["name"] == name:
-            return {
-                "name": name,
-                "col": spec["col"],
-                "pos_vals": set(spec["pos_vals"]),
-                "neg_vals": set(spec["neg_vals"]),
-                "exclude_datasets": set(spec.get("exclude_datasets") or ()),
-                "override_pos_datasets": set(spec.get("override_pos_datasets") or ()) or None,
-            }
+            return {**spec, "exclude_datasets": set(spec.get("exclude_datasets", ()))}
     raise KeyError(f"Unknown contrast {name!r}; available: {[s['name'] for s in META_CONTRASTS]}")
 
 

@@ -41,6 +41,18 @@ def test_reml_meta_regression_recovers_known_moderator_effect() -> None:
     assert 0.0 <= fit["r2_pct"] <= 100.0
 
 
+def test_residual_q_and_explained_heterogeneity_at_small_scales() -> None:
+    x = np.array([0, 0, 0, 1, 1, 1])
+    y = np.array([-1., 0., 1., 2., 3., 4.])
+    vi = np.full(6, 0.01)
+    fit = protocol.reml_meta_regression(y, vi, x)
+    assert fit["i2_q_res_pct"] == pytest.approx(99.0)
+    assert fit["r2_pct"] == pytest.approx(71.6332, abs=0.001)
+    scaled = protocol.reml_meta_regression(y * 1e-7, vi * 1e-14, x)
+    assert scaled["r2_pct"] == pytest.approx(fit["r2_pct"])
+    assert protocol.reml_meta_regression(np.zeros(6), vi, x)["r2_pct"] == 0.0
+
+
 def test_reml_meta_regression_is_invariant_to_outcome_scale() -> None:
     rng = np.random.default_rng(3)
     x = np.array([0, 0, 0, 1, 1, 1, 1], dtype=float)
@@ -114,6 +126,7 @@ def test_summarize_and_meta_contrasts_on_synthetic_cohort() -> None:
     res = protocol.run_meta_contrasts(ds_tbl)
     assert list(res) == [spec["name"] for spec in protocol.META_CONTRASTS]
 
+    assert res["stance_narrow_vs_wider_verified_axis"]["pos_datasets"] == ["b", "c"]
     stance = res["stance_narrow_vs_wider"]
     # 'self_selected' is neither narrow nor wider and must be dropped from the contrast
     assert (stance["k_total"], stance["k_pos"], stance["k_neg"], stance["n_subjects"]) == (5, 3, 2, 100)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import math
+import os
 from pathlib import Path
 
 import duckdb
@@ -51,13 +52,14 @@ def test_1d_and_2d_sway_features_analytical() -> None:
     assert f01["total_power"] > 0.40
 
 
-def test_santos16_bdsinfocop_velocity_exact_parity() -> None:
-    bds_info = REPO / "datasets" / "Santos16" / "data" / "BDSinfoCOP.txt"
+def test_santos16_bdsinfocop_velocity_exact_parity(santos16_reference: Path) -> None:
     pub_sig = REPO / "data" / "public_exports" / "santos16" / "santos16__signals.parquet"
-    if not (bds_info.is_file() and pub_sig.is_file()):
-        pytest.skip("datasets/Santos16 or data/public_exports/santos16 not present locally")
+    if not pub_sig.is_file():
+        if os.environ.get("IHDS_REQUIRE_ALL_RELEASES", "").lower() in {"1", "true", "yes"}:
+            pytest.fail(f"Missing required public signal table: {pub_sig}")
+        pytest.skip(f"Public signal table unavailable: {pub_sig}")
 
-    with bds_info.open("r", encoding="utf-8-sig", newline="") as fh:
+    with santos16_reference.open("r", encoding="utf-8-sig", newline="") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))[:10]
 
     con = duckdb.connect()
@@ -445,8 +447,8 @@ def test_codex_9_10_spectral_density_sum_separation_and_prieto_band() -> None:
     assert 0.9 <= float(p_strict["cop_f95_ap"]) <= 1.3  # strict 0.15-5 Hz paper band excludes 8 Hz component
 
 
-def test_claude_b1_b4_b5_b6_b7_sda_default_log_warn_fs_flag_kwargs_and_short_signals() -> None:
-    """Claude B-1 (quijoux21 chiari_independent default), B-4 (log unit warning), B-5 (DFA fs_sensitive), B-6 (prieto96 kwargs), B-7 (short SDC NaN)."""
+def test_b1_b4_b5_b6_b7_sda_default_log_warn_fs_flag_kwargs_and_short_signals() -> None:
+    """B-1 (quijoux21 chiari_independent default), B-4 (log unit warning), B-5 (DFA fs_sensitive), B-6 (prieto96 kwargs), B-7 (short SDC NaN)."""
     fs = 100.0
     t = np.arange(2000, dtype=np.float64) / fs
     ml = 3.0 * np.sin(2.0 * np.pi * 0.3 * t) + 0.5 * np.cos(2.0 * np.pi * 1.1 * t)
@@ -486,7 +488,7 @@ def test_claude_b1_b4_b5_b6_b7_sda_default_log_warn_fs_flag_kwargs_and_short_sig
     assert math.isnan(float(q_short["cop_sdc_mt"])) and math.isnan(float(y_short["cop_sdc_mt3"]))
 
 
-def test_claude_s3_s4_s5_s6_s9_c5_known_answers_and_paired_ratios() -> None:
+def test_s3_s4_s5_s6_s9_c5_known_answers_and_paired_ratios() -> None:
     """Known-answer tests (C-5) plus S-3, S-4, S-5, S-6, and S-9 regressions."""
     import polars as pl
     from scipy import stats

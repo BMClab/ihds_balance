@@ -1026,7 +1026,7 @@ def _assert_index_privacy_clean(public_paths: Sequence[Path]) -> None:
 
 
 def _sanitize_participant_overlap_for_index(raw_overlap: Mapping[str, Any]) -> dict[str, Any]:
-    """Strip clinical disease labels from the public Index copy of participant_overlap.json (Claude B3 / Codex B02)."""
+    """Strip clinical disease labels from the public Index copy of participant_overlap.json (LLMs, findings B3 and B02)."""
     doc = json.loads(json.dumps(raw_overlap))
     for item in doc.get("confirmed_overlaps", []):
         if not isinstance(item, dict):
@@ -2255,7 +2255,7 @@ def sync_record(
         draft_id = str(existing["draft_id"])
         live_draft = client.get_draft(draft_id)
         update_payload = json.loads(json.dumps(record_payload))
-        # Preserve reserved/registered pids and existing publication_date on PUT /draft (Claude B1)
+        # Preserve reserved/registered pids and existing publication_date on PUT /draft (B1)
         if isinstance(live_draft.get("pids"), Mapping) and live_draft["pids"]:
             update_payload["pids"] = json.loads(json.dumps(live_draft["pids"]))
         live_pub_date = (live_draft.get("metadata") or {}).get("publication_date")
@@ -2303,7 +2303,7 @@ def sync_record(
         save_zenodo_state(state, state_path)
 
         update_payload = json.loads(json.dumps(record_payload))
-        # Preserve registered pids and original publication_date verbatim (Claude B1 / Codex B09)
+        # Preserve registered pids and original publication_date verbatim (LLMs, findings B1 and B09)
         if isinstance(opened.get("pids"), Mapping) and opened["pids"]:
             update_payload["pids"] = json.loads(json.dumps(opened["pids"]))
         orig_pub_date = (opened.get("metadata") or {}).get("publication_date")
@@ -2773,7 +2773,7 @@ def backfill_ispartof(
     """Surgical metadata-only edit adding ``IsPartOf -> index_concept_doi`` (and optionally syncing creators).
 
     Preserves live server ``pids``, ``publication_date``, ``version``, files, and communities
-    verbatim without ever minting a new version or altering other metadata (Claude B1 / Codex B09).
+    verbatim without ever minting a new version or altering other metadata (LLMs, findings B1 and B09).
     """
     if not yes_publish:
         raise ZenodoSafetyError("Refusing to execute backfill-ispartof without --yes-publish.")

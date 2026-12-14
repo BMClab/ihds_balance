@@ -420,7 +420,7 @@ def test_h1_registries_qc_reasons_source_semantics_and_harmonization_map():
     assert src_sem["datasets"]["hagio19"]["derivation_params"]["cop_kistler_9281b_nominal"]["a_mm"] == 120.0
     assert src_sem["datasets"]["wang20"]["derivation_params"]["cop_from_grf_moments"]["formula_cop_x_m"] == "fp1_mom_z / fp1_for_y"
 
-    # Claude H1 P1 #1/#2 & P2 #8: every 3D axis mapping from a right-handed source frame MUST be a proper SO(3) rotation (det == +1)
+    # H1 P1 #1/#2 & P2 #8: every 3D axis mapping from a right-handed source frame MUST be a proper SO(3) rotation (det == +1)
     import numpy as np
 
     for ds_id, hspec in hmap["harmonized_datasets"].items():

@@ -171,4 +171,4 @@ All inputs use `ihds_balance` canonical units (`mm`, `N`, `s`, `Hz`). Helper `co
 - **Phase T1b (Confidence Assessment):** `confidence.py` — CINeMA/GRADE-inspired IPD dataset confidence table (`dataset_confidence_table`) and random-effects pooled-cohort confidence report (`assess_cohort_confidence`: primary REML + modified HKSJ 95% CI [with DerSimonian–Laird sensitivity option], $I^2$, $\tau^2$, 95% prediction interval, $N_{\text{eff}}$, dominance, LODO sensitivity, indirectness, and within- vs. cross-dataset contrast coherence) + `test_confidence.py`.
 - **Phase T2:** Expanded flat analytical functions, variant parameters, paper/contributor presets, `FEATURE_METADATA` in `features.py` + unit tests + `benchmarks/verify_quijoux21_santos16.py`.
 - **Phase T3:** Optional `plotting.py` (`[plot]` extra in `pyproject.toml`) + 6 runnable marimo notebooks in `examples/` (exported to GitHub Pages with static outputs + interactive WASM/molab/marimo.app links).
-- **Phase T4:** Full `pytest` + `marimo check` + independent Claude Code & Codex post-implementation review.
+- **Phase T4:** Full `pytest` + `marimo check` + independent post-implementation review by LLMs.

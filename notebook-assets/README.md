@@ -1,16 +1,21 @@
 # Notebook runtime assets
 
-The example notebooks in `examples/` embed PEP 723 `# /// script` headers referencing this pure-Python wheel so that **Edit in browser** (GitHub Pages WASM), **Open in marimo.app**, and **Open in molab** can install `ihds_balance` (pulling `readdata[release]`, `polars`, `duckdb`, `pyarrow`, `numpy`, and `scipy` from Pyodide/PyPI) without requiring a PyPI release first.
+The PEP 723 headers in the example notebooks install the toolkit wheel in browser and hosted notebook environments. Each current header includes the wheel's SHA-256 in both the URL path and its integrity fragment. Keep these content-addressed copies available for readers of older notebooks.
 
 ## Updating the wheel
 
-1. After modifying `src/ihds_balance/` or `pyproject.toml`, rebuild the wheel into `dist/wheels` and copy it into `notebook-assets/` (building directly into `notebook-assets/` would create a `.gitignore` file):
+1. Build the current package and copy the wheel to its versioned compatibility path and its content-addressed path.
 
    ```sh
    uv build --wheel --out-dir dist/wheels
-   rm -f notebook-assets/ihds_balance-*.whl
-   cp dist/wheels/ihds_balance-*.whl notebook-assets/
+   wheel=$(uv run --no-sync python -c 'import tomllib; print("ihds_balance-" + tomllib.load(open("pyproject.toml", "rb"))["project"]["version"] + "-py3-none-any.whl")')
+   digest=$(sha256sum "dist/wheels/$wheel" | cut -d' ' -f1)
+   mkdir -p "notebook-assets/sha256/$digest"
+   cp "dist/wheels/$wheel" "notebook-assets/$wheel"
+   cp "dist/wheels/$wheel" "notebook-assets/sha256/$digest/$wheel"
    ```
 
-2. If the package version changed, update the wheel filename in the `# /// script` headers of `examples/0*.py`.
-3. Optional (recommended after cutting a public release commit): pin the URL in `examples/0*.py` from `.../main/notebook-assets/...` to `.../<full-commit-sha>/notebook-assets/...` (or switch to `"ihds-balance>=0.2.0"` once published on PyPI) so exported notebooks stay reproducible against an immutable artifact.
+2. Update the wheel requirement in each `examples/0*.py` header to `https://raw.githubusercontent.com/BMClab/ihds_balance/main/notebook-assets/sha256/<digest>/<wheel>#sha256=<digest>`.
+3. Run `uv run pytest -q tests/test_packaging.py`. Ship the referenced file and headers together. Keep earlier versioned filenames used by the v0.2.0 and v0.3.0 tags.
+
+The v0.2.0 compatibility wheel was rebuilt from the tag with the reviewer-name cleanup in comments and docstrings. Its publishing module and wheel RECORD are the only members whose bytes differ from the tagged wheel. The original release artifact remains available at its tag.

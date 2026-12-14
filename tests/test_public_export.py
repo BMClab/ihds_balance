@@ -302,7 +302,7 @@ def test_materialized_public_exports_all_26_valid_and_clean():
         pytest.skip("data/public_exports holds no dataset exports (only staging folders)")
 
 
-def test_claude_c6_privacy_scanner_widened_patterns(tmp_path: Path):
+def test_c6_privacy_scanner_widened_patterns(tmp_path: Path):
     """C-6: Catch compact/dotted dates, Cisco/unseparated MACs, age_years/age strings >89, and leaked dates in oslo trial."""
     from ihds_balance import public_export as pe
 

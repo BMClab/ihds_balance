@@ -14,7 +14,7 @@ uv run --group paper python paper/paper_notebook.py
 uv run --group paper marimo edit --no-sandbox paper/paper_notebook.py
 ```
 
-A full run takes a few minutes. The notebook stops with an error if any checksum, cross-check, or claim it asserts does not hold.
+A full run takes a few minutes. Figures, tables, and variables are staged together and installed after the final checks succeed. The notebook stops with an error if any checksum, cross-check, or claim it asserts does not hold.
 
 ## Inputs
 
@@ -43,4 +43,5 @@ The tables are written for inclusion in a [Quarto](https://quarto.org) document,
 | `IHDS_BALANCE_DATA` | Directory holding a local copy of the harmonized release |
 | `IHDS_PAPER_OUT` | Output directory (default `paper/output/`) |
 | `IHDS_REPO_ROOT` | Location of the `ihds_balance` checkout, if the notebook is run from elsewhere |
-| `IHDS_ALLOW_UNVERIFIED=1` | Allow a harmonized copy that does not match the pinned release (exploration only; outputs are marked unverified) |
+| `IHDS_PUBLIC_EXPORTS` | Directory containing local, per-dataset public exports |
+| `IHDS_ALLOW_UNVERIFIED=1` | Permit exploratory inputs that differ from the pinned releases. The variables file lists those inputs under `provenance.unverified_inputs` and marks the run unverified. |

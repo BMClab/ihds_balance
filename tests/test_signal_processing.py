@@ -124,7 +124,7 @@ def test_derived_cop_motek_and_kistler_exact():
     assert np.allclose(cx_k2, 120.0) and np.allclose(cy_k2, 0.0)
 
 
-def test_claude_s14_resample_poly_preserves_dc_without_ripple() -> None:
+def test_s14_resample_poly_preserves_dc_without_ripple() -> None:
     """S-14: Upsampling a non-zero constant signal (e.g. vertical GRF 700 N) has zero DC imaging ripple."""
     x = np.full(500, 700.0, dtype=np.float64)
     y, applied = sp.resample_poly_signal(x, fs_in=25.0, fs_out=100.0)
