@@ -383,24 +383,24 @@
       "id": "index",
       "status": "published",
       "edit_mode": null,
-      "previous_record_id": "24983931",
-      "record_id": "25021970",
+      "previous_record_id": "25021970",
+      "record_id": "25175215",
       "draft_id": null,
       "parent_id": "24983930",
       "concept_doi": "10.5281/zenodo.24983930",
-      "version_doi": "10.5281/zenodo.25021970",
-      "version": "1.1.0",
-      "record_url": "https://zenodo.org/records/25021970",
+      "version_doi": "10.5281/zenodo.25175215",
+      "version": "1.2.0",
+      "record_url": "https://zenodo.org/records/25175215",
       "community_attached": true,
       "community_review_status": "included",
-      "content_fingerprint": "29295a1193be06267f351115d30454cd8438f862a65b4fcc16feafda3faa3d4e",
-      "metadata_fingerprint": "6d1c1ef3cecdc4406096bf6eb53ff8156da10261e628877011a76546ad3f35bb",
+      "content_fingerprint": "f8b52ca4344b0847149e64a585448b8beb665baf12fc3d87679207f37b7802e8",
+      "metadata_fingerprint": "bba778e3cec143fb459c955ea9af596de75bf83754e51727e4b0d871ae12da59",
       "files": {
         "README.md": {
-          "size": 4089,
-          "sha256": "96a6f6c3a49c568bfe342d13c308010fcc3a625f3f2db63a54d4bae0a94aa197",
-          "md5": "b143944e7f7f955ecc8098b05be6a1fd",
-          "zenodo_checksum": "md5:b143944e7f7f955ecc8098b05be6a1fd"
+          "size": 4150,
+          "sha256": "86c65209bc18460b56de92ffbd0c3247c6df094d4556d2913976042f65a7527a",
+          "md5": "ae292dc29fcec00da414e05b95cff9ec",
+          "zenodo_checksum": "md5:ae292dc29fcec00da414e05b95cff9ec"
         },
         "catalog.json": {
           "size": 44627,
@@ -409,16 +409,22 @@
           "zenodo_checksum": "md5:2cf2a98504eca42e07daf25f44306a8a"
         },
         "datasets.json": {
-          "size": 69215,
-          "sha256": "4f47118ce86a7b5ceb3ccd9ad3f167be2dbe390228dc3d8b84256ea215b79f64",
-          "md5": "efa30ae9fab6452f4f1fc3662998ae18",
-          "zenodo_checksum": "md5:efa30ae9fab6452f4f1fc3662998ae18"
+          "size": 69234,
+          "sha256": "c8a87d9fee5f277e61be9dbf677653830a7862c10f548c3edf834945eccd87c7",
+          "md5": "7ed50e0d2e5826cabd1280a3c4ed6934",
+          "zenodo_checksum": "md5:7ed50e0d2e5826cabd1280a3c4ed6934"
         },
         "participant_overlap.json": {
           "size": 8577,
           "sha256": "8edd11d923b191bd52ef1a80152f6090cb98aacca2ebc97c7169cf6f602f649f",
           "md5": "093bc5d7b0d365f2ac6dafb1b679ab18",
           "zenodo_checksum": "md5:093bc5d7b0d365f2ac6dafb1b679ab18"
+        },
+        "protocol_metadata.json": {
+          "size": 35996,
+          "sha256": "d5643e72a8e07ca4a11ba436d24e7bf56e1637923cc8ef3c09b8443f9b20c852",
+          "md5": "94cef0e0e422f392b1eb2deafdf3dc96",
+          "zenodo_checksum": "md5:94cef0e0e422f392b1eb2deafdf3dc96"
         },
         "public_privacy_policy.json": {
           "size": 16023,
@@ -427,15 +433,15 @@
           "zenodo_checksum": "md5:d30e6ecdfe04401eee41353ba0e5ef26"
         },
         "references.bib": {
-          "size": 30524,
-          "sha256": "1b0310cc903ccae7c5537377e2e718999355e6be91d298cf268e074388f740a1",
-          "md5": "62a7429ca2c1891e1ee7c55e521966d4",
-          "zenodo_checksum": "md5:62a7429ca2c1891e1ee7c55e521966d4"
+          "size": 30546,
+          "sha256": "33ac42482c19268d3faced8f08ee420027f147160b761dd21dc317f3558a516f",
+          "md5": "7ee93636634d5e807588611cc828e537",
+          "zenodo_checksum": "md5:7ee93636634d5e807588611cc828e537"
         }
       },
-      "updated_utc": "2026-12-09T19:07:26+00:00",
+      "updated_utc": "2026-12-14T03:47:44+00:00",
       "fingerprint_version": 2,
-      "publication_date": "2026-12-09"
+      "publication_date": "2026-12-14"
     },
     "harmonized": {
       "kind": "harmonized",

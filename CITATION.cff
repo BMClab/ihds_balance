@@ -43,11 +43,11 @@ references:
         given-names: Renato
         orcid: "https://orcid.org/0000-0003-2872-6543"
   - type: data
-    title: "IHDS Balance — Dataset Catalog and Release Index (v1.1.0)"
-    version: 1.1.0
+    title: "IHDS Balance — Dataset Catalog and Release Index (v1.2.0)"
+    version: 1.2.0
     year: 2026
-    doi: 10.5281/zenodo.25021970
-    url: "https://doi.org/10.5281/zenodo.25021970"
+    doi: 10.5281/zenodo.25175215
+    url: "https://doi.org/10.5281/zenodo.25175215"
     authors:
       - family-names: Duarte
         given-names: Marcos

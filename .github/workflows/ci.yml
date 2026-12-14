@@ -70,7 +70,7 @@ jobs:
           MPLBACKEND=Agg uv run --python ${{ matrix.python-version }} pytest -q -rs tests/test_plotting.py tests/test_ci_fixture_e2e.py
       - name: Validate all marimo notebooks (examples and integrations)
         if: matrix.os == 'ubuntu-latest'
-        run: uv run --python ${{ matrix.python-version }} marimo check examples/*.py notebooks/*_integration.py paper/paper_analysis.py
+        run: uv run --python ${{ matrix.python-version }} marimo check examples/*.py notebooks/*_integration.py paper/paper_notebook.py
       - name: Build wheel and smoke-test isolated install outside checkout
         shell: bash
         run: |

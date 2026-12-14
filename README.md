@@ -4,7 +4,7 @@
 
 [![Zenodo Community](https://img.shields.io/badge/Zenodo-ihds--balance-blue?logo=zenodo)](https://zenodo.org/communities/ihds-balance)
 [![Harmonized Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021565.svg)](https://doi.org/10.5281/zenodo.25021565)
-[![Catalog Index DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021970.svg)](https://doi.org/10.5281/zenodo.25021970)
+[![Catalog Index DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25175215.svg)](https://doi.org/10.5281/zenodo.25175215)
 <!-- Concept DOI (resolves to the latest version); add the v0.3.0 version DOI once Zenodo archives the release -->
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25022883.svg)](https://doi.org/10.5281/zenodo.25022883)
 [![CI](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml/badge.svg)](https://github.com/BMClab/ihds_balance/actions/workflows/ci.yml)
@@ -32,7 +32,7 @@
 **IHDS Balance** is organized into four complementary parts spanning Zenodo (archival data releases) and GitHub (installable toolkit, documentation, and reproducibility artifacts):
 
 1. **Integrated Data (Zenodo — 26 datasets · `15.65 GB` · `145` Parquet tables · `586.8M` rows):** one flat Zenodo record per dataset containing typed, integrity-checked, dataset-prefixed Parquet tables (`<dataset>__trials.parquet`, `<dataset>__<modality>.parquet`, `<dataset>__sources.parquet`, and `<dataset>__subjects.parquet` where participant metadata is separate from trials) plus a [`readdata`](https://github.com/demotu/readdata)-compatible `metadata.json` manifest. Measured signal values are preserved unchanged; native sampling rates, units, coordinate conventions, standardized quality-control flags (`QC-1`), and auxiliary modalities (sEMG, kinematics, eye-tracking, plantar pressure grids, respiration) are retained under each dataset's original permissive license, with documented Option-A privacy minimization of sensitive metadata ([catalog/public_privacy_policy.json](catalog/public_privacy_policy.json)).
-2. **Harmonized Data (Zenodo — 17 uniform-sampling datasets · `747` subject rows [`745` with records, `736` known unique participants after confirmed overlap deduplication] · `5,313` records [`5,265` trials + `48` epochs; `5,295` `pool_include`] · `0.67 GB`):** a single `CC-BY-4.0` compilation on Zenodo ([10.5281/zenodo.25021565](https://doi.org/10.5281/zenodo.25021565), while constituent datasets retain their original permissive licenses) mapping all quiet-standing datasets meeting T ≥ 20 s and f_s ≥ 20 Hz onto one canonical right-handed frame (`X = ML right+`, `Y = AP anterior+`, `Z = V up+`, force `on_participant`), standardized `100 Hz` time series (`cop_signals.parquet`, `grf_signals.parquet`, `com_signals.parquet`; 4th-order zero-phase `10 Hz` Butterworth low-pass filter applied where not already upstream-filtered at ≤ 10 Hz — `1,521` newly filtered, `3,392` retained upstream `10 Hz`, `330` retained upstream `7.94 Hz`, `70` non-COP — with horizontal signals demeaned and vertical `grf_v` retaining its body-weight support-force mean), and a flat `101`-column per-trial feature table (`features.parquet` and `features.csv`). Parts 1 and 2 are tied together inside the `ihds-balance` Zenodo Community by a lightweight **Catalog & Release Index** ([10.5281/zenodo.25021970](https://doi.org/10.5281/zenodo.25021970)) listing all 27 child DOIs, SHA-256 digests, overlap metadata, and bibliography.
+2. **Harmonized Data (Zenodo — 17 uniform-sampling datasets · `747` subject rows [`745` with records, `736` known unique participants after confirmed overlap deduplication] · `5,313` records [`5,265` trials + `48` epochs; `5,295` `pool_include`] · `0.67 GB`):** a single `CC-BY-4.0` compilation on Zenodo ([10.5281/zenodo.25021565](https://doi.org/10.5281/zenodo.25021565), while constituent datasets retain their original permissive licenses) mapping all quiet-standing datasets meeting T ≥ 20 s and f_s ≥ 20 Hz onto one canonical right-handed frame (`X = ML right+`, `Y = AP anterior+`, `Z = V up+`, force `on_participant`), standardized `100 Hz` time series (`cop_signals.parquet`, `grf_signals.parquet`, `com_signals.parquet`; 4th-order zero-phase `10 Hz` Butterworth low-pass filter applied where not already upstream-filtered at ≤ 10 Hz — `1,521` newly filtered, `3,392` retained upstream `10 Hz`, `330` retained upstream `7.94 Hz`, `70` non-COP — with horizontal signals demeaned and vertical `grf_v` retaining its body-weight support-force mean), and a flat `101`-column per-trial feature table (`features.parquet` and `features.csv`). Parts 1 and 2 are tied together inside the `ihds-balance` Zenodo Community by a lightweight **Catalog & Release Index** ([10.5281/zenodo.25175215](https://doi.org/10.5281/zenodo.25175215)) listing all 27 child DOIs, SHA-256 digests, overlap metadata, and bibliography.
 3. **Analysis & Curation Toolkit (`ihds_balance` Python package · `MIT`):** a standalone installable wheel ([src/ihds_balance/](src/ihds_balance/)) bundling registry snapshots for offline/remote use and providing both user-facing analysis tools (release-pinned loading, cohort filtering, duration windowing, 40+ flat postural sway features & literature presets, CINeMA/GRADE-inspired IPD confidence assessment, optional plotting, and automatic "Cite Both" BibTeX generation) and the parameterized curation/harmonization pipeline.
 4. **Documentation & Supplementary Reproducibility Files (GitHub & Zenodo repository archive · `MIT`):** the 26 per-dataset integration notebooks ([notebooks/](notebooks/)), 7 interactive tutorial notebooks ([examples/](examples/)), machine-readable catalogs and registries ([catalog/](catalog/), [references.bib](references.bib)), automated test suites and cross-language/literature verification benchmarks ([tests/](tests/), [benchmarks/](benchmarks/)), and methodological documentation ([docs/harmonization_plan.md](docs/harmonization_plan.md), [docs/technical_choices.md](docs/technical_choices.md), [docs/privacy_review.md](docs/privacy_review.md), [docs/zenodo_publishing_plan.md](docs/zenodo_publishing_plan.md), [docs/protocol_effects_analysis.md](docs/protocol_effects_analysis.md)).
 
@@ -43,7 +43,7 @@ All data releases (`v1.0.0` / `v1.1.0`) are publicly archived under the **[`ihds
 | Release | Scope & Contents | License | Version DOI | Concept DOI |
 |---|---|---|---|---|
 | **Harmonized Standing Balance Dataset** (`v1.1.0`) | 17 datasets, 747 subject rows (`745` with retained records, `736` known unique canonical participants), 5,313 records (`5,295` `pool_include`), `features.parquet` + `features.csv` (101 columns) + `100 Hz` COP/GRF/CoM signals (`0.67 GB`) | `CC-BY-4.0` (compilation; original licenses retained) | [10.5281/zenodo.25021565](https://doi.org/10.5281/zenodo.25021565) | [10.5281/zenodo.24983198](https://doi.org/10.5281/zenodo.24983198) |
-| **Catalog & Release Index** (`v1.1.0`) | `catalog.json` (all 27 child DOIs & SHA-256s), `datasets.json`, `references.bib`, `participant_overlap.json`, `public_privacy_policy.json` | `CC-BY-4.0` | [10.5281/zenodo.25021970](https://doi.org/10.5281/zenodo.25021970) | [10.5281/zenodo.24983930](https://doi.org/10.5281/zenodo.24983930) |
+| **Catalog & Release Index** (`v1.2.0`) | `catalog.json` (all 27 child DOIs & SHA-256s), `datasets.json`, `protocol_metadata.json`, `references.bib`, `participant_overlap.json`, `public_privacy_policy.json` | `CC-BY-4.0` | [10.5281/zenodo.25175215](https://doi.org/10.5281/zenodo.25175215) | [10.5281/zenodo.24983930](https://doi.org/10.5281/zenodo.24983930) |
 | **26 Integrated Public Datasets** (`v1.0.0` / `v1.1.0`) | One flat Zenodo record per dataset (`15.65 GB`, `197` files), preserving native sampling rates and auxiliary modalities | Original (`17 CC-BY-4.0`, `7 CC0-1.0`, `2 ODC-BY-1.0`) | See [Included datasets](#included-datasets) | See [zenodo_releases.json](catalog/zenodo_releases.json) |
 | **Software & Pipeline Repository** (`v0.3.0`) | `ihds_balance` Python package, 26 integration notebooks, harmonization pipeline, benchmarks, tests, tutorial notebooks, and the manuscript analysis notebook | `MIT` | *Pending Zenodo archive* | [10.5281/zenodo.25022883](https://doi.org/10.5281/zenodo.25022883) |
 
@@ -257,8 +257,8 @@ Please cite the pinned **Version DOI** of the data release you analyzed (or the 
 - **Harmonized Standing Balance Dataset (`v1.1.0`):**
   > Duarte, M., & Watanabe, R. (2026). *IHDS Balance — Harmonized Standing Balance Dataset* (Version 1.1.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25021565> (Concept DOI: <https://doi.org/10.5281/zenodo.24983198>)
 
-- **Dataset Catalog and Release Index (`v1.1.0`):**
-  > Duarte, M., & Watanabe, R. (2026). *IHDS Balance — Dataset Catalog and Release Index* (Version 1.1.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25021970> (Concept DOI: <https://doi.org/10.5281/zenodo.24983930>)
+- **Dataset Catalog and Release Index (`v1.2.0`):**
+  > Duarte, M., & Watanabe, R. (2026). *IHDS Balance — Dataset Catalog and Release Index* (Version 1.2.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25175215> (Concept DOI: <https://doi.org/10.5281/zenodo.24983930>)
 
 ```bibtex
 @dataset{ihds_balance_harmonized,
@@ -274,11 +274,11 @@ Please cite the pinned **Version DOI** of the data release you analyzed (or the 
 @dataset{ihds_balance_index,
   author    = {Duarte, Marcos and Watanabe, Renato},
   title     = {{IHDS Balance} --- Dataset Catalog and Release Index},
-  version   = {1.1.0},
+  version   = {1.2.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25021970},
-  url       = {https://doi.org/10.5281/zenodo.25021970}
+  doi       = {10.5281/zenodo.25175215},
+  url       = {https://doi.org/10.5281/zenodo.25175215}
 }
 ```
 
@@ -367,7 +367,7 @@ Status legend: **Integrated** = standardized into typed Parquet tables and publi
 | [scripts/download_harmonized.py](scripts/download_harmonized.py) & [scripts/build_pages.py](scripts/build_pages.py) | Standard-library Zenodo downloader with MD5 verification and GitHub Pages HTML/WASM notebook exporter |
 | [notebook-assets/](notebook-assets/) | Pure-Python wheel used by browser WASM (**Edit in browser** / **marimo.app**) and **molab** example sessions |
 | [tests/](tests/) | Unit, packaging, catalog-policy, privacy, and release-verification test suites |
-| [paper/](paper/) | Manuscript analysis notebook ([paper_analysis.py](paper/paper_analysis.py)) that regenerates every quantity, table, and figure reported in the IHDS Balance paper from the pinned harmonized release |
+| [paper/](paper/) | Manuscript analysis notebook ([paper_notebook.py](paper/paper_notebook.py)) that regenerates every quantity, table, and figure reported in the IHDS Balance paper from the pinned harmonized release |
 | [benchmarks/](benchmarks/) | Storage, layout, cross-language interop (`R`, `MATLAB`), Quijoux Table 7 verification, and quiet-standing protocol-effects analysis ([analyze_protocol_effects.py](benchmarks/analyze_protocol_effects.py)) |
 | [docs/](docs/) | Design and methodology documentation: [harmonization_plan.md](docs/harmonization_plan.md), [technical_choices.md](docs/technical_choices.md), [privacy_review.md](docs/privacy_review.md), [zenodo_publishing_plan.md](docs/zenodo_publishing_plan.md), [toolkit_roadmap.md](docs/toolkit_roadmap.md), [protocol_effects_analysis.md](docs/protocol_effects_analysis.md) |
 | [references.bib](references.bib) | Complete BibTeX bibliography of all 26 included datasets and accompanying articles (`47 entries`, CrossRef/DataCite-verified) |

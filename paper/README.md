@@ -1,6 +1,6 @@
 # IHDS Balance Manuscript Analysis
 
-[paper_analysis.py](paper_analysis.py) is the [marimo](https://marimo.io) notebook that computes every quantity, table, and figure reported in the IHDS Balance manuscript and its supplementary information. It uses the `ihds_balance` package for all analyses, so the numbers in the paper come from the same code that users run.
+[paper_notebook.py](paper_notebook.py) is the [marimo](https://marimo.io) notebook that computes every quantity, table, and figure reported in the IHDS Balance manuscript and its supplementary information. It uses the `ihds_balance` package for all analyses, so the numbers in the paper come from the same code that users run.
 
 ## Run
 
@@ -8,10 +8,10 @@ From the repository root:
 
 ```sh
 # Execute as a script (writes all outputs)
-uv run --group paper python paper/paper_analysis.py
+uv run --group paper python paper/paper_notebook.py
 
 # Or open interactively
-uv run --group paper marimo edit --no-sandbox paper/paper_analysis.py
+uv run --group paper marimo edit --no-sandbox paper/paper_notebook.py
 ```
 
 A full run takes a few minutes. The notebook stops with an error if any checksum, cross-check, or claim it asserts does not hold.
