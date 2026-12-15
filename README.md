@@ -217,15 +217,15 @@ Seven runnable [marimo](https://marimo.io) notebooks in [examples/](examples/) (
 
 IHDS Balance follows a **"Cite Both"** attribution policy: if you use the dataset or toolkit in published research, please cite **(1) IHDS Balance** (the manuscript, software repository, and/or specific Zenodo data release you used) **and (2) every original constituent study/dataset** included in your analysis. Machine-readable software metadata is also provided in [CITATION.cff](CITATION.cff) (compatible with GitHub's *"Cite this repository"* button).
 
-### 1. Manuscript (in preparation)
+### 1. Manuscript (submitted for publication)
 
-> Duarte, M., & Watanabe, R. (in preparation). *Integration and harmonization of open datasets on human balance during quiet standing.*
+> Duarte, M., & Watanabe, R. (submitted for publicationn). *IHDS Balance: an integrated and harmonized open resource for human quiet-standing balance.*
 
 ```bibtex
 @unpublished{DuarteWatanabe_ihds_balance_ms,
   author = {Duarte, Marcos and Watanabe, Renato},
   title  = {IHDS Balance: an integrated and harmonized open resource for human quiet-standing balance},
-  note   = {Submitted for publication},
+  note   = {submitted for publication},
   year   = {2026},
   url    = {https://github.com/BMClab/ihds_balance}
 }
