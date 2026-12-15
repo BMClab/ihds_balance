@@ -224,8 +224,8 @@ IHDS Balance follows a **"Cite Both"** attribution policy: if you use the datase
 ```bibtex
 @unpublished{DuarteWatanabe_ihds_balance_ms,
   author = {Duarte, Marcos and Watanabe, Renato},
-  title  = {Integration and harmonization of open datasets on human balance during quiet standing},
-  note   = {Manuscript in preparation},
+  title  = {IHDS Balance: an integrated and harmonized open resource for human quiet-standing balance},
+  note   = {Submitted for publication},
   year   = {2026},
   url    = {https://github.com/BMClab/ihds_balance}
 }
