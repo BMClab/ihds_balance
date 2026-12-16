@@ -409,11 +409,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding a new dataset, i
 
 ## Authors, Licensing & Acknowledgments
 
-- **Curators & Authors:**
+- **Curators & Authors:**  
   - **Marcos Duarte** ([ORCID 0000-0002-0344-7460](https://orcid.org/0000-0002-0344-7460)) — Biomedical Engineering, Biomechanics and Motor Control Lab ([BMClab](https://github.com/BMClab)), Federal University of ABC (UFABC), Brazil
   - **Renato Watanabe** ([ORCID 0000-0003-2872-6543](https://orcid.org/0000-0003-2872-6543)) — Biomedical Engineering, Biomechanics and Motor Control Lab ([BMClab](https://github.com/BMClab)), Federal University of ABC (UFABC), Brazil
-- **Licenses:**
+
+- **Licenses:**  
   - Software, notebooks, and documentation in this repository: **[MIT License](LICENSE)**
   - Harmonized Standing Balance Dataset and Catalog/Index on Zenodo: **`CC-BY-4.0`** (compilation license; each constituent dataset retains its original permissive license and attribution requirements)
   - Integrated datasets on Zenodo: retain each source dataset's original permissive license (`CC-BY-4.0`, `CC0-1.0`, or `ODC-BY-1.0`)
+
 - **Acknowledgments:** We gratefully acknowledge the researchers, laboratories, and participants behind all 26 original studies who shared their standing-balance datasets openly under permissive licenses. Related BMClab tools and studies: [`readdata`](https://github.com/demotu/readdata) and [`BMClab/dataset-publication-study`](https://github.com/BMClab/dataset-publication-study).
