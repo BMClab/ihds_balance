@@ -370,6 +370,7 @@ def build(site: Path) -> None:
     revision = quote(os.environ.get("GITHUB_SHA") or "main", safe="")
     for guide in GUIDES:
         md = markdown.Markdown(
+            tab_length=2,
             extensions=["tables", "fenced_code", "toc", "md_in_html"],
             extension_configs={"toc": {"slugify": github_slugify}},
         )
